@@ -1,0 +1,139 @@
+<?php
+use Vexo\Component;
+
+class Register extends Component
+{
+    public $name = "";
+    public $email = "";
+    public $password = "";
+    public $confirmPassword = "";
+    public $error = "";
+
+    public function register()
+    {
+        if ($this->password !== $this->confirmPassword) {
+            $this->error = "Passwords do not match.";
+            return;
+        }
+
+        if (strlen($this->password) < 8) {
+            $this->error = "Password must be at least 8 characters.";
+            return;
+        }
+
+        Notification::toast("Account created! Welcome to Vexo.", "success");
+    }
+}
+?>
+
+<template>
+    <div class="register-page">
+        
+        <div class="register-card">
+            
+            <h1>Create Account</h1>
+            <p class="subtitle">Join the Vexo ecosystem</p>
+            
+            <form @submit="register">
+                
+                <div class="field">
+                    <label>Full Name</label>
+                    <input type="text" @model="name" placeholder="Jane Doe">
+                </div>
+                
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" @model="email" placeholder="you@example.com">
+                </div>
+                
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" @model="password" placeholder="At least 8 characters">
+                </div>
+                
+                <div class="field">
+                    <label>Confirm Password</label>
+                    <input type="password" @model="confirmPassword" placeholder="Repeat password">
+                </div>
+                
+                <div @if="$error">
+                    <p class="error">{{ $error }}</p>
+                </div>
+                
+                <button type="submit" class="btn-primary">Create Account</button>
+                
+            </form>
+            
+            <p class="footer-text">
+                Already have an account?
+                <a href="/login">Sign in</a>
+            </p>
+            
+        </div>
+        
+    </div>
+</template>
+
+<style>
+    .register-page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        background: #f0f0f0;
+    }
+    .register-card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 2.5rem;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+    .register-card h1 {
+        margin: 0;
+    }
+    .subtitle {
+        color: #888;
+        margin-top: 0.25rem;
+        margin-bottom: 1.5rem;
+    }
+    .field {
+        margin-bottom: 1rem;
+    }
+    .field label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+    .field input {
+        width: 100%;
+        padding: 0.625rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        box-sizing: border-box;
+    }
+    .btn-primary {
+        width: 100%;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 8px;
+        background: #000;
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+        margin-top: 0.5rem;
+    }
+    .error {
+        color: #e53e3e;
+        font-size: 0.875rem;
+    }
+    .footer-text {
+        text-align: center;
+        margin-top: 1.5rem;
+        color: #888;
+        font-size: 0.875rem;
+    }
+</style>

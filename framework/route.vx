@@ -1,0 +1,20 @@
+<?php
+
+/**
+ * Vexo Routes — declarative routing.
+ * 
+ * Every route maps a path to a component from pages/.
+ * Components are first-class citizens — the compiler verifies them.
+ * 
+ *   "/" => Home        → pages/Home.vx
+ *   "/login" => Login  → pages/auth/Login.vx
+ */
+
+use Vexo\App\Router;
+
+Router::add('/', 'Home');
+Router::add('/login', 'auth/Login');
+Router::add('/register', 'auth/Register');
+Router::add('/dashboard', 'dashboard/Dashboard');
+Router::add('/dashboard/analytics', 'dashboard/Analytics');
+Router::add('/dashboard/users', 'dashboard/Users');

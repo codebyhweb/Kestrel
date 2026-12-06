@@ -1,0 +1,145 @@
+<?php
+use Vexo\Component;
+
+class Users extends Component
+{
+    public $search = "";
+    public $users = [];
+
+    public function mount()
+    {
+        $this->users = [
+            ['id' => 1, 'name' => 'Alice Johnson', 'email' => 'alice@example.com', 'role' => 'Admin', 'status' => 'Active'],
+            ['id' => 2, 'name' => 'Bob Smith', 'email' => 'bob@example.com', 'role' => 'Editor', 'status' => 'Active'],
+            ['id' => 3, 'name' => 'Carol Williams', 'email' => 'carol@example.com', 'role' => 'Viewer', 'status' => 'Inactive'],
+            ['id' => 4, 'name' => 'Dave Brown', 'email' => 'dave@example.com', 'role' => 'Editor', 'status' => 'Active'],
+            ['id' => 5, 'name' => 'Eve Davis', 'email' => 'eve@example.com', 'role' => 'Admin', 'status' => 'Active'],
+        ];
+    }
+
+    public function filteredUsers()
+    {
+        if (empty($this->search)) {
+            return $this->users;
+        }
+
+        $query = strtolower($this->search);
+        return array_filter($this->users, function ($user) use ($query) {
+            return str_contains(strtolower($user['name']), $query)
+                || str_contains(strtolower($user['email']), $query);
+        });
+    }
+}
+?>
+
+<template>
+    <div class="users-page">
+        
+        <header class="users-header">
+            <h1>Users</h1>
+            <input type="text" @model="search" placeholder="Search users..." class="search-input">
+        </header>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr @foreach="$this->filteredUsers() as $user">
+                        <td>{{ $user['name'] }}</td>
+                        <td>{{ $user['email'] }}</td>
+                        <td><span class="role-badge">{{ $user['role'] }}</span></td>
+                        <td>
+                            <span class="status-badge {{ $user['status'] === 'Active' ? 'active' : 'inactive' }}">
+                                {{ $user['status'] }}
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div @if="count($this->filteredUsers()) === 0">
+            <p class="no-results">No users found matching "{{ $search }}"</p>
+        </div>
+        
+    </div>
+</template>
+
+<style>
+    .users-page {
+        padding: 2rem;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+    .users-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+    .users-header h1 {
+        margin: 0;
+    }
+    .search-input {
+        padding: 0.5rem 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        width: 240px;
+    }
+    .table-container {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    th {
+        text-align: left;
+        padding: 0.75rem 1rem;
+        font-size: 0.8rem;
+        color: #888;
+        border-bottom: 1px solid #eee;
+    }
+    td {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid #f5f5f5;
+    }
+    tr: last-child td {
+        border-bottom: none;
+    }
+    .role-badge {
+        background: #edf2f7;
+        padding: 0.125rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+    }
+    .status-badge {
+        padding: 0.125rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+    }
+    .status-badge.active {
+        background: #c6f6d5;
+        color: #22543d;
+    }
+    .status-badge.inactive {
+        background: #fed7d7;
+        color: #9b2c2c;
+    }
+    .no-results {
+        text-align: center;
+        color: #888;
+        padding: 2rem;
+    }
+</style>

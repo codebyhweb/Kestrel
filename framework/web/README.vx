@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * Web Platform Directory
+ * 
+ * Place web-specific static files and configuration here.
+ * 
+ * Structure:
+ *   web/
+ *   ├── assets/                 ← Static assets (served at /assets/)
+ *   │   ├── vexo.js             ← Frontend runtime
+ *   │   ├── style.css           ← Global styles
+ *   │   └── favicon.ico
+ *   ├── index.html              ← Custom HTML shell (optional)
+ *   └── manifest.json           ← PWA manifest (optional)
+ * 
+ * By default, Vexo uses main.vx.php as the entry point.
+ * Override with a custom index.html here if needed.
+ */
+
+// This file is a placeholder. Remove it when you add web-specific files.

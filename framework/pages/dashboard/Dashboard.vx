@@ -1,0 +1,124 @@
+<?php
+use Vexo\Component;
+
+class Dashboard extends Component
+{
+    public $stats = [];
+    public $recentActivity = [];
+
+    public function mount()
+    {
+        $this->stats = [
+            ['label' => 'Total Users', 'value' => '2,847', 'change' => '+12%'],
+            ['label' => 'Revenue', 'value' => '$48,290', 'change' => '+8%'],
+            ['label' => 'Active Now', 'value' => '142', 'change' => '+3%'],
+            ['label' => 'Orders', 'value' => '1,024', 'change' => '+18%'],
+        ];
+
+        $this->recentActivity = [
+            ['user' => 'Alice', 'action' => 'created a new project', 'time' => '2m ago'],
+            ['user' => 'Bob', 'action' => 'upgraded to Pro', 'time' => '15m ago'],
+            ['user' => 'Carol', 'action' => 'submitted a report', 'time' => '1h ago'],
+            ['user' => 'Dave', 'action' => 'joined the team', 'time' => '3h ago'],
+        ];
+    }
+}
+?>
+
+<template>
+    <div class="dashboard">
+        
+        <header class="dash-header">
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's your overview.</p>
+        </header>
+        
+        <div class="stats-grid">
+            <div class="stat-card" @foreach="$stats as $stat">
+                <h3>{{ $stat['label'] }}</h3>
+                <p class="stat-value">{{ $stat['value'] }}</p>
+                <span class="stat-change">{{ $stat['change'] }}</span>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Recent Activity</h2>
+            <ul class="activity-list">
+                <li @foreach="$recentActivity as $activity">
+                    <strong>{{ $activity['user'] }}</strong>
+                    {{ $activity['action'] }}
+                    <span class="time">{{ $activity['time'] }}</span>
+                </li>
+            </ul>
+        </div>
+        
+    </div>
+</template>
+
+<style>
+    .dashboard {
+        padding: 2rem;
+        max-width: 960px;
+        margin: 0 auto;
+    }
+    .dash-header h1 {
+        margin: 0;
+    }
+    .dash-header p {
+        color: #888;
+        margin-top: 0.25rem;
+    }
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
+    }
+    .stat-card {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 1.25rem;
+    }
+    .stat-card h3 {
+        margin: 0;
+        font-size: 0.875rem;
+        color: #888;
+    }
+    .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin: 0.25rem 0;
+    }
+    .stat-change {
+        color: #38a169;
+        font-size: 0.875rem;
+    }
+    .card {
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+    }
+    .card h2 {
+        margin: 0 0 1rem;
+    }
+    .activity-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .activity-list li {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .activity-list li: last-child {
+        border-bottom: none;
+    }
+    .time {
+        color: #aaa;
+        font-size: 0.8rem;
+        margin-left: 0.5rem;
+    }
+</style>

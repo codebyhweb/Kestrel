@@ -1,0 +1,160 @@
+<?php
+
+/**
+ * Vexo — Entry Point.
+ * 
+ * Everything starts here.
+ * 
+ * Usage:
+ *   php -S localhost:2727 main.vx
+ */
+
+// Prefer composer autoload; fall back to a minimal PSR-4 autoloader so the
+// framework runs with zero setup (no composer required). The SDK (toolkit)
+// lives in ../sdk/ and provides the runtime this app embeds.
+$sdkSrc = __DIR__ . '/../sdk/src';
+if (file_exists(__DIR__ . '/vendor/autoload.php')) {
+    require __DIR__ . '/vendor/autoload.php';
+} else {
+    spl_autoload_register(function (string $class) use ($sdkSrc): void {
+        $prefix = 'Vexo\\';
+        if (str_starts_with($class, $prefix)) {
+            $file = $sdkSrc . '/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
+            if (file_exists($file)) {
+                require $file;
+            }
+        }
+    });
+    require_once $sdkSrc . '/helpers.php';
+}
+
+use Vexo\Manifest;
+use Vexo\App\Router;
+use Vexo\App\Theme;
+use Vexo\App\Environment;
+use Vexo\App\ErrorHandler;
+use Vexo\Design\DesignTokens;
+use Vexo\Design\AdaptiveTheme;
+use Vexo\Design\MotionSystem;
+
+// ──────────────────────────────────────────────
+// 1. Load Manifest
+// ──────────────────────────────────────────────
+$manifest = Manifest::load(__DIR__);
+
+// ──────────────────────────────────────────────
+// 2. Initialize
+// ──────────────────────────────────────────────
+ErrorHandler::init($manifest->isDebug());
+Environment::load(__DIR__);
+
+// ──────────────────────────────────────────────
+// 3. Configure Theme & Design System
+// ──────────────────────────────────────────────
+Theme::light([
+    'primary' => $manifest->themePrimary(),
+    'danger' => $manifest->themeDanger(),
+]);
+
+if ($manifest->isDarkMode()) {
+    Theme::dark([
+        'primary' => $manifest->themePrimary(),
+        'danger' => $manifest->themeDanger(),
+    ]);
+}
+
+// ──────────────────────────────────────────────
+// 4. Load Routes
+// ──────────────────────────────────────────────
+require __DIR__ . '/' . $manifest->entryRoutes();
+
+// ──────────────────────────────────────────────
+// 5. Run (dev-mode: compile the matched .vx on the fly)
+// ──────────────────────────────────────────────
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+
+function find_vx(string $name): ?string
+{
+    foreach (['pages', 'components'] as $dir) {
+        $root = __DIR__ . '/' . $dir;
+        if (!is_dir($root)) continue;
+        $iterator = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS)
+        );
+        foreach ($iterator as $file) {
+            if ($file->getExtension() === 'vx' && $file->getBasename('.vx') === $name) {
+                return $file->getPathname();
+            }
+        }
+    }
+    return null;
+}
+
+function render_vx(string $name): string
+{
+    $base = __DIR__;
+    $source = find_vx($name);
+
+    if ($source === null) {
+        return '<h1>404 — Component ' . htmlspecialchars($name) . ' not found</h1>';
+    }
+
+    \Vexo\Compiler\CodeLoader::useCacheDir($base . '/.vexo/compiled');
+
+    $compiler = new \Vexo\Compiler\ComponentCompiler($source, $base . '/components');
+    $compiled = $compiler->compile();
+
+    // Compile + load any child components the template references
+    if (preg_match_all('/new\s+\\\\Vexo\\\\Components\\\\(\w+)\s*\(/', $compiled->getCode(), $m)) {
+        foreach (array_unique($m[1]) as $child) {
+            $childSource = find_vx($child);
+            if ($childSource !== null) {
+                $cc = (new \Vexo\Compiler\ComponentCompiler($childSource, $base . '/components'))->compile();
+                \Vexo\Compiler\CodeLoader::load($cc->getCode(), $cc->getFullyQualifiedClassName());
+            }
+        }
+    }
+
+    \Vexo\Compiler\CodeLoader::load($compiled->getCode(), $compiled->getFullyQualifiedClassName());
+
+    $className = $compiled->getFullyQualifiedClassName();
+    $component = new $className();
+    $component->_boot();
+
+    return $component->render();
+}
+
+$componentName = \Vexo\App\Router::match($path);
+$output = $componentName !== null
+    ? render_vx($componentName)
+    : '<h1>404 — Not Found</h1>';
+
+// ──────────────────────────────────────────────
+// 6. HTML Shell with Design System
+// ──────────────────────────────────────────────
+$themeCss = Theme::toCss();
+$tokenCss = DesignTokens::toCss();
+$adaptiveCss = AdaptiveTheme::toCss();
+$motionCss = MotionSystem::toCss();
+echo <<<HTML
+<!DOCTYPE html>
+<html lang="{$manifest->defaultLocale()}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="{$manifest->themePrimary()}">
+    <meta name="description" content="{$manifest->description()}">
+    <title>{$manifest->name()}</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <style>{$themeCss}
+{$tokenCss}
+{$adaptiveCss}
+{$motionCss}</style>
+    <script src="/assets/vexo.js" defer></script>
+</head>
+<body>
+    <div id="vexo-app">{$output}</div>
+</body>
+</html>
+HTML;

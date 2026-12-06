@@ -1,0 +1,19 @@
+# Vexo Module
+# Every Vexo project is a module — same format for apps and libraries.
+
+name: my-app
+version: 0.1.0
+author: ''
+level: community
+description: A Vexo application
+
+requires:
+  vexo: ^1.0
+
+permissions: []
+
+platforms:
+  - web
+
+entry: main.vx
+routes: route.vx

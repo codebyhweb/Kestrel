@@ -1,0 +1,102 @@
+<?php
+$count = 0;
+$name = "Vexo";
+$items = ["Reactivity", "Single-File Components", "Native APIs", "Hot Reload"];
+$loggedIn = true;
+
+function increment()
+{
+    $count++;
+}
+
+function resetCount()
+{
+    $count = 0;
+}
+
+function greet()
+{
+    notification()->toast("Hello from Vexo!", "success");
+}
+?>
+
+<template>
+    <div class="container">
+        
+        <div class="hero">
+            <h1>⚡ Vexo</h1>
+            <p class="tagline">Everything is a <strong>Component</strong>.</p>
+        </div>
+        
+        <div class="card">
+            <h2>Counter: {{ $count }}</h2>
+            
+            <div class="flex">
+                <Button text="+ Increment" variant="primary" />
+                <Button text="Reset" variant="secondary" />
+            </div>
+            
+            <div @if="$count >= 10">
+                <p class="badge">🎉 You reached 10!</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Features</h2>
+            <ul>
+                <li @foreach="$items as $item">{{ $item }}</li>
+            </ul>
+        </div>
+        
+        <div class="card" @if="$loggedIn">
+            <p>Welcome, {{ $name }}!</p>
+            <Button text="Say Hello" variant="primary" />
+        </div>
+        
+    </div>
+</template>
+
+<style>
+    .container {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 2rem;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+    .hero {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .hero h1 {
+        font-size: 3rem;
+        margin: 0;
+    }
+    .tagline {
+        color: #666;
+        font-size: 1.2rem;
+    }
+    .card {
+        background: #f5f5f5;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .flex {
+        display: flex;
+        gap: 0.5rem;
+    }
+    button {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 8px;
+        background: #000;
+        color: #fff;
+        cursor: pointer;
+    }
+    .badge {
+        background: #ffd700;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        display: inline-block;
+    }
+</style>

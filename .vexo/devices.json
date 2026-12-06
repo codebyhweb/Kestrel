@@ -1,0 +1,25 @@
+{
+    "devices": {
+        "device-1": {
+            "id": "device-1",
+            "platform": "android",
+            "name": "Pixel 10",
+            "address": "192.168.1.20:3000",
+            "connectedAt": 1785497790,
+            "lastSeen": 1785497790,
+            "metadata": []
+        },
+        "device-2": {
+            "id": "device-2",
+            "platform": "ios",
+            "name": "iPhone 17",
+            "address": "192.168.1.21:3000",
+            "connectedAt": 1785497790,
+            "lastSeen": 1785497790,
+            "metadata": [],
+            "disconnectedAt": 1785497790,
+            "connected": false
+        }
+    },
+    "nextId": 4
+}

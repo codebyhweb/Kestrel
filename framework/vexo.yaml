@@ -1,0 +1,101 @@
+# Vexo Application Manifest
+# One project. One manifest. Every platform.
+# The compiler generates everything platform-specific from this file.
+# All sections are optional — Vexo works with zero configuration.
+
+app:
+  name: Vexo App
+  id: com.vexo.app
+  version: 0.1.0
+  build: 1
+  description: A Vexo application
+
+entry:
+  main: main.vx
+  routes: route.vx
+
+platforms:
+  - android
+  - ios
+  - windows
+  - linux
+  - macos
+  - web
+
+runtime:
+  hot_reload: true
+  cache: true
+  inspector: true
+  production: false
+
+theme:
+  primary: "#3B82F6"
+  danger: "#EF4444"
+  dark: false
+  radius: md
+
+modules:
+  camera: true
+  storage: true
+  http: true
+  location: true
+  notifications: true
+  bluetooth: false
+  nfc: false
+  biometric: false
+  contacts: false
+
+assets:
+  - assets/images/
+  - assets/fonts/
+  - assets/icons/
+
+permissions:
+  camera: Camera access for photos and scanning
+  location: Location access for maps and geofencing
+  storage: File storage access
+  notifications: Push and local notifications
+
+environment:
+  api: https://api.example.com
+  mode: development
+
+splash:
+  image: assets/splash.png
+  background: "#ffffff"
+
+icons:
+  adaptive: assets/icon.png
+
+build:
+  development:
+    optimize: false
+    minify: false
+    debug: true
+  staging:
+    optimize: true
+    minify: false
+    debug: true
+  production:
+    optimize: true
+    minify: true
+    debug: false
+
+links:
+  - vexoapp://
+  - https://vexo.app
+
+locales:
+  - en
+
+ai:
+  enabled: false
+  http: true
+  clipboard: true
+  biometric: false
+  scanner: false
+  filepicker: true
+  share: true
+  audio: false
+  video: false
+  contacts: false

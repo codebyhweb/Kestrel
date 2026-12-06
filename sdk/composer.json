@@ -1,0 +1,26 @@
+{
+    "name": "vexo/runtime",
+    "description": "Vexo — The Native Runtime for PHP. Write plain PHP, get native apps on every platform.",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Vexo\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "scripts": {
+        "run": "php bin/vexo.php run",
+        "build": "php bin/vexo.php build",
+        "devices": "php bin/vexo.php devices",
+        "list": "php bin/vexo.php list"
+    },
+    "bin": [
+        "bin/vexo.php"
+    ],
+    "require": {
+        "php": ">=8.1"
+    }
+}

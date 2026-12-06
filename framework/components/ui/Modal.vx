@@ -1,0 +1,134 @@
+<?php
+use Vexo\Component;
+
+class Modal extends Component
+{
+    public $open = false;
+    public $title = "Modal";
+    public $size = "md"; // sm, md, lg, full
+
+    public function open()
+    {
+        $this->open = true;
+    }
+
+    public function close()
+    {
+        $this->open = false;
+    }
+
+    public function getModalClasses()
+    {
+        $base = "vexo-modal-content vexo-modal-{$this->size}";
+        if ($this->open) {
+            $base .= " vexo-modal-enter";
+        }
+        return $base;
+    }
+}
+?>
+
+<template>
+    <div @if="$open" class="vexo-modal-overlay" @click="close">
+        
+        <div class="{{ $this->getModalClasses() }}" @click="event.stopPropagation()">
+            
+            <div class="vexo-modal-header">
+                <h2>{{ $title }}</h2>
+                <button class="vexo-modal-close" @click="close">&times;</button>
+            </div>
+            
+            <div class="vexo-modal-body">
+                <slot />
+            </div>
+            
+            <div class="vexo-modal-footer">
+                <button class="vexo-btn vexo-btn-ghost" @click="close">Cancel</button>
+            </div>
+            
+        </div>
+        
+    </div>
+</template>
+
+<style>
+    .vexo-modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        animation: fadeIn 0.15s ease;
+    }
+    .vexo-modal-content {
+        background: #fff;
+        border-radius: 16px;
+        padding: 0;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: slideUp 0.2s ease;
+    }
+    .vexo-modal-sm {
+        width: 320px;
+    }
+    .vexo-modal-md {
+        width: 480px;
+    }
+    .vexo-modal-lg {
+        width: 720px;
+    }
+    .vexo-modal-full {
+        width: 100%;
+        margin: 1rem;
+    }
+    .vexo-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #eee;
+    }
+    .vexo-modal-header h2 {
+        margin: 0;
+        font-size: 1.25rem;
+    }
+    .vexo-modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #888;
+        padding: 0;
+        line-height: 1;
+    }
+    .vexo-modal-body {
+        padding: 1.5rem;
+    }
+    .vexo-modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        padding: 1rem 1.5rem;
+        border-top: 1px solid #eee;
+    }
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    @keyframes slideUp {
+        from {
+            transform: translateY(16px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+</style>
