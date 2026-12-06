@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Engine\IR;
+namespace Kestrel\Engine\IR;
 
 /**
  * Parsed style sheet — extracted from <style> blocks.

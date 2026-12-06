@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Kernel;
+namespace Kestrel\Kernel;
 
 /**
- * Vexo Kernel — LayoutEngine.
+ * Kestrel Kernel — LayoutEngine.
  * 
  * Flexbox-based layout computation.
  * Given a tree of nodes with style properties, computes:

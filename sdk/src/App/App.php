@@ -1,13 +1,13 @@
 <?php
 
-namespace Vexo\App;
+namespace Kestrel\App;
 
-use Vexo\Component;
-use Vexo\App\Theme;
-use Vexo\App\Router;
+use Kestrel\Component;
+use Kestrel\App\Theme;
+use Kestrel\App\Router;
 
 /**
- * App Component — the root of every Vexo application.
+ * App Component — the root of every Kestrel application.
  * 
  * Every application has exactly one App.
  * It controls theme, navigation, localization, modules, and lifecycle.
@@ -89,6 +89,6 @@ class App extends Component
         foreach ($this->children as $child) {
             $children .= $child->render();
         }
-        return '<div id="vexo-app" data-vexo-theme="' . (self::$theme?->mode() ?? 'light') . '">' . $children . '</div>';
+        return '<div id="kestrel-app" data-kestrel-theme="' . (self::$theme?->mode() ?? 'light') . '">' . $children . '</div>';
     }
 }

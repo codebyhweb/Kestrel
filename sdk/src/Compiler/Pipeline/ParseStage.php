@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Compiler\Pipeline;
+namespace Kestrel\Compiler\Pipeline;
 
-use Vexo\Engine\Parser\HtmlParser;
+use Kestrel\Engine\Parser\HtmlParser;
 
 /**
  * Pipeline Stage 2: Parse — split into PHP/Template/Style, build IR tree.

@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Runtime;
+namespace Kestrel\Runtime;
 
 /**
- * Vexo Event Bus — simple component-level events.
+ * Kestrel Event Bus — simple component-level events.
  * 
  *   emit("logout");
  *   // → triggers all listeners

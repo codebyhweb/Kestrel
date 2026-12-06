@@ -1,4 +1,4 @@
-# Vexo Language Server (VLS)
+# Kestrel Language Server (VLS)
 
 **One Language Server for every editor** — VS Code, PHPStorm, Cursor, Zed, Neovim.
 
@@ -13,4 +13,4 @@
 - Route awareness
 
 ## Status
-Scaffold — planned LSP implementation over the Vexo compiler (`vexo/src/Compiler/`) and language parsing (`vexo/src/Language/`).
+Scaffold — planned LSP implementation over the Kestrel compiler (`vexo/src/Compiler/`) and language parsing (`vexo/src/Language/`).

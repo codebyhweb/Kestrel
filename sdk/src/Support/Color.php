@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
 /**
  * VSL: Color — color helpers and a Material-inspired palette.

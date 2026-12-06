@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Compiler\Diagnostics;
+namespace Kestrel\Compiler\Diagnostics;
 
 /**
  * Compiler Diagnostics — intelligent error messages and advice.
@@ -129,7 +129,7 @@ class CompilerDiagnostics
      */
     public static function unusedModuleWarning(string $module): string
     {
-        return "⚠  Unused module detected: {$module}. Remove it with 'vexo remove {$module}'.";
+        return "⚠  Unused module detected: {$module}. Remove it with 'kestrel remove {$module}'.";
     }
 
     /**

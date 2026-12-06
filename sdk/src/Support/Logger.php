@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
 /**
  * VSL: Logger — structured logging, integrated with DevTools.
@@ -44,16 +44,16 @@ class Logger
     private static function write(string $level, string $message, array $context): void
     {
         // 1. DevTools logger
-        if (class_exists(\Vexo\DevTools\Logger::class)) {
+        if (class_exists(\Kestrel\DevTools\Logger::class)) {
             try {
                 if ($context) {
                     $message .= ' ' . json_encode($context);
                 }
                 match ($level) {
-                    'debug' => \Vexo\DevTools\Logger::debug($message),
-                    'warning', 'warn' => \Vexo\DevTools\Logger::log($message, 'warn'),
-                    'error' => \Vexo\DevTools\Logger::log($message, 'error'),
-                    default => \Vexo\DevTools\Logger::log($message, 'info'),
+                    'debug' => \Kestrel\DevTools\Logger::debug($message),
+                    'warning', 'warn' => \Kestrel\DevTools\Logger::log($message, 'warn'),
+                    'error' => \Kestrel\DevTools\Logger::log($message, 'error'),
+                    default => \Kestrel\DevTools\Logger::log($message, 'info'),
                 };
                 return;
             } catch (\Throwable $e) {

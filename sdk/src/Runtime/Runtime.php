@@ -1,13 +1,13 @@
 <?php
 
-namespace Vexo\Runtime;
+namespace Kestrel\Runtime;
 
-use Vexo\Component;
+use Kestrel\Component;
 
 /**
- * Vexo Runtime — the living heart of every component.
+ * Kestrel Runtime — the living heart of every component.
  * 
- * This is what makes Vexo feel alive.
+ * This is what makes Kestrel feel alive.
  * 
  * Every component gets a Runtime instance that:
  *  - Watches property changes

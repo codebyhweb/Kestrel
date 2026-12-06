@@ -1,20 +1,20 @@
 # RFC-007: CLI Specification
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-30
 
 ---
 
 ## Summary
 
-Define the Vexo CLI — the command-line interface that developers use to create, build, run, and manage Vexo applications.
+Define the Kestrel CLI — the command-line interface that developers use to create, build, run, and manage Kestrel applications.
 
 ---
 
 ## Motivation
 
-The CLI is the developer's primary interface with Vexo. It should be tiny (no 200 commands), discoverable, and consistent. Every command follows the same pattern.
+The CLI is the developer's primary interface with Kestrel. It should be tiny (no 200 commands), discoverable, and consistent. Every command follows the same pattern.
 
 ---
 
@@ -24,16 +24,16 @@ The CLI is the developer's primary interface with Vexo. It should be tiny (no 20
 
 ```
 ── Project ──────────────────────────
-  new <name>                   Create a new Vexo project
+  new <name>                   Create a new Kestrel project
   run                          Start development server
   build                        Production build → app.vxb
   profile                      Build with performance measurements
   doctor                       Diagnose project setup
 
-── Vexo Hub ────────────────────────
+── Kestrel Hub ────────────────────────
   add <module>                 Install a module
   remove <module>              Remove a module
-  search <query>               Search Vexo Hub
+  search <query>               Search Kestrel Hub
   info <module>                Module details
   publish                      Publish this project as a module
   graph                        Show dependency graph
@@ -47,12 +47,12 @@ The CLI is the developer's primary interface with Vexo. It should be tiny (no 20
   list                         List all components
 
 ── System ──────────────────────────
-  update                       Update Vexo and dependencies
+  update                       Update Kestrel and dependencies
   clean                        Clean build artifacts
   help                         Show this help
 ```
 
-### 2. `vexo run`
+### 2. `kestrel run`
 
 Starts the development server with:
 - Hot reload (file watcher + SSE)
@@ -60,7 +60,7 @@ Starts the development server with:
 - Inspector Protocol
 - Error overlay
 
-### 3. `vexo build`
+### 3. `kestrel build`
 
 Production build with:
 - Full compilation pipeline
@@ -69,14 +69,14 @@ Production build with:
 - Minification
 - Build report
 
-### 4. `vexo new <name>`
+### 4. `kestrel new <name>`
 
 Creates a new project with minimal structure:
 ```
 main.vx
 route.vx
 module.yaml
-vexo.yaml
+kestrel.yaml
 composer.json
 pages/
 components/
@@ -86,17 +86,17 @@ assets/
 
 ### 5. DevTools
 
-Auto-started with `vexo run` on port 2728:
+Auto-started with `kestrel run` on port 2728:
 ```
-POST /__vexo/command  → Execute inspector command
-GET  /__vexo/events   → SSE event stream
-GET  /__vexo/info     → Protocol info
+POST /__kestrel/command  → Execute inspector command
+GET  /__kestrel/events   → SSE event stream
+GET  /__kestrel/info     → Protocol info
 ```
 
 ---
 
 ## Compatibility
 
-- CLI is the only supported way to interact with Vexo
+- CLI is the only supported way to interact with Kestrel
 - All commands return exit code 0 on success, 1 on failure
-- `vexo help` or `vexo` shows the full help text
+- `kestrel help` or `kestrel` shows the full help text

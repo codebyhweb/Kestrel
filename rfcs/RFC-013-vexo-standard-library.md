@@ -1,14 +1,14 @@
-# RFC-013: The Vexo Standard Library (VSL)
+# RFC-013: The Kestrel Standard Library (VSL)
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-31
 
 ---
 
 ## Summary
 
-Define the **Vexo Standard Library (VSL)** — the set of APIs that are **always available** in every Vexo app, with no installation. Just as PHP ships `strlen()`, `json_encode()`, and `array_map()`, Vexo ships its capabilities.
+Define the **Kestrel Standard Library (VSL)** — the set of APIs that are **always available** in every Kestrel app, with no installation. Just as PHP ships `strlen()`, `json_encode()`, and `array_map()`, Kestrel ships its capabilities.
 
 > **If every app needs something, it belongs in the standard library — not as a module.**
 
@@ -16,7 +16,7 @@ Define the **Vexo Standard Library (VSL)** — the set of APIs that are **always
 
 ## Motivation
 
-When someone installs Vexo, they shouldn't immediately need 20 modules.
+When someone installs Kestrel, they shouldn't immediately need 20 modules.
 
 Instead of:
 ```bash
@@ -25,7 +25,7 @@ composer require cache
 composer require env
 ```
 
-Every Vexo app already has:
+Every Kestrel app already has:
 ```php
 Http::get();
 Cache::put();
@@ -39,7 +39,7 @@ The VSL is the default toolbox. Modules are for *optional integrations and advan
 ## The VSL
 
 ```
-VSL (Vexo\Support)
+VSL (Kestrel\Support)
 ├── App           ├── Json          ├── Clipboard
 ├── Http          ├── Date          ├── Notification
 ├── Storage       ├── Time          ├── Animation
@@ -52,7 +52,7 @@ VSL (Vexo\Support)
 ├── Path          └── ...           └── Permission
 ```
 
-No installation. Always available. `Vexo\Support\*`.
+No installation. Always available. `Kestrel\Support\*`.
 
 ---
 
@@ -95,16 +95,16 @@ The VSL creates a clean four-layer architecture:
 Application
         │
         ▼
-Vexo Standard Library   (always available)
+Kestrel Standard Library   (always available)
         │
         ▼
-Vexo Modules            (optional features)
+Kestrel Modules            (optional features)
         │
         ▼
 Kernel & Native Bridge  (execution engine)
 ```
 
-- **Standard Library** = capabilities every Vexo developer can rely on.
+- **Standard Library** = capabilities every Kestrel developer can rely on.
 - **Modules** = optional integrations and advanced features.
 - **Kernel** = the execution engine.
 
@@ -149,7 +149,7 @@ Log::error('Connection failed');
 
 ## Implementation Plan
 
-VSL is implemented in `vexo/src/Support/` as the `Vexo\Support` namespace, plus global helpers in `helpers.php`:
+VSL is implemented in `kestrel/src/Support/` as the `Kestrel\Support` namespace, plus global helpers in `helpers.php`:
 
 - `collect()` — Collection
 - `validate()` — Validator facade

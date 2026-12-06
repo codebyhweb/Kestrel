@@ -1,42 +1,42 @@
 <?php
 
-namespace Vexo\Native\Bridge;
+namespace Kestrel\Native\Bridge;
 
 /**
- * Module Manager — discovers, validates, and manages Vexo modules.
+ * Module Manager — discovers, validates, and manages Kestrel modules.
  * 
- *   vexo add camera     ← ModuleManager::install('camera')
- *   vexo list           ← ModuleManager::discover()
+ *   kestrel add camera     ← ModuleManager::install('camera')
+ *   kestrel list           ← ModuleManager::discover()
  * 
  * Modules are organized by level:
- *   - Core:     Built into Vexo (Camera, Storage, HTTP, etc.)
+ *   - Core:     Built into Kestrel (Camera, Storage, HTTP, etc.)
  *   - Partner:  Maintained with partners (Stripe, Firebase, etc.)
  *   - Community: Built by anyone
  */
 class ModuleManager
 {
     /**
-     * Core modules built into Vexo.
+     * Core modules built into Kestrel.
      * These are always available — no installation needed.
      */
     const CORE_MODULES = [
-        'camera' => 'Vexo\\Native\\Camera',
-        'storage' => 'Vexo\\Native\\Storage',
-        'http' => 'Vexo\\Native\\Http',
-        'location' => 'Vexo\\Native\\Location',
-        'notification' => 'Vexo\\Native\\Notification',
-        'clipboard' => 'Vexo\\Native\\Clipboard',
-        'contacts' => 'Vexo\\Native\\Modules\\Contacts',
-        'bluetooth' => 'Vexo\\Native\\Modules\\Bluetooth',
-        'wifi' => 'Vexo\\Native\\Modules\\Wifi',
-        'nfc' => 'Vexo\\Native\\Modules\\Nfc',
-        'biometric' => 'Vexo\\Native\\Modules\\Biometric',
-        'scanner' => 'Vexo\\Native\\Modules\\Scanner',
-        'filepicker' => 'Vexo\\Native\\Modules\\FilePicker',
-        'share' => 'Vexo\\Native\\Modules\\Share',
-        'audio' => 'Vexo\\Native\\Modules\\Audio',
-        'video' => 'Vexo\\Native\\Modules\\Video',
-        'permission' => 'Vexo\\Native\\Modules\\Permission',
+        'camera' => 'Kestrel\\Native\\Camera',
+        'storage' => 'Kestrel\\Native\\Storage',
+        'http' => 'Kestrel\\Native\\Http',
+        'location' => 'Kestrel\\Native\\Location',
+        'notification' => 'Kestrel\\Native\\Notification',
+        'clipboard' => 'Kestrel\\Native\\Clipboard',
+        'contacts' => 'Kestrel\\Native\\Modules\\Contacts',
+        'bluetooth' => 'Kestrel\\Native\\Modules\\Bluetooth',
+        'wifi' => 'Kestrel\\Native\\Modules\\Wifi',
+        'nfc' => 'Kestrel\\Native\\Modules\\Nfc',
+        'biometric' => 'Kestrel\\Native\\Modules\\Biometric',
+        'scanner' => 'Kestrel\\Native\\Modules\\Scanner',
+        'filepicker' => 'Kestrel\\Native\\Modules\\FilePicker',
+        'share' => 'Kestrel\\Native\\Modules\\Share',
+        'audio' => 'Kestrel\\Native\\Modules\\Audio',
+        'video' => 'Kestrel\\Native\\Modules\\Video',
+        'permission' => 'Kestrel\\Native\\Modules\\Permission',
     ];
 
     /**
@@ -84,9 +84,9 @@ class ModuleManager
     /**
      * Install a module.
      * 
-     *   vexo add camera    → already core, no action needed
-     *   vexo add stripe    → composer require vexo/stripe
-     *   vexo add firebase  → composer require vexo/firebase
+     *   kestrel add camera    → already core, no action needed
+     *   kestrel add stripe    → composer require kestrel/stripe
+     *   kestrel add firebase  → composer require kestrel/firebase
      */
     public static function install(string $moduleName): string
     {
@@ -96,7 +96,7 @@ class ModuleManager
         }
 
         // For partner/community modules, run composer require
-        $package = "vexo/{$moduleName}";
+        $package = "kestrel/{$moduleName}";
         $output = shell_exec("composer require {$package} 2>&1");
 
         if ($output === null) {
@@ -115,7 +115,7 @@ class ModuleManager
             return true;
         }
 
-        $class = self::CORE_MODULES[$moduleName] ?? "Vexo\\Native\\Modules\\" . ucfirst($moduleName);
+        $class = self::CORE_MODULES[$moduleName] ?? "Kestrel\\Native\\Modules\\" . ucfirst($moduleName);
         return class_exists($class);
     }
 
@@ -134,7 +134,7 @@ class ModuleManager
     private static function scanVendorModules(string $level): array
     {
         $modules = [];
-        $vendorDir = dirname(__DIR__, 4) . '/vendor/vexo';
+        $vendorDir = dirname(__DIR__, 4) . '/vendor/kestrel';
 
         if (!is_dir($vendorDir)) return $modules;
 
@@ -142,7 +142,7 @@ class ModuleManager
         foreach ($items as $item) {
             if ($item === '.' || $item === '..') continue;
 
-            $moduleClass = "Vexo\\{$item}\\{$item}";
+            $moduleClass = "Kestrel\\{$item}\\{$item}";
             if (class_exists($moduleClass)) {
                 $modules[$item] = [
                     'class' => $moduleClass,

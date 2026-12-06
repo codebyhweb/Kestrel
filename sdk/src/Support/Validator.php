@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
-use Vexo\Language\Validation;
+use Kestrel\Language\Validation;
 
 /**
  * VSL: Validator — form/data validation facade.

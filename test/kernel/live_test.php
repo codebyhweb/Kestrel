@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Vexo Live / Hot Swap test — RFC-014.
+ * Kestrel Live / Hot Swap test — RFC-014.
  * 
  * Validates the launch workflow:
- *   DeviceRegistry, HotSwap patches, VexoConnect, LiveServer state.
+ *   DeviceRegistry, HotSwap patches, KestrelConnect, LiveServer state.
  * 
  * Usage:
  *   php tests/kernel/live_test.php
@@ -12,11 +12,11 @@
 
 require __DIR__ . '/bootstrap.php';
 
-use Vexo\DevTools\DeviceRegistry;
-use Vexo\DevTools\HotSwap;
-use Vexo\DevTools\VexoConnect;
-use Vexo\DevTools\LiveServer;
-use Vexo\CompiledComponent;
+use Kestrel\DevTools\DeviceRegistry;
+use Kestrel\DevTools\HotSwap;
+use Kestrel\DevTools\KestrelConnect;
+use Kestrel\DevTools\LiveServer;
+use Kestrel\CompiledComponent;
 
 $pass = 0;
 $fail = 0;
@@ -33,7 +33,7 @@ function check(string $label, bool $condition): void
     }
 }
 
-echo "🚀 Vexo Live / Hot Swap Test (RFC-014)\n\n";
+echo "🚀 Kestrel Live / Hot Swap Test (RFC-014)\n\n";
 
 // ──────────────────────────────────────────────
 // 1. DeviceRegistry
@@ -61,7 +61,7 @@ $registry->forget($id3);
 check('forget removes', $registry->get($id3) === null);
 
 // File persistence survives the stateless dev server
-$stateFile = sys_get_temp_dir() . '/vexo_devices_' . uniqid() . '.json';
+$stateFile = sys_get_temp_dir() . '/kestrel_devices_' . uniqid() . '.json';
 DeviceRegistry::useFile($stateFile);
 $r2 = new DeviceRegistry();
 $r2->register('android', 'Pixel 10', '10.0.0.5:3000');
@@ -81,8 +81,8 @@ echo "\n2. HotSwap\n";
 
 $component = new CompiledComponent(
     'Home',
-    'Vexo\\Components',
-    "class Home extends \\Vexo\\Component { public function render(): string { return '<h1>Hello</h1>'; } }",
+    'Kestrel\\Components',
+    "class Home extends \\Kestrel\\Component { public function render(): string { return '<h1>Hello</h1>'; } }",
     '<h1>Hello</h1>',
     'h1 { color: red; }',
     [],
@@ -110,8 +110,8 @@ check('apply removes component', !isset($removed['Home']));
 // Diff
 $newComponent = new CompiledComponent(
     'Home',
-    'Vexo\\Components',
-    "class Home extends \\Vexo\\Component { public function render(): string { return '<h1>Updated</h1>'; } }",
+    'Kestrel\\Components',
+    "class Home extends \\Kestrel\\Component { public function render(): string { return '<h1>Updated</h1>'; } }",
     '<h1>Updated</h1>',
     'h1 { color: red; }',
     [],
@@ -139,10 +139,10 @@ check('patchesSince returns newer', count(LiveServer::patchesSince(0)) === 2);
 check('patchesSince respects revision', count(LiveServer::patchesSince($patch['revision'])) === 1);
 
 // ──────────────────────────────────────────────
-// 4. VexoConnect
+// 4. KestrelConnect
 // ──────────────────────────────────────────────
-echo "\n4. VexoConnect\n";
-$connect = new VexoConnect($registry);
+echo "\n4. KestrelConnect\n";
+$connect = new KestrelConnect($registry);
 
 $pair = $connect->pair('android', 'Pixel 10', '192.168.1.20:3000');
 check('pair ok', $pair['ok'] === true);

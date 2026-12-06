@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Protocol;
+namespace Kestrel\Protocol;
 
 /**
  * Component Protocol — one lifecycle, no platform differences.

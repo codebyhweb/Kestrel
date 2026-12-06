@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Engine\IR;
+namespace Kestrel\Engine\IR;
 
 /**
  * The complete IR document for a single .vx component.
  * 
- * This is the root object produced by the Vexo Parser.
+ * This is the root object produced by the Kestrel Parser.
  * Platform renderers consume this to produce native UI.
  * 
  *   ComponentDocument {

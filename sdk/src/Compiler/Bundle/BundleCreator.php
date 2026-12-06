@@ -1,10 +1,10 @@
 <?php
 
-namespace Vexo\Compiler\Bundle;
+namespace Kestrel\Compiler\Bundle;
 
-use Vexo\Compiler\Bundle\VexoBundle;
-use Vexo\Compiler\Cache\CompileCache;
-use Vexo\Engine\VexoEngine;
+use Kestrel\Compiler\Bundle\KestrelBundle;
+use Kestrel\Compiler\Cache\CompileCache;
+use Kestrel\Engine\KestrelEngine;
 
 /**
  * Bundle Creator — compiles .vx files into .vxb bundles.
@@ -17,9 +17,9 @@ use Vexo\Engine\VexoEngine;
 class BundleCreator
 {
     private string $projectPath;
-    private VexoEngine $engine;
+    private KestrelEngine $engine;
     private CompileCache $cache;
-    private VexoBundle $bundle;
+    private KestrelBundle $bundle;
 
     /** Build mode: 'development', 'profile', 'production' */
     private string $mode = 'development';
@@ -37,9 +37,9 @@ class BundleCreator
     {
         $this->projectPath = $projectPath;
         $this->mode = $mode;
-        $this->engine = new VexoEngine();
-        $this->cache = new CompileCache($projectPath . '/.vexo/cache');
-        $this->bundle = new VexoBundle();
+        $this->engine = new KestrelEngine();
+        $this->cache = new CompileCache($projectPath . '/.kestrel/cache');
+        $this->bundle = new KestrelBundle();
     }
 
     /**
@@ -89,7 +89,7 @@ class BundleCreator
             'mode' => $this->mode,
             'project' => basename($this->projectPath),
             'builtAt' => date('c'),
-            'vexoVersion' => '1.0.0',
+            'kestrelVersion' => '1.0.0',
         ];
 
         $totalTime = (microtime(true) - $start) * 1000;
@@ -314,7 +314,7 @@ class BundleCreator
      */
     public function writeBundle(string $outputPath = null): string
     {
-        $path = $outputPath ?? $this->projectPath . '/.vexo/app.vxb';
+        $path = $outputPath ?? $this->projectPath . '/.kestrel/app.vxb';
         $this->bundle->write($path);
         $this->cache->write();
         return $path;

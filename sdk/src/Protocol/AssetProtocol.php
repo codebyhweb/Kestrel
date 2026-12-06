@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Protocol;
+namespace Kestrel\Protocol;
 
 /**
  * Asset Protocol — image, video, font, SVG, JSON all go through one loader.

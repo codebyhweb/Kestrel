@@ -1,13 +1,13 @@
-# Vexo Specification (VXS)
+# Kestrel Specification (VXS)
 
 > **The implementation must follow the specification — not the other way around.**
 
-This directory is the authoritative specification for the Vexo platform.
+This directory is the authoritative specification for the Kestrel platform.
 It is versioned, and any implementation must conform to it.
 
 ---
 
-## The Vexo Runtime Contract (RFC-012)
+## The Kestrel Runtime Contract (RFC-012)
 
 > **Everything is Executable PHP.**
 
@@ -35,9 +35,9 @@ difference. See [`rfcs/RFC-012`](../rfcs/RFC-012-vexo-runtime-contract.md).
 
 ---
 
-## The Vexo Standard Library (RFC-013)
+## The Kestrel Standard Library (RFC-013)
 
-`Vexo\Support\*` is always available — no installation. See
+`Kestrel\Support\*` is always available — no installation. See
 [`rfcs/RFC-013`](../rfcs/RFC-013-vexo-standard-library.md). The VSL is
 automatically exposed in compiled `.vx` components (no `use` statements).
 
@@ -46,7 +46,7 @@ automatically exposed in compiled `.vx` components (no `use` statements).
 ## Specification Rules
 
 1. **Versioning.** Each protocol is versioned independently. A major version bump is breaking; a minor is additive.
-2. **Conformance.** Any implementation may exist, but it must speak the protocol. Non-conforming parts are not part of Vexo.
+2. **Conformance.** Any implementation may exist, but it must speak the protocol. Non-conforming parts are not part of Kestrel.
 3. **Replaceability.** Compiler, renderer, kernel, module — everything is replaceable behind its protocol.
 4. **No leakage.** A protocol consumer must never depend on a specific implementation's internals.
 

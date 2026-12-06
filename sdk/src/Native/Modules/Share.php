@@ -1,16 +1,16 @@
 <?php
 
-namespace Vexo\Native\Modules;
+namespace Kestrel\Native\Modules;
 
-use Vexo\Native\Bridge\Module;
-use Vexo\Native\Bridge\NativeBridge;
+use Kestrel\Native\Bridge\Module;
+use Kestrel\Native\Bridge\NativeBridge;
 
 /**
  * Share Module — share content to other apps.
  * 
  *   Share::text('Hello World');
  *   Share::file('/path/to/photo.jpg');
- *   Share::url('https://vexo.dev');
+ *   Share::url('https://kestrel.dev');
  *   Share::multiple(['text' => 'Check this out', 'url' => 'https://...']);
  */
 class Share extends Module

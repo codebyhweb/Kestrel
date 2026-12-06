@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Design;
+namespace Kestrel\Design;
 
-use Vexo\Native\Bridge\PlatformDetector;
+use Kestrel\Native\Bridge\PlatformDetector;
 
 /**
- * Vexo Motion System — animations that adapt to platform conventions.
+ * Kestrel Motion System — animations that adapt to platform conventions.
  * 
  *   <div animation="fade">
  *   <div animation="slide-up">
@@ -101,24 +101,24 @@ class MotionSystem
     public static function toCss(): string
     {
         return <<<CSS
-.vexo-fade {
+.kestrel-fade {
     opacity: 0;
     transition: opacity 0.3s ease;
 }
-.vexo-fade.vexo-enter { opacity: 1; }
+.kestrel-fade.kestrel-enter { opacity: 1; }
 
-.vexo-slide-up {
+.kestrel-slide-up {
     transform: translateY(20px);
     opacity: 0;
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
-.vexo-slide-up.vexo-enter { transform: translateY(0); opacity: 1; }
+.kestrel-slide-up.kestrel-enter { transform: translateY(0); opacity: 1; }
 
-.vexo-scale {
+.kestrel-scale {
     transform: scale(0);
     transition: transform 0.3s ease;
 }
-.vexo-scale.vexo-enter { transform: scale(1); }
+.kestrel-scale.kestrel-enter { transform: scale(1); }
 CSS;
     }
 

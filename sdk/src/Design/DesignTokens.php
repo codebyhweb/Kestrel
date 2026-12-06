@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Design;
+namespace Kestrel\Design;
 
 /**
- * Vexo Design Tokens — semantic design values that adapt to each platform.
+ * Kestrel Design Tokens — semantic design values that adapt to each platform.
  * 
  * Instead of hardcoding pixel values, use design tokens:
  * 

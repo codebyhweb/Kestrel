@@ -1,11 +1,11 @@
 {
     "name": "vexo/runtime",
-    "description": "Vexo — The Native Runtime for PHP. Write plain PHP, get native apps on every platform.",
+    "description": "Kestrel — The Native Runtime for PHP. Write plain PHP, get native apps on every platform.",
     "type": "library",
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Vexo\\": "src/"
+            "Kestrel\\": "src/"
         },
         "files": [
             "src/helpers.php"

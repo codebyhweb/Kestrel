@@ -1,4 +1,4 @@
-# Vexo Templates
+# Kestrel Templates
 
 Official starter kits (installed via `vexo create <name>`):
 
@@ -8,4 +8,4 @@ School · CRM · Portfolio · Landing · FinTech · Healthcare
 ```
 
 ## Status
-Scaffold — planned template repository distributed via Vexo Hub.
+Scaffold — planned template repository distributed via Kestrel Hub.

@@ -1,18 +1,18 @@
 <?php
 
-namespace Vexo\Hub;
+namespace Kestrel\Hub;
 
 /**
- * Vexo Hub Registry — the central module registry.
+ * Kestrel Hub Registry — the central module registry.
  * 
  * Manages installed modules, their manifests, dependencies,
- * and communicates with Vexo Hub (the marketplace).
+ * and communicates with Kestrel Hub (the marketplace).
  * 
- *   vexo add camera     → HubRegistry::install('camera')
- *   vexo remove maps    → HubRegistry::uninstall('maps')
- *   vexo search chart   → HubRegistry::search('chart')
- *   vexo info firebase  → HubRegistry::info('firebase')
- *   vexo graph          → HubRegistry::dumpGraph()
+ *   kestrel add camera     → HubRegistry::install('camera')
+ *   kestrel remove maps    → HubRegistry::uninstall('maps')
+ *   kestrel search chart   → HubRegistry::search('chart')
+ *   kestrel info firebase  → HubRegistry::info('firebase')
+ *   kestrel graph          → HubRegistry::dumpGraph()
  */
 class HubRegistry
 {
@@ -24,7 +24,7 @@ class HubRegistry
 
     /**
      * Load all installed modules from the project.
-     * Scans the project root and vexo_modules/ directory.
+     * Scans the project root and kestrel_modules/ directory.
      */
     public static function load(string $projectPath = null): array
     {
@@ -52,8 +52,8 @@ class HubRegistry
             }
         }
 
-        // Load modules from vendor/vexo
-        $vendorDir = $projectPath . '/vendor/vexo';
+        // Load modules from vendor/kestrel
+        $vendorDir = $projectPath . '/vendor/kestrel';
         if (is_dir($vendorDir)) {
             foreach (scandir($vendorDir) as $item) {
                 if ($item === '.' || $item === '..') continue;
@@ -74,9 +74,9 @@ class HubRegistry
     /**
      * Install a module.
      * 
-     *   vexo add camera
-     *   vexo add maps
-     *   vexo add sqlite
+     *   kestrel add camera
+     *   kestrel add maps
+     *   kestrel add sqlite
      * 
      * @return array ['success' => bool, 'message' => string]
      */
@@ -103,8 +103,8 @@ class HubRegistry
             return ['success' => true, 'message' => "✓ '{$name}' is a core module — already available.", 'level' => 'core'];
         }
 
-        // Install via Composer (Vexo Hub package)
-        $package = "vexo/{$name}";
+        // Install via Composer (Kestrel Hub package)
+        $package = "kestrel/{$name}";
         $output = shell_exec("composer require {$package} 2>&1");
 
         if ($output === null) {
@@ -115,13 +115,13 @@ class HubRegistry
         self::$loaded = false;
         self::load();
 
-        return ['success' => true, 'message' => "✓ Installed '{$name}' from Vexo Hub."];
+        return ['success' => true, 'message' => "✓ Installed '{$name}' from Kestrel Hub."];
     }
 
     /**
      * Uninstall a module.
      * 
-     *   vexo remove maps
+     *   kestrel remove maps
      */
     public static function uninstall(string $name): array
     {
@@ -132,7 +132,7 @@ class HubRegistry
             return ['success' => false, 'message' => "⚠ '{$name}' is a core module and cannot be removed."];
         }
 
-        $package = "vexo/{$name}";
+        $package = "kestrel/{$name}";
         $output = shell_exec("composer remove {$package} 2>&1");
 
         if ($output === null) {
@@ -144,10 +144,10 @@ class HubRegistry
     }
 
     /**
-     * Search for modules on Vexo Hub.
+     * Search for modules on Kestrel Hub.
      * 
-     *   vexo search chart
-     *   vexo search camera
+     *   kestrel search chart
+     *   kestrel search camera
      */
     public static function search(string $query): array
     {
@@ -206,7 +206,7 @@ class HubRegistry
     /**
      * Get detailed info about a module.
      * 
-     *   vexo info firebase
+     *   kestrel info firebase
      */
     public static function info(string $name): ?array
     {
@@ -224,18 +224,18 @@ class HubRegistry
                 'platforms' => $m->platforms,
                 'permissions' => $m->permissions,
                 'dependencies' => $m->dependencies,
-                'vexo' => $m->vexoVersion,
+                'kestrel' => $m->kestrelVersion,
                 'installed' => true,
             ];
         }
 
         // Check known modules
         $known = [
-            'maps' => ['description' => 'Maps and location services', 'level' => 'partner', 'author' => 'Vexo Partners'],
-            'firebase' => ['description' => 'Firebase Auth, Firestore, Analytics', 'level' => 'partner', 'author' => 'Vexo Partners'],
-            'stripe' => ['description' => 'Payment processing', 'level' => 'partner', 'author' => 'Stripe + Vexo'],
-            'sqlite' => ['description' => 'Local SQLite database', 'level' => 'core', 'author' => 'Vexo Team'],
-            'ai' => ['description' => 'AI/ML APIs', 'level' => 'partner', 'author' => 'Vexo Partners'],
+            'maps' => ['description' => 'Maps and location services', 'level' => 'partner', 'author' => 'Kestrel Partners'],
+            'firebase' => ['description' => 'Firebase Auth, Firestore, Analytics', 'level' => 'partner', 'author' => 'Kestrel Partners'],
+            'stripe' => ['description' => 'Payment processing', 'level' => 'partner', 'author' => 'Stripe + Kestrel'],
+            'sqlite' => ['description' => 'Local SQLite database', 'level' => 'core', 'author' => 'Kestrel Team'],
+            'ai' => ['description' => 'AI/ML APIs', 'level' => 'partner', 'author' => 'Kestrel Partners'],
         ];
 
         if (isset($known[$name])) {
@@ -250,7 +250,7 @@ class HubRegistry
                 'platforms' => ['android', 'ios', 'web'],
                 'permissions' => [],
                 'dependencies' => [],
-                'vexo' => '^1.0',
+                'kestrel' => '^1.0',
                 'installed' => false,
             ];
         }
@@ -261,7 +261,7 @@ class HubRegistry
     /**
      * Build and dump the dependency graph.
      * 
-     *   vexo graph
+     *   kestrel graph
      */
     public static function dumpGraph(): array
     {
@@ -294,9 +294,9 @@ class HubRegistry
     }
 
     /**
-     * Publish a module to Vexo Hub.
+     * Publish a module to Kestrel Hub.
      * 
-     *   vexo publish
+     *   kestrel publish
      */
     public static function publish(string $projectPath = null): array
     {
@@ -304,10 +304,10 @@ class HubRegistry
         $manifest = ModuleManifest::load($projectPath . '/module.yaml');
 
         if (!$manifest) {
-            return ['success' => false, 'message' => "⚠ No module.yaml found. Create one with 'vexo init'."];
+            return ['success' => false, 'message' => "⚠ No module.yaml found. Create one with 'kestrel init'."];
         }
 
-        // In production, this would upload to Vexo Hub
+        // In production, this would upload to Kestrel Hub
         // For now, validate and report
         $errors = [];
 
@@ -320,7 +320,7 @@ class HubRegistry
 
         return [
             'success' => true,
-            'message' => "✓ '{$manifest->name}' v{$manifest->version} published to Vexo Hub.",
+            'message' => "✓ '{$manifest->name}' v{$manifest->version} published to Kestrel Hub.",
             'manifest' => [
                 'name' => $manifest->name,
                 'version' => $manifest->version,

@@ -1,9 +1,9 @@
-# The Vexo Organization
+# The Kestrel Organization
 
-> **Vexo is not a framework. It is a platform made of many interoperable projects.**
+> **Kestrel is not a framework. It is a platform made of many interoperable projects.**
 
-Think of Vexo like Microsoft, Google, or JetBrains — everything has a purpose.
-Each project communicates through the [Vexo Protocols](specs/vxs-0.1/) (RFC-011),
+Think of Kestrel like Microsoft, Google, or JetBrains — everything has a purpose.
+Each project communicates through the [Kestrel Protocols](specs/vxs-0.1/) (RFC-011),
 can be replaced independently, and follows the VXS specification (RFC-012).
 
 ```
@@ -21,7 +21,7 @@ can be replaced independently, and follows the VXS specification (RFC-012).
 | Project | Purpose | Code |
 |---------|---------|------|
 | **SDK** ⭐ | Installed once, on PATH. The whole toolkit: CLI + compiler + parser + runtime + kernel + engine + build tools + managers. Ships embedded PHP. | [`sdk/`](sdk/) (bin/, src/) |
-| **Framework** ⭐ | The starter application developers use — a working Vexo app built on the SDK. | [`framework/`](framework/) (the runnable app) |
+| **Framework** ⭐ | The starter application developers use — a working Kestrel app built on the SDK. | [`framework/`](framework/) (the runnable app) |
 
 The SDK is the single home of the consolidated toolchain. Each sub-system lives
 inside `sdk/src/`:
@@ -32,9 +32,9 @@ inside `sdk/src/`:
 | Compiler | `.vx` → AST → IR → `.vxb`. | [`sdk/src/Compiler/`](sdk/src/Compiler/), [`sdk/src/Language/`](sdk/src/Language/) |
 | Kernel | Executes `.vxb` bundles. | [`sdk/src/Kernel/`](sdk/src/Kernel/) |
 | Engine | Low-level execution engine shared by renderers. | [`sdk/src/Engine/`](sdk/src/Engine/) |
-| CLI | `vexo` commands. | [`sdk/src/CLI/`](sdk/src/CLI/), [`sdk/bin/`](sdk/bin/) |
-| Live (backend) | Live Server + Hot Swap for the Vexo Live mobile app. | [`sdk/src/DevTools/`](sdk/src/DevTools/) |
-| Connect | Background service: USB, Wi-Fi pairing, logs, Hot Swap. | [`sdk/src/DevTools/VexoConnect.php`](sdk/src/DevTools/VexoConnect.php) |
+| CLI | `kestrel` commands. | [`sdk/src/CLI/`](sdk/src/CLI/), [`sdk/bin/`](sdk/bin/) |
+| Live (backend) | Live Server + Hot Swap for the Kestrel Live mobile app. | [`sdk/src/DevTools/`](sdk/src/DevTools/) |
+| Connect | Background service: USB, Wi-Fi pairing, logs, Hot Swap. | [`sdk/src/DevTools/KestrelConnect.php`](sdk/src/DevTools/KestrelConnect.php) |
 | Hub | Community marketplace. | [`sdk/src/Hub/`](sdk/src/Hub/) |
 | DevTools + Inspector Protocol | Inspector, Performance, Timeline, Memory, Logs, State. | [`sdk/src/DevTools/`](sdk/src/DevTools/) |
 | Modules | Official native modules (Camera, Storage, Bluetooth...). | [`sdk/src/Native/`](sdk/src/Native/) |
@@ -53,9 +53,9 @@ inside `sdk/src/`:
 
 | Project | Purpose | Code |
 |---------|---------|------|
-| [Formatter](formatter/) | `vexo format`. | scaffold |
-| [Linter](linter/) | `vexo lint`. | scaffold |
-| [Test](test/) | `vexo test`. | [`test/`](test/) |
+| [Formatter](formatter/) | `kestrel format`. | scaffold |
+| [Linter](linter/) | `kestrel lint`. | scaffold |
+| [Test](test/) | `kestrel test`. | [`test/`](test/) |
 | [Docs](docs/) | Official documentation site. | [`README.md`](README.md), [`specs/`](specs/), [`rfcs/`](rfcs/) |
 | [Playground](playground/) | Online `.vx` editor in the browser. | scaffold |
 | [Cloud](cloud/) | Build, OTA, CI/CD, crash reports, analytics. | scaffold |
@@ -73,7 +73,7 @@ Developer → SDK → Compiler → .vxb → Kernel → Engine → Platform Rende
 ```
 
 - **Kernel** manages application lifecycle and services.
-- **Engine** turns the Vexo UI tree into native views efficiently.
+- **Engine** turns the Kestrel UI tree into native views efficiently.
 
 ---
 
@@ -84,4 +84,4 @@ Developer → SDK → Compiler → .vxb → Kernel → Engine → Platform Rende
 3. **One purpose per project** — new features fit into an existing project.
 4. **Replaceable** — any project can be swapped behind its protocol.
 
-See [RFC-015](rfcs/RFC-015-vexo-organization.md).
+See [RFC-015](rfcs/RFC-015-kestrel-organization.md).

@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Language;
+namespace Kestrel\Language;
 
 /**
- * Vexo Validation — automatic form validation from rules().
+ * Kestrel Validation — automatic form validation from rules().
  * 
  * In your component:
  * 

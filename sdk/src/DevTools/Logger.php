@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
- * Vexo Logger — structured logging for DevTools.
+ * Kestrel Logger — structured logging for DevTools.
  * 
  *   log('Login successful');
  *   debug($user);

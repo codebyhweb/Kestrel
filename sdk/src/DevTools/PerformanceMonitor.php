@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
  * Performance Monitor — collect and expose performance metrics.

@@ -1,4 +1,4 @@
-# Vexo JetBrains Plugin
+# Kestrel JetBrains Plugin
 
 For **PHPStorm** and **IntelliJ IDEA**. Same features as the VS Code extension.
 

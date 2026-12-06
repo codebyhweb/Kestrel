@@ -1,12 +1,12 @@
 <?php
 
-namespace Vexo;
+namespace Kestrel;
 
 /**
- * Vexo Manifest — the typed wrapper around vexo.yaml.
+ * Kestrel Manifest — the typed wrapper around kestrel.yaml.
  * 
- * vexo.yaml is the Application Manifest — the single authoritative description
- * of the entire Vexo application. This class provides typed access to every
+ * kestrel.yaml is the Application Manifest — the single authoritative description
+ * of the entire Kestrel application. This class provides typed access to every
  * section, with sensible defaults and validation.
  * 
  * Usage:
@@ -16,7 +16,7 @@ namespace Vexo;
  *   $manifest->hasModule('camera'); // true
  *   $manifest->runtime('hot_reload'); // true
  * 
- * All sections are optional — Vexo works with zero configuration.
+ * All sections are optional — Kestrel works with zero configuration.
  * But when you define it, this is the single source of truth.
  */
 class Manifest
@@ -45,7 +45,7 @@ class Manifest
         // app — resolve the app root from the working directory (set explicitly
         // by entry points like main.vx).
         $projectPath = $projectPath ?? getcwd();
-        $path = $projectPath . '/vexo.yaml';
+        $path = $projectPath . '/kestrel.yaml';
 
         if (file_exists($path)) {
             $config = Config::load($projectPath);
@@ -162,7 +162,7 @@ class Manifest
      */
     public function name(): string
     {
-        return $this->data['app']['name'] ?? 'Vexo App';
+        return $this->data['app']['name'] ?? 'Kestrel App';
     }
 
     /**
@@ -170,7 +170,7 @@ class Manifest
      */
     public function id(): string
     {
-        return $this->data['app']['id'] ?? 'com.vexo.app';
+        return $this->data['app']['id'] ?? 'com.kestrel.example';
     }
 
     /**

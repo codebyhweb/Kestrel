@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Native\Bridge;
+namespace Kestrel\Native\Bridge;
 
 /**
- * Base Module — every Vexo module extends this.
+ * Base Module — every Kestrel module extends this.
  * 
  * A module provides a consistent PHP API across all platforms.
  * 
@@ -13,7 +13,7 @@ namespace Vexo\Native\Bridge;
  *   }
  * 
  * Module levels:
- *   - Core:     Maintained by the Vexo team
+ *   - Core:     Maintained by the Kestrel team
  *   - Partner:  Maintained with trusted companies
  *   - Community: Built by anyone
  */
@@ -91,10 +91,10 @@ abstract class Module
     }
 
     /**
-     * Get the module's package name (for vexo add).
+     * Get the module's package name (for kestrel add).
      */
     public static function package(): string
     {
-        return 'vexo/' . static::name();
+        return 'kestrel/' . static::name();
     }
 }

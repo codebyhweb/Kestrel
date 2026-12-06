@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Kernel;
+namespace Kestrel\Kernel;
 
-use Vexo\Component;
+use Kestrel\Component;
 
 /**
- * Vexo Kernel — EventSystem.
+ * Kestrel Kernel — EventSystem.
  * 
  * All user interactions flow through the Kernel's EventSystem.
  * No component talks directly to another.

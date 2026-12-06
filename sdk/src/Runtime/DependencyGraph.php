@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Runtime;
+namespace Kestrel\Runtime;
 
 /**
  * Dependency Graph — maps component properties to template elements.
@@ -86,7 +86,7 @@ class DependencyGraph
      * Build the graph from a compiled template analysis.
      * 
      * Called by the compiler after parsing:
-     *   <h1 data-vexo-el="h1_count">{{ $count }}</h1>
+     *   <h1 data-kestrel-el="h1_count">{{ $count }}</h1>
      * 
      * @param array $analysis [['property' => 'count', 'elementId' => 'h1_count'], ...]
      */

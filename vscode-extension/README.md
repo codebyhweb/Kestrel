@@ -1,6 +1,6 @@
-# Vexo VS Code Extension
+# Kestrel VS Code Extension
 
-Uses the [Vexo Language Server](../language-server/).
+Uses the [Kestrel Language Server](../language-server/).
 
 ## Provides
 - Syntax highlighting for `.vx`

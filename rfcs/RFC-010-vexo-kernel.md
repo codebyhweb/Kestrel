@@ -1,14 +1,14 @@
-# RFC-010: Vexo Kernel
+# RFC-010: Kestrel Kernel
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-30
 
 ---
 
 ## Summary
 
-Define the **Vexo Kernel** — a small, portable runtime core that executes `.vxb` bundles. The Kernel is the bridge between compiled components and native platform adapters. `app()` becomes a **facade** over the Kernel.
+Define the **Kestrel Kernel** — a small, portable runtime core that executes `.vxb` bundles. The Kernel is the bridge between compiled components and native platform adapters. `app()` becomes a **facade** over the Kernel.
 
 ---
 
@@ -27,12 +27,12 @@ It does not compile. It does not edit code. It only runs.
 ```
                 Your App (.vx)
                       │
-              Vexo Compiler
+              Kestrel Compiler
                       │
                  app.vxb Bundle
                       │
                 ┌─────────────┐
-                │ Vexo Kernel │
+                │ Kestrel Kernel │
                 └─────────────┘
                       │
       ┌────────┬──────┴──────┬────────┐
@@ -85,7 +85,7 @@ Manages the full lifecycle of every component instance:
 
 Receives a component tree and produces native widgets.
 
-The Renderer is **not** a single implementation. Each platform has a renderer that knows how to create native UI from Vexo's IR:
+The Renderer is **not** a single implementation. Each platform has a renderer that knows how to create native UI from Kestrel's IR:
 
 ```php
 interface RendererInterface {
@@ -144,10 +144,10 @@ Manages all timing without blocking the render loop:
 
 ### 8. ModuleLoader
 
-Loads modules at runtime from `.vxm` (Vexo Module) files:
+Loads modules at runtime from `.vxm` (Kestrel Module) files:
 
 ```
-vexo add camera  →  Modules/camera.vxm stored locally
+kestrel add camera  →  Modules/camera.vxm stored locally
                          ↓
                    ModuleLoader.load('camera')
                          ↓
@@ -158,7 +158,7 @@ No restart required during development.
 
 ### 9. NativeBridge
 
-Converts unified Vexo API calls into platform-specific implementations:
+Converts unified Kestrel API calls into platform-specific implementations:
 
 ```php
 // Developer writes:
@@ -173,7 +173,7 @@ NativeBridge::call('camera', 'capture', []);
 
 ### 10. PlatformAdapter
 
-The **only** native code in Vexo. Each OS gets a thin adapter:
+The **only** native code in Kestrel. Each OS gets a thin adapter:
 
 | Platform | Adapter | Language |
 |----------|---------|----------|
@@ -197,7 +197,7 @@ app()->router()
     ↓
 App Facade
     ↓
-Vexo Kernel::router()
+Kestrel Kernel::router()
     ↓
 Router service
 ```
@@ -212,7 +212,7 @@ This separation lets the Kernel evolve internally without breaking the public AP
 
 ```
 1. Edit .vx files
-2. vexo run
+2. kestrel run
      ├── Compiler detects changes
      ├── Kernel loads updated bundle via HotReload
      └── UI updates in-place
@@ -221,10 +221,10 @@ This separation lets the Kernel evolve internally without breaking the public AP
 ### Production
 
 ```
-1. vexo build
+1. kestrel build
      └── Compiler produces app.vxb
 
-2. vexo run
+2. kestrel run
      └── Kernel loads app.vxb
           ├── BundleLoader → component tree
           ├── ComponentManager → instantiate root

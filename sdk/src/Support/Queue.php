@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
 /**
  * VSL: Queue — a simple FIFO job queue.

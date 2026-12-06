@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Kernel;
+namespace Kestrel\Kernel;
 
 /**
- * Vexo Kernel — ModuleLoader.
+ * Kestrel Kernel — ModuleLoader.
  * 
- * Loads Vexo modules at runtime. Modules are discoverable in `.vxm`
+ * Loads Kestrel modules at runtime. Modules are discoverable in `.vxm`
  * or via the Hub. Module loading is dynamic and does not require a restart
  * during development.
  */

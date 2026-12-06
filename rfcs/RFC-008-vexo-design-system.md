@@ -1,20 +1,20 @@
-# RFC-008: Vexo Design System (VDS)
+# RFC-008: Kestrel Design System (VDS)
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-30
 
 ---
 
 ## Summary
 
-Define the Vexo Design System — adaptive components, design tokens, platform-aware theming, typography, motion, and accessibility. Every component automatically renders as the appropriate native widget on each platform.
+Define the Kestrel Design System — adaptive components, design tokens, platform-aware theming, typography, motion, and accessibility. Every component automatically renders as the appropriate native widget on each platform.
 
 ---
 
 ## Motivation
 
-Developers should never design separately for Android, iOS, Windows, or the web. The renderer adapts automatically. This is how Vexo avoids becoming "HTML in a native shell" — the developer writes one interface, and the runtime respects each platform's design language.
+Developers should never design separately for Android, iOS, Windows, or the web. The renderer adapts automatically. This is how Kestrel avoids becoming "HTML in a native shell" — the developer writes one interface, and the runtime respects each platform's design language.
 
 ---
 
@@ -28,7 +28,7 @@ Developers should never design separately for Android, iOS, Windows, or the web.
 
 ### 1. Adaptive Components
 
-Basic HTML tags are not HTML elements — they are **Vexo semantic components**. The renderer decides what native control they become.
+Basic HTML tags are not HTML elements — they are **Kestrel semantic components**. The renderer decides what native control they become.
 
 | Component | Android | iOS | Windows | Linux | Web |
 |-----------|---------|-----|---------|-------|-----|

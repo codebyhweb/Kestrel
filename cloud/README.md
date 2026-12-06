@@ -1,6 +1,6 @@
-# Vexo Cloud
+# Kestrel Cloud
 
-Cloud services for Vexo apps.
+Cloud services for Kestrel apps.
 
 ## Contains
 - Cloud Build

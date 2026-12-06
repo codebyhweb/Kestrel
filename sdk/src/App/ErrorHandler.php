@@ -1,12 +1,12 @@
 <?php
 
-namespace Vexo\App;
+namespace Kestrel\App;
 
 /**
- * Vexo Error Handler — beautiful, developer-friendly errors.
+ * Kestrel Error Handler — beautiful, developer-friendly errors.
  * 
  * Instead of "Undefined variable..."
- * Vexo shows:
+ * Kestrel shows:
  * 
  *   ❌ Component Error
  * 

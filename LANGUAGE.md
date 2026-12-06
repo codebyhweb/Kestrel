@@ -1,4 +1,4 @@
-# Vexo Language Specification
+# Kestrel Language Specification
 
 > Every `.vx` file follows the same rules.
 > **Write PHP, not framework code.**
@@ -260,7 +260,7 @@ The compiler resolves `use Button;` to `components/ui/Button.vx` automatically.
 
 // Just PHP — no class, no extends, no public
 $count = 0;
-$name = 'Vexo';
+$name = 'Kestrel';
 $users = [];
 
 function increment()
@@ -375,7 +375,7 @@ You can still use classes if you prefer:
 ```php
 <?php
 
-use Vexo\Component;
+use Kestrel\Component;
 
 class Home extends Component
 {

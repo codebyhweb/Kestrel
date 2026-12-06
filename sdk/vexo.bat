@@ -1,5 +1,5 @@
 @echo off
-rem Vexo SDK — CLI wrapper (Windows).
-rem Makes `vexo run`, `vexo build`, `vexo devices` etc. work from any app root.
+rem Kestrel SDK — CLI wrapper (Windows).
+rem Makes `kestrel run`, `kestrel build`, `kestrel devices` etc. work from any app root.
 
-php "%~dp0bin\vexo.php" %*
+php "%~dp0bin\kestrel.php" %*

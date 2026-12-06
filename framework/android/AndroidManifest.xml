@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.vexo.app"
+    package="com.kestrel.example"
     android:versionCode="1"
     android:versionName="0.1.0">
 
@@ -12,27 +12,27 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:label="Vexo App"
+        android:label="Kestrel App"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Vexo">
+        android:theme="@style/Theme.Kestrel">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.Vexo.Splash">
+            android:theme="@style/Theme.Kestrel.Splash">
         <intent-filter>
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.DEFAULT" />
             <category android:name="android.intent.category.BROWSABLE" />
-            <data android:scheme="vexoapp" />
+            <data android:scheme="kestrelapp" />
         </intent-filter>
         <intent-filter android:autoVerify="true">
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.DEFAULT" />
             <category android:name="android.intent.category.BROWSABLE" />
-            <data android:scheme="https" android:host="vexo.app" android:pathPrefix="/" />
+            <data android:scheme="https" android:host="kestrel.example" android:pathPrefix="/" />
         </intent-filter>
 
             <intent-filter>

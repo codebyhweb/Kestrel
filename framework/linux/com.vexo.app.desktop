@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Vexo App
-Comment=A Vexo application
-Exec=vexo
-Icon=com.vexo.app
+Name=Kestrel App
+Comment=A Kestrel application
+Exec=kestrel
+Icon=com.kestrel.app
 Terminal=false
 Categories=Utility;
 StartupNotify=true

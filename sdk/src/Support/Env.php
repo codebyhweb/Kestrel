@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
 /**
  * VSL: Env — environment variable helpers.
  * 
- *   Env::get('APP_NAME', 'Vexo')
+ *   Env::get('APP_NAME', 'Kestrel')
  *   Env::set('DEBUG', true)
  *   Env::load(__DIR__ . '/.env')
  */

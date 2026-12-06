@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Kernel;
+namespace Kestrel\Kernel;
 
 /**
  * PlatformAdapter — interface for platform-specific adapters.

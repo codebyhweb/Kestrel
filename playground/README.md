@@ -1,4 +1,4 @@
-# Vexo Playground
+# Kestrel Playground
 
 **Online editor.** Runs `.vx` inside the browser. No installation.
 

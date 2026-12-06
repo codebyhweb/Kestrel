@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
-use Vexo\Native\Bridge\PlatformDetector;
+use Kestrel\Native\Bridge\PlatformDetector;
 
 /**
  * VSL: Platform — platform detection facade.

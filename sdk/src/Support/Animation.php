@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
-use Vexo\Design\MotionSystem;
-use Vexo\Engine\Animation\AnimationEngine;
+use Kestrel\Design\MotionSystem;
+use Kestrel\Engine\Animation\AnimationEngine;
 
 /**
  * VSL: Animation — animation facade (platform-adaptive).
@@ -47,11 +47,11 @@ class Animation
     }
 
     /**
-     * Web CSS for the given animation (e.g. "fade" → ".vexo-fade" rules).
+     * Web CSS for the given animation (e.g. "fade" → ".kestrel-fade" rules).
      */
     public static function getCss(string $name): string
     {
         $css = MotionSystem::toCss();
-        return str_contains($css, ".vexo-{$name}") ? $css : '';
+        return str_contains($css, ".kestrel-{$name}") ? $css : '';
     }
 }

@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Http;
+namespace Kestrel\Http;
 
 /**
- * Vexo HTTP Request.
+ * Kestrel HTTP Request.
  * 
  * Wraps the incoming HTTP request with a clean API.
  */

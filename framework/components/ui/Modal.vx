@@ -1,5 +1,5 @@
 <?php
-use Vexo\Component;
+use Kestrel\Component;
 
 class Modal extends Component
 {
@@ -19,9 +19,9 @@ class Modal extends Component
 
     public function getModalClasses()
     {
-        $base = "vexo-modal-content vexo-modal-{$this->size}";
+        $base = "kestrel-modal-content kestrel-modal-{$this->size}";
         if ($this->open) {
-            $base .= " vexo-modal-enter";
+            $base .= " kestrel-modal-enter";
         }
         return $base;
     }
@@ -29,21 +29,21 @@ class Modal extends Component
 ?>
 
 <template>
-    <div @if="$open" class="vexo-modal-overlay" @click="close">
+    <div @if="$open" class="kestrel-modal-overlay" @click="close">
         
         <div class="{{ $this->getModalClasses() }}" @click="event.stopPropagation()">
             
-            <div class="vexo-modal-header">
+            <div class="kestrel-modal-header">
                 <h2>{{ $title }}</h2>
-                <button class="vexo-modal-close" @click="close">&times;</button>
+                <button class="kestrel-modal-close" @click="close">&times;</button>
             </div>
             
-            <div class="vexo-modal-body">
+            <div class="kestrel-modal-body">
                 <slot />
             </div>
             
-            <div class="vexo-modal-footer">
-                <button class="vexo-btn vexo-btn-ghost" @click="close">Cancel</button>
+            <div class="kestrel-modal-footer">
+                <button class="kestrel-btn kestrel-btn-ghost" @click="close">Cancel</button>
             </div>
             
         </div>
@@ -52,7 +52,7 @@ class Modal extends Component
 </template>
 
 <style>
-    .vexo-modal-overlay {
+    .kestrel-modal-overlay {
         position: fixed;
         inset: 0;
         background: rgba(0,0,0,0.5);
@@ -62,7 +62,7 @@ class Modal extends Component
         z-index: 1000;
         animation: fadeIn 0.15s ease;
     }
-    .vexo-modal-content {
+    .kestrel-modal-content {
         background: #fff;
         border-radius: 16px;
         padding: 0;
@@ -70,31 +70,31 @@ class Modal extends Component
         overflow-y: auto;
         animation: slideUp 0.2s ease;
     }
-    .vexo-modal-sm {
+    .kestrel-modal-sm {
         width: 320px;
     }
-    .vexo-modal-md {
+    .kestrel-modal-md {
         width: 480px;
     }
-    .vexo-modal-lg {
+    .kestrel-modal-lg {
         width: 720px;
     }
-    .vexo-modal-full {
+    .kestrel-modal-full {
         width: 100%;
         margin: 1rem;
     }
-    .vexo-modal-header {
+    .kestrel-modal-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 1.25rem 1.5rem;
         border-bottom: 1px solid #eee;
     }
-    .vexo-modal-header h2 {
+    .kestrel-modal-header h2 {
         margin: 0;
         font-size: 1.25rem;
     }
-    .vexo-modal-close {
+    .kestrel-modal-close {
         background: none;
         border: none;
         font-size: 1.5rem;
@@ -103,10 +103,10 @@ class Modal extends Component
         padding: 0;
         line-height: 1;
     }
-    .vexo-modal-body {
+    .kestrel-modal-body {
         padding: 1.5rem;
     }
-    .vexo-modal-footer {
+    .kestrel-modal-footer {
         display: flex;
         justify-content: flex-end;
         gap: 0.5rem;

@@ -1,4 +1,4 @@
-# Vexo Linter
+# Kestrel Linter
 
 `vexo lint` — checks:
 - Performance

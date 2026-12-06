@@ -1,5 +1,5 @@
 <?php
-use Vexo\Component;
+use Kestrel\Component;
 
 class Users extends Component
 {

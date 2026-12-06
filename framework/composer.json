@@ -1,11 +1,11 @@
 {
-    "name": "vexo/demo-app",
-    "description": "Vexo demo application — a working Vexo app (counter, auth, dashboard).",
+    "name": "kestrel/demo-app",
+    "description": "Kestrel demo application — a working Kestrel app (counter, auth, dashboard).",
     "type": "project",
     "license": "MIT",
     "autoload": {
         "psr-4": {
-            "Vexo\\": "../sdk/src/"
+            "Kestrel\\": "../sdk/src/"
         },
         "files": [
             "../sdk/src/helpers.php"
@@ -13,6 +13,6 @@
     },
     "require": {
         "php": ">=8.1",
-        "vexo/sdk": "*"
+        "kestrel/sdk": "*"
     }
 }

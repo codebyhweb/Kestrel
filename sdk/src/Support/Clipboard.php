@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
 /**
  * VSL: Clipboard — device clipboard facade.
@@ -12,16 +12,16 @@ class Clipboard
 {
     public static function copy(string $text): void
     {
-        (new \Vexo\Native\Clipboard())->copy($text);
+        (new \Kestrel\Native\Clipboard())->copy($text);
     }
 
     public static function paste(): ?string
     {
-        return (new \Vexo\Native\Clipboard())->paste();
+        return (new \Kestrel\Native\Clipboard())->paste();
     }
 
     public static function clear(): void
     {
-        (new \Vexo\Native\Clipboard())->clear();
+        (new \Kestrel\Native\Clipboard())->clear();
     }
 }

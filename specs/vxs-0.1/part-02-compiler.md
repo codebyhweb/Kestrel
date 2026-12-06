@@ -11,7 +11,7 @@ compile(source: string) → CompiledComponent
 bundle(components: list) → BundlePayload
 ```
 
-The compiler transforms `.vx` → Vexo IR → `.vxb`. It never renders. It never executes application code.
+The compiler transforms `.vx` → Kestrel IR → `.vxb`. It never renders. It never executes application code.
 
 ## 2. Pipeline
 
@@ -23,7 +23,7 @@ Read → Parse → Analyze → Transform → Compile → Optimize → Bundle
 
 Each stage is a `PipelineStage` with `name()`, `run(PipelineContext)`. Stages are composable and replaceable behind the `CompilerProtocol`.
 
-## 3. Vexo IR
+## 3. Kestrel IR
 
 The intermediate representation is a tree of nodes:
 

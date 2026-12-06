@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Http;
+namespace Kestrel\Http;
 
 /**
- * Vexo HTTP Response.
+ * Kestrel HTTP Response.
  * 
  * Builds and sends HTTP responses.
  */

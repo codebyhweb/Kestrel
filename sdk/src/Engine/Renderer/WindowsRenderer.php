@@ -1,12 +1,12 @@
 <?php
 
-namespace Vexo\Engine\Renderer;
+namespace Kestrel\Engine\Renderer;
 
-use Vexo\Engine\IR\ComponentDocument;
-use Vexo\Engine\IR\IRNode;
-use Vexo\Engine\IR\ElementNode;
-use Vexo\Engine\IR\TextNode;
-use Vexo\Engine\IR\ComponentNode;
+use Kestrel\Engine\IR\ComponentDocument;
+use Kestrel\Engine\IR\IRNode;
+use Kestrel\Engine\IR\ElementNode;
+use Kestrel\Engine\IR\TextNode;
+use Kestrel\Engine\IR\ComponentNode;
 
 /**
  * Windows Platform Renderer.
@@ -65,7 +65,7 @@ class WindowsRenderer implements RendererInterface
         $body = $this->renderNode($doc->templateTree, $doc, 2);
 
         return <<<XAML
-<!-- Vexo → WinUI XAML: {$doc->componentName} -->
+<!-- Kestrel → WinUI XAML: {$doc->componentName} -->
 <Page
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">

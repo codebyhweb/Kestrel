@@ -1,20 +1,20 @@
 <?php
 
-namespace Vexo\Hub;
+namespace Kestrel\Hub;
 
 /**
  * Module Manifest — parses module.yaml files.
  * 
- * Every Vexo module has a module.yaml at its root:
+ * Every Kestrel module has a module.yaml at its root:
  * 
  *   name: camera
  *   version: 1.0.0
- *   author: Vexo Team
+ *   author: Kestrel Team
  *   level: core
  *   description: Capture photos and record videos.
  *   
  *   requires:
- *     vexo: ^1.0
+ *     kestrel: ^1.0
  *   
  *   permissions:
  *     - android: android.permission.CAMERA
@@ -25,7 +25,7 @@ namespace Vexo\Hub;
  *     - ios
  *     - web
  * 
- * Every Vexo project is also a module — same format.
+ * Every Kestrel project is also a module — same format.
  */
 class ModuleManifest
 {
@@ -44,8 +44,8 @@ class ModuleManifest
     /** Description */
     public string $description = '';
 
-    /** Vexo version requirement */
-    public string $vexoVersion = '^1.0';
+    /** Kestrel version requirement */
+    public string $kestrelVersion = '^1.0';
 
     /** Required permissions: [['android' => '...', 'ios' => '...']] */
     public array $permissions = [];
@@ -81,7 +81,7 @@ class ModuleManifest
         $manifest->author = $data['author'] ?? '';
         $manifest->level = $data['level'] ?? 'community';
         $manifest->description = $data['description'] ?? '';
-        $manifest->vexoVersion = $data['requires']['vexo'] ?? '^1.0';
+        $manifest->kestrelVersion = $data['requires']['kestrel'] ?? '^1.0';
         $manifest->permissions = $data['permissions'] ?? [];
         $manifest->platforms = $data['platforms'] ?? ['web'];
         $manifest->dependencies = $data['dependencies'] ?? [];
@@ -199,7 +199,7 @@ level: {$level}
 description: ''
 
 requires:
-  vexo: ^1.0
+  kestrel: ^1.0
 
 permissions: []
 

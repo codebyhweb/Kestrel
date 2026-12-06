@@ -1,13 +1,13 @@
 <?php
 
-namespace Vexo\Runtime;
+namespace Kestrel\Runtime;
 
 /**
  * DOM Patcher — produces minimal patches for the frontend runtime.
  * 
  * After the ChangeDetector identifies which elements changed,
  * the DomPatcher generates a compact patch format that the
- * frontend (vexo.js) can apply to the live DOM.
+ * frontend (kestrel.js) can apply to the live DOM.
  * 
  * Only the changed elements are sent — nothing else.
  */
@@ -17,7 +17,7 @@ class DomPatcher
      * Serialize patches into a compact JSON format for the frontend.
      * 
      * @param array $patches From ChangeDetector::getPatches()
-     * @return string JSON payload for vexo.js
+     * @return string JSON payload for kestrel.js
      */
     public static function serialize(array $patches): string
     {
@@ -40,7 +40,7 @@ class DomPatcher
      * 
      * This is what gets sent to the browser in an AJAX response:
      * 
-     *   vexo.applyPatches([
+     *   kestrel.examplelyPatches([
      *       { el: "h1_count", h: "<h1>6</h1>" }
      *   ]);
      */
@@ -50,20 +50,20 @@ class DomPatcher
 
         $json = self::serialize($patches);
 
-        return "vexo.applyPatches({$json});";
+        return "kestrel.examplelyPatches({$json});";
     }
 
     /**
      * Generate compile-time element markers.
      * 
      * During compilation, each tracked element gets a unique ID:
-     *   <h1 data-vexo-el="h1_count">{{ $count }}</h1>
+     *   <h1 data-kestrel-el="h1_count">{{ $count }}</h1>
      * 
      * This ID is used by the runtime to locate and patch the element.
      */
     public static function elementMarker(string $elementId): string
     {
-        return 'data-vexo-el="' . $elementId . '"';
+        return 'data-kestrel-el="' . $elementId . '"';
     }
 
     /**

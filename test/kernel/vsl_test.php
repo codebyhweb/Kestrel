@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Vexo Standard Library (VSL) test — RFC-013.
+ * Kestrel Standard Library (VSL) test — RFC-013.
  * 
  * Usage:
  *   php tests/kernel/vsl_test.php
@@ -10,26 +10,26 @@
 require __DIR__ . '/bootstrap.php';
 
 // Run against the framework app so manifest-dependent APIs (Config, App, Theme)
-// resolve the real vexo.yaml.
+// resolve the real kestrel.yaml.
 chdir(dirname(__DIR__, 2) . '/framework');
 
-use Vexo\Support\Collection;
-use Vexo\Support\Str;
-use Vexo\Support\Arr;
-use Vexo\Support\Json;
-use Vexo\Support\Date;
-use Vexo\Support\Color;
-use Vexo\Support\Crypto;
-use Vexo\Support\Validator;
-use Vexo\Support\Env;
-use Vexo\Support\Config;
-use Vexo\Support\Path;
-use Vexo\Support\File;
-use Vexo\Support\Cache;
-use Vexo\Support\Queue;
-use Vexo\Support\Theme;
-use Vexo\Support\App;
-use Vexo\Support\Platform;
+use Kestrel\Support\Collection;
+use Kestrel\Support\Str;
+use Kestrel\Support\Arr;
+use Kestrel\Support\Json;
+use Kestrel\Support\Date;
+use Kestrel\Support\Color;
+use Kestrel\Support\Crypto;
+use Kestrel\Support\Validator;
+use Kestrel\Support\Env;
+use Kestrel\Support\Config;
+use Kestrel\Support\Path;
+use Kestrel\Support\File;
+use Kestrel\Support\Cache;
+use Kestrel\Support\Queue;
+use Kestrel\Support\Theme;
+use Kestrel\Support\App;
+use Kestrel\Support\Platform;
 
 $pass = 0;
 $fail = 0;
@@ -46,7 +46,7 @@ function check(string $label, bool $condition): void
     }
 }
 
-echo "🧰 Vexo Standard Library (VSL) Test\n\n";
+echo "🧰 Kestrel Standard Library (VSL) Test\n\n";
 
 // ──────────────────────────────────────────────
 // Collection
@@ -126,7 +126,7 @@ check('Date::add', Date::add(null, '+1 day')->getTimestamp() > time());
 check('Date::isFuture tomorrow', Date::isFuture(Date::tomorrow()) === true);
 check('Date::isPast yesterday', Date::isPast(Date::yesterday()) === true);
 check('Date::forHumans', is_string(Date::forHumans()));
-check('Time::format', is_string(\Vexo\Support\Time::format()));
+check('Time::format', is_string(\Kestrel\Support\Time::format()));
 
 // ──────────────────────────────────────────────
 // Color
@@ -174,13 +174,13 @@ Env::set('VEXO_TEST', 'hello');
 check('Env::get', Env::get('VEXO_TEST') === 'hello');
 check('Env::bool false', Env::bool('VEXO_TEST_MISSING', false) === false);
 check('env() helper', env('VEXO_TEST') === 'hello');
-check('Config::name', Config::name() === 'Vexo App');
-check('Config::get app.name', Config::get('app.name') === 'Vexo App');
+check('Config::name', Config::name() === 'Kestrel App');
+check('Config::get app.name', Config::get('app.name') === 'Kestrel App');
 check('Path::join', Path::join('a', 'b', 'c.txt') === 'a' . DIRECTORY_SEPARATOR . 'b' . DIRECTORY_SEPARATOR . 'c.txt');
 check('Path::extension', Path::extension('photo.jpg') === 'jpg');
 check('Path::filename', Path::filename('a/b/c.txt') === 'c');
 
-$tmpFile = sys_get_temp_dir() . '/vexo_test_' . uniqid() . '.txt';
+$tmpFile = sys_get_temp_dir() . '/kestrel_test_' . uniqid() . '.txt';
 check('File::write', File::write($tmpFile, 'hello') === true);
 check('File::read', File::read($tmpFile) === 'hello');
 check('File::exists', File::exists($tmpFile) === true);
@@ -214,9 +214,9 @@ check('Queue empty after', Queue::isEmpty() === true);
 echo "\n11. Theme / App / Platform\n";
 check('Theme::primary is hex', (bool)preg_match('/^#[0-9A-Fa-f]{6}$/', Theme::primary()));
 check('Theme::get background', (bool)preg_match('/^#/', Theme::get('background')));
-check('App::name', App::name() === 'Vexo App');
+check('App::name', App::name() === 'Kestrel App');
 check('App::version', App::version() === '0.1.0');
-check('App::id', App::id() === 'com.vexo.app');
+check('App::id', App::id() === 'com.kestrel.example');
 check('App::environment', in_array(App::environment(), ['development', 'production', 'staging'], true));
 check('Platform::current is valid', in_array(Platform::current(), Platform::all(), true));
 

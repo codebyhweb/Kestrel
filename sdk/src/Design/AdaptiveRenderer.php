@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Design;
+namespace Kestrel\Design;
 
-use Vexo\Engine\IR\ElementNode;
-use Vexo\Native\Bridge\PlatformDetector;
+use Kestrel\Engine\IR\ElementNode;
+use Kestrel\Native\Bridge\PlatformDetector;
 
 /**
  * Adaptive Renderer — maps semantic components to native widgets.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Protocol;
+namespace Kestrel\Protocol;
 
 /**
  * Kernel Protocol — the portable execution core.

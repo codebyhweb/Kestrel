@@ -1,13 +1,13 @@
 <?php
 
-namespace Vexo\Engine\Renderer;
+namespace Kestrel\Engine\Renderer;
 
-use Vexo\Engine\IR\ComponentDocument;
-use Vexo\Engine\IR\IRNode;
-use Vexo\Engine\IR\ElementNode;
-use Vexo\Engine\IR\TextNode;
-use Vexo\Engine\IR\ComponentNode;
-use Vexo\Engine\IR\SlotNode;
+use Kestrel\Engine\IR\ComponentDocument;
+use Kestrel\Engine\IR\IRNode;
+use Kestrel\Engine\IR\ElementNode;
+use Kestrel\Engine\IR\TextNode;
+use Kestrel\Engine\IR\ComponentNode;
+use Kestrel\Engine\IR\SlotNode;
 
 /**
  * Android Platform Renderer.
@@ -70,7 +70,7 @@ class AndroidRenderer implements RendererInterface
 
         return <<<XML
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Vexo → Android Layout: {$doc->componentName} -->
+<!-- Kestrel → Android Layout: {$doc->componentName} -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

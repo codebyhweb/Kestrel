@@ -1,15 +1,15 @@
 <?php
 
-namespace Vexo\Compiler;
+namespace Kestrel\Compiler;
 
-use Vexo\Manifest;
+use Kestrel\Manifest;
 
 /**
- * Vexo Manifest Generator — from vexo.yaml to platform manifests.
+ * Kestrel Manifest Generator — from kestrel.yaml to platform manifests.
  * 
- * The compiler reads vexo.yaml and generates everything platform-specific:
+ * The compiler reads kestrel.yaml and generates everything platform-specific:
  * 
- *   vexo.yaml
+ *   kestrel.yaml
  *      │
  *      ├─→ Android: AndroidManifest.xml, launcher icons, splash theme
  *      ├─→ iOS:  Info.plist, app icons, launch screen
@@ -18,7 +18,7 @@ use Vexo\Manifest;
  *      └─→ Linux: .desktop entry, icons
  * 
  * Developers never edit platform manifests directly.
- * They edit vexo.yaml. The compiler does the rest.
+ * They edit kestrel.yaml. The compiler does the rest.
  * 
  * If they need to customize something on a single platform,
  * they can "eject" that platform's manifest — but that's an explicit choice.
@@ -131,12 +131,12 @@ XML;
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Vexo">
+        android:theme="@style/Theme.Kestrel">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.Vexo.Splash">
+            android:theme="@style/Theme.Kestrel.Splash">
 {$intentFilters}
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -154,10 +154,10 @@ XML;
         $files['res/values/themes.xml'] = <<<XML
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Vexo" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Kestrel" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">{$this->manifest->themePrimary()}</item>
     </style>
-    <style name="Theme.Vexo.Splash" parent="Theme.Vexo">
+    <style name="Theme.Kestrel.Splash" parent="Theme.Kestrel">
         <item name="android:windowBackground">{$splashColor}</item>
     </style>
 </resources>
@@ -175,7 +175,7 @@ XML;
     }
 
     /**
-     * Map Vexo permissions to Android permissions.
+     * Map Kestrel permissions to Android permissions.
      */
     private function androidPermission(string $perm): ?string
     {
@@ -294,7 +294,7 @@ XML;
     }
 
     /**
-     * Map Vexo permissions to iOS Info.plist keys.
+     * Map Kestrel permissions to iOS Info.plist keys.
      */
     private function iosPermissionKey(string $perm): ?string
     {
@@ -355,7 +355,7 @@ XML;
 {$capabilities}
     </Capabilities>
     <Applications>
-        <Application Id="App" Executable="vexo.exe" EntryPoint="Vexo.App">
+        <Application Id="App" Executable="kestrel.exe" EntryPoint="Kestrel.App">
             <uap:VisualElements DisplayName="{$this->manifest->name()}" Description="{$this->manifest->description()}" Square150x150Logo="assets\icon.png" Square44x44Logo="assets\icon.png" BackgroundColor="{$this->manifest->splashBackground()}">
                 <uap:SplashScreen Image="assets\splash.png" BackgroundColor="{$this->manifest->splashBackground()}" />
             </uap:VisualElements>
@@ -371,7 +371,7 @@ XML;
     }
 
     /**
-     * Map Vexo permissions to Windows capabilities.
+     * Map Kestrel permissions to Windows capabilities.
      */
     private function windowsCapability(string $perm): ?string
     {
@@ -422,8 +422,8 @@ XML;
 
         // Service worker stub
         $files['service-worker.js'] = <<<JS
-// Vexo Service Worker — generated from manifest
-const CACHE_NAME = 'vexo-{$this->manifest->version()}';
+// Kestrel Service Worker — generated from manifest
+const CACHE_NAME = 'kestrel-{$this->manifest->version()}';
 
 self.addEventListener('install', (event) => {
     event.waitUntil(
@@ -464,7 +464,7 @@ JS;
 Type=Application
 Name={$this->manifest->name()}
 Comment={$this->manifest->description()}
-Exec=vexo
+Exec=kestrel
 Icon={$this->manifest->id()}
 Terminal=false
 Categories=Utility;

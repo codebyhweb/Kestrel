@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
-use Vexo\Component;
+use Kestrel\Component;
 
 /**
  * State Inspector — view and edit component state in real-time.

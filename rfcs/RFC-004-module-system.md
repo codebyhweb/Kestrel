@@ -1,20 +1,20 @@
 # RFC-004: Module System
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-30
 
 ---
 
 ## Summary
 
-Define the Vexo Module System (Vexo Hub) — how modules are structured, discovered, installed, and published.
+Define the Kestrel Module System (Kestrel Hub) — how modules are structured, discovered, installed, and published.
 
 ---
 
 ## Motivation
 
-Vexo modules are not packages or plugins. They are **modules** — building blocks of an application with a standard structure, consistent PHP API, and native implementations for every supported platform. Every Vexo project is also a module.
+Kestrel modules are not packages or plugins. They are **modules** — building blocks of an application with a standard structure, consistent PHP API, and native implementations for every supported platform. Every Kestrel project is also a module.
 
 ---
 
@@ -40,11 +40,11 @@ camera/
 ```yaml
 name: camera
 version: 1.0.0
-author: Vexo Team
+author: Kestrel Team
 level: core
 description: Capture photos and record videos.
 requires:
-  vexo: ^1.0
+  kestrel: ^1.0
 permissions:
   - android: android.permission.CAMERA
   - ios: NSCameraUsageDescription
@@ -58,19 +58,19 @@ platforms:
 
 | Level | Maintained by | Badge |
 |-------|--------------|-------|
-| Core | Vexo Team | ✓ Official |
-| Partner | Companies + Vexo | ✓ Verified |
+| Core | Kestrel Team | ✓ Official |
+| Partner | Companies + Kestrel | ✓ Verified |
 | Community | Anyone | ○ Community |
 
-### 4. Vexo Hub CLI
+### 4. Kestrel Hub CLI
 
 ```bash
-vexo add camera       # Install from Vexo Hub
-vexo remove maps      # Remove a module
-vexo search chart     # Search Vexo Hub
-vexo info firebase    # Module details
-vexo publish          # Publish to Vexo Hub
-vexo graph            # Show dependency graph
+kestrel add camera       # Install from Kestrel Hub
+kestrel remove maps      # Remove a module
+kestrel search chart     # Search Kestrel Hub
+kestrel info firebase    # Module details
+kestrel publish          # Publish to Kestrel Hub
+kestrel graph            # Show dependency graph
 ```
 
 ### 5. Every Project is a Module

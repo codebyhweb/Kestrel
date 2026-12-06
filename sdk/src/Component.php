@@ -1,15 +1,15 @@
 <?php
 
-namespace Vexo;
-use Vexo\Runtime\Runtime;
-use Vexo\Runtime\DomPatcher;
-use Vexo\Language\Validation;
-use Vexo\Language\ActionManager;
-use Vexo\Language\BuiltinVariables;
-use Vexo\Protocol\ComponentProtocol;
+namespace Kestrel;
+use Kestrel\Runtime\Runtime;
+use Kestrel\Runtime\DomPatcher;
+use Kestrel\Language\Validation;
+use Kestrel\Language\ActionManager;
+use Kestrel\Language\BuiltinVariables;
+use Kestrel\Protocol\ComponentProtocol;
 
 /**
- * Vexo Component — the heart of everything.
+ * Kestrel Component — the heart of everything.
  * 
  * "Everything is a Component."
  * 
@@ -32,7 +32,7 @@ use Vexo\Protocol\ComponentProtocol;
 abstract class Component implements ComponentProtocol
 {
     /**
-     * The Vexo Runtime — watches, tracks, and updates.
+     * The Kestrel Runtime — watches, tracks, and updates.
      * Every component is a living object with a runtime.
      */
     private Runtime $_runtime;
@@ -258,7 +258,7 @@ abstract class Component implements ComponentProtocol
             }
 
             // Sync to global state if this is a state-bound property
-            \Vexo\State::syncOut($this, $name, $value);
+            \Kestrel\State::syncOut($this, $name, $value);
         }
     }
 
@@ -320,7 +320,7 @@ abstract class Component implements ComponentProtocol
     public function _dataAttrs(): string
     {
         $this->_componentId = $this->_componentId ?: uniqid('vx_', true);
-        return 'data-vexo-id="' . $this->_componentId . '"';
+        return 'data-kestrel-id="' . $this->_componentId . '"';
     }
 
     /**
@@ -349,7 +349,7 @@ abstract class Component implements ComponentProtocol
      * Trigger all handlers registered for an event.
      * 
      * (Named `trigger` rather than `dispatch` to avoid a PHP static/instance
-     * conflict with Vexo\App\Router::dispatch(), which is a static route
+     * conflict with Kestrel\App\Router::dispatch(), which is a static route
      * dispatcher that extends Component.)
      */
     public function trigger(string $event, mixed $data = null): void
@@ -361,7 +361,7 @@ abstract class Component implements ComponentProtocol
     }
 
     // ──────────────────────────────────────────────
-    // Vexo Language Features
+    // Kestrel Language Features
     // ──────────────────────────────────────────────
 
     /**
@@ -571,7 +571,7 @@ abstract class Component implements ComponentProtocol
 
     /**
      * Get the DOM patches for the current rendering pass.
-     * Returns data that vexo.js can apply to the live DOM.
+     * Returns data that kestrel.js can apply to the live DOM.
      */
     public function _getPatches(): array
     {

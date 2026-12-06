@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Native\Modules;
+namespace Kestrel\Native\Modules;
 
-use Vexo\Native\Bridge\Module;
-use Vexo\Native\Bridge\NativeBridge;
+use Kestrel\Native\Bridge\Module;
+use Kestrel\Native\Bridge\NativeBridge;
 
 /**
  * Audio Module — play and record audio.

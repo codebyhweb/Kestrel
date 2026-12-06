@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
  * Storage Inspector — inspect all storage types.

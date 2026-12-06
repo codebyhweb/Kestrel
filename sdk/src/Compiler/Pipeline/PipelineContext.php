@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Compiler\Pipeline;
+namespace Kestrel\Compiler\Pipeline;
 
 /**
  * Pipeline context — carries data through compilation stages.
@@ -47,7 +47,7 @@ class PipelineContext
     public ?string $componentName = null;
 
     /** Namespace */
-    public string $namespace = 'Vexo\\Components';
+    public string $namespace = 'Kestrel\\Components';
 
     /** Errors by stage */
     private array $errors = [];

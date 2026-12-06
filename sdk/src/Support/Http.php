@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
 /**
  * VSL: Http — HTTP client facade.
@@ -14,26 +14,26 @@ class Http
 {
     public static function get(string $url, array $headers = []): mixed
     {
-        return (new \Vexo\Native\Http())->get($url, $headers);
+        return (new \Kestrel\Native\Http())->get($url, $headers);
     }
 
     public static function post(string $url, array $data = [], array $headers = []): mixed
     {
-        return (new \Vexo\Native\Http())->post($url, $data, $headers);
+        return (new \Kestrel\Native\Http())->post($url, $data, $headers);
     }
 
     public static function put(string $url, array $data = [], array $headers = []): mixed
     {
-        return (new \Vexo\Native\Http())->put($url, $data, $headers);
+        return (new \Kestrel\Native\Http())->put($url, $data, $headers);
     }
 
     public static function patch(string $url, array $data = [], array $headers = []): mixed
     {
-        return (new \Vexo\Native\Http())->patch($url, $data, $headers);
+        return (new \Kestrel\Native\Http())->patch($url, $data, $headers);
     }
 
     public static function delete(string $url, array $headers = []): mixed
     {
-        return (new \Vexo\Native\Http())->delete($url, $headers);
+        return (new \Kestrel\Native\Http())->delete($url, $headers);
     }
 }

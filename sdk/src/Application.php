@@ -1,13 +1,13 @@
 <?php
 
-namespace Vexo;
+namespace Kestrel;
 
-use Vexo\Router;
-use Vexo\Manifest;
-use Vexo\Compiler\ComponentCompiler;
+use Kestrel\Router;
+use Kestrel\Manifest;
+use Kestrel\Compiler\ComponentCompiler;
 
 /**
- * Vexo Application Kernel.
+ * Kestrel Application Kernel.
  * 
  * Bootstraps the framework, loads components from pages/ and components/,
  * and dispatches the request to the matched page component.
@@ -18,7 +18,7 @@ use Vexo\Compiler\ComponentCompiler;
  *   android/     ← Android native code
  *   ios/         ← iOS native code
  *   web/         ← Web-specific assets
- *   vexo.yaml    ← Configuration (or vexo.json)
+ *   kestrel.yaml    ← Configuration (or kestrel.json)
  */
 class Application
 {
@@ -26,23 +26,23 @@ class Application
     private string $pagesPath;
     private string $componentsPath;
     private array $componentManifest = [];
-    private ?Manifest $vexoManifest = null;
+    private ?Manifest $kestrelManifest = null;
 
     public function __construct(string $pagesPath = null, string $componentsPath = null)
     {
         $base = getcwd();
-        $this->vexoManifest = Manifest::load($base);
+        $this->kestrelManifest = Manifest::load($base);
         $this->pagesPath = $pagesPath ?? $base . '/pages';
         $this->componentsPath = $componentsPath ?? $base . '/components';
         $this->router = new Router();
     }
 
     /**
-     * Get the Vexo Application Manifest (vexo.yaml).
+     * Get the Kestrel Application Manifest (kestrel.yaml).
      */
     public function manifest(): ?Manifest
     {
-        return $this->vexoManifest;
+        return $this->kestrelManifest;
     }
 
     /**
@@ -54,7 +54,7 @@ class Application
     }
 
     /**
-     * Register routes from a vexo.json or inline array.
+     * Register routes from a kestrel.json or inline array.
      */
     public function withRoutes(array $routes): self
     {
@@ -89,7 +89,7 @@ class Application
         );
 
         foreach ($iterator as $file) {
-            if ($file->getExtension() === 'vx' || $file->getExtension() === 'vexo') {
+            if ($file->getExtension() === 'vx' || $file->getExtension() === 'kestrel') {
                 $relativePath = $iterator->getSubPathname();
                 $componentName = pathinfo($relativePath, PATHINFO_FILENAME);
 
@@ -146,7 +146,7 @@ class Application
     public function resolveComponent(string $name): string
     {
         $name = str_replace('/', '\\', $name);
-        return "Vexo\\Components\\{$name}";
+        return "Kestrel\\Components\\{$name}";
     }
 
     /**

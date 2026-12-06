@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Protocol;
+namespace Kestrel\Protocol;
 
 /**
  * Theme Protocol — the renderer receives a theme object.

@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Engine\Style;
+namespace Kestrel\Engine\Style;
 
 /**
- * Vexo Icon System.
+ * Kestrel Icon System.
  * 
  * Maps icon names to cross-platform icon sets.
  * 

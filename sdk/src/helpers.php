@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Vexo Global Helper Functions — Principle #7.
+ * Kestrel Global Helper Functions — Principle #7.
  * 
  * Native APIs should feel like PHP.
  * 
@@ -14,22 +14,22 @@
  *   state('app');
  */
 
-use Vexo\State;
-use Vexo\Manifest;
-use Vexo\Native\Camera;
-use Vexo\Native\Location;
-use Vexo\Native\Storage;
-use Vexo\Native\Notification;
-use Vexo\Native\Http;
-use Vexo\Native\Clipboard;
-use Vexo\Support\Collection;
-use Vexo\Support\Cache;
-use Vexo\Support\Config;
-use Vexo\Support\Env;
+use Kestrel\State;
+use Kestrel\Manifest;
+use Kestrel\Native\Camera;
+use Kestrel\Native\Location;
+use Kestrel\Native\Storage;
+use Kestrel\Native\Notification;
+use Kestrel\Native\Http;
+use Kestrel\Native\Clipboard;
+use Kestrel\Support\Collection;
+use Kestrel\Support\Cache;
+use Kestrel\Support\Config;
+use Kestrel\Support\Env;
 
 // ──────────────────────────────────────────────
 // VSL Global Helpers (RFC-013)
-// The Vexo Standard Library should feel like PHP itself.
+// The Kestrel Standard Library should feel like PHP itself.
 // ──────────────────────────────────────────────
 
 if (!function_exists('collect')) {
@@ -53,7 +53,7 @@ if (!function_exists('validate')) {
      */
     function validate(array $data, array $rules, array $messages = []): array
     {
-        return \Vexo\Support\Validator::make($data, $rules, $messages);
+        return \Kestrel\Support\Validator::make($data, $rules, $messages);
     }
 }
 
@@ -71,7 +71,7 @@ if (!function_exists('env')) {
 
 if (!function_exists('config')) {
     /**
-     * Get a configuration value from vexo.yaml.
+     * Get a configuration value from kestrel.yaml.
      * 
      *   $port = config('server.port', 2727);
      */
@@ -109,9 +109,9 @@ if (!function_exists('logger')) {
      *   logger()->info('Hello');
      *   logger()->error('Failed');
      */
-    function logger(): \Vexo\Support\Logger
+    function logger(): \Kestrel\Support\Logger
     {
-        return new \Vexo\Support\Logger();
+        return new \Kestrel\Support\Logger();
     }
 }
 
@@ -123,7 +123,7 @@ if (!function_exists('state')) {
      *   $app->user = $user;
      *   echo $app->user;
      */
-    function state(string $name): \Vexo\StateStore
+    function state(string $name): \Kestrel\StateStore
     {
         return State::get($name);
     }
@@ -211,7 +211,7 @@ if (!function_exists('clipboard')) {
 
 if (!function_exists('manifest')) {
     /**
-     * Access the application manifest (vexo.yaml).
+     * Access the application manifest (kestrel.yaml).
      * 
      *   manifest()->name();         // "My App"
      *   manifest()->version();      // "1.0.0"
@@ -226,7 +226,7 @@ if (!function_exists('manifest')) {
 
 if (!function_exists('dd')) {
     /**
-     * Dump and die — Vexo debug helper.
+     * Dump and die — Kestrel debug helper.
      */
     function dd(mixed ...$values): void
     {
@@ -239,7 +239,7 @@ if (!function_exists('dd')) {
 
 if (!function_exists('dumps')) {
     /**
-     * Dump to the Vexo debug console (non-blocking).
+     * Dump to the Kestrel debug console (non-blocking).
      */
     function dumps(mixed ...$values): void
     {
@@ -251,14 +251,14 @@ if (!function_exists('dumps')) {
 
 if (!function_exists('app')) {
     /**
-     * Get the central Vexo App facade.
+     * Get the central Kestrel App facade.
      *
      * The AppFacade delegates to the Kernel while preserving the
      * stable `app()` API for developers.
      */
-    function app(): \Vexo\App\AppFacade
+    function app(): \Kestrel\App\AppFacade
     {
-        return \Vexo\App\AppFacade::instance();
+        return \Kestrel\App\AppFacade::instance();
     }
 }
 
@@ -271,7 +271,7 @@ if (!function_exists('debug')) {
      */
     function debug(mixed $data, string $label = ''): void
     {
-        \Vexo\DevTools\Logger::debug($data, $label);
+        \Kestrel\DevTools\Logger::debug($data, $label);
     }
 }
 
@@ -286,6 +286,6 @@ if (!function_exists('log')) {
      */
     function log(string $message, string $level = 'info'): void
     {
-        \Vexo\DevTools\Logger::log($message, $level);
+        \Kestrel\DevTools\Logger::log($message, $level);
     }
 }

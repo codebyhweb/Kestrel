@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Compiler\Plugin;
+namespace Kestrel\Compiler\Plugin;
 
 /**
  * Compiler Plugin Interface — extend the compiler pipeline.

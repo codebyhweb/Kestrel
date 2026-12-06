@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Kernel;
+namespace Kestrel\Kernel;
 
-use Vexo\Component;
+use Kestrel\Component;
 
 /**
- * Vexo Kernel — ComponentManager.
+ * Kestrel Kernel — ComponentManager.
  * 
  * Manages the full lifecycle of every component instance:
  * 
@@ -75,7 +75,7 @@ class ComponentManager
             $instance = new $className();
         } else {
             // Runtime fallback — try autoloaded class
-            $className = "Vexo\\Components\\{$name}";
+            $className = "Kestrel\\Components\\{$name}";
             if (!class_exists($className)) {
                 throw new \RuntimeException("Component '{$name}' not found in bundle or autoloader");
             }

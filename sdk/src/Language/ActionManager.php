@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Language;
+namespace Kestrel\Language;
 
 /**
  * Action Manager — automatic async action lifecycle.

@@ -1,18 +1,18 @@
 <?php
 
-namespace Vexo\Compiler;
+namespace Kestrel\Compiler;
 
-use Vexo\CompiledComponent;
-use Vexo\Engine\VexoEngine;
-use Vexo\Engine\Renderer\WebRenderer;
+use Kestrel\CompiledComponent;
+use Kestrel\Engine\KestrelEngine;
+use Kestrel\Engine\Renderer\WebRenderer;
 
 /**
- * Vexo .vx File Compiler.
+ * Kestrel .vx File Compiler.
  * 
  * Parses a .vx file (PHP + Template + Style in one file)
  * and generates a compiled PHP class.
  * 
- * Uses the Vexo Engine pipeline internally:
+ * Uses the Kestrel Engine pipeline internally:
  *   1. HTML Parser → IR Tree
  *   2. Web Renderer → compiled HTML/PHP
  *   3. Wrap in compiled PHP class
@@ -28,10 +28,10 @@ class ComponentCompiler
     private string $sourcePath;
     private string $sourceDir;
     private string $componentsPath;
-    private VexoEngine $engine;
+    private KestrelEngine $engine;
 
     /**
-     * Standard HTML tags — used to distinguish native tags from Vexo components.
+     * Standard HTML tags — used to distinguish native tags from Kestrel components.
      */
     const HTML_TAGS = [
         'div', 'span', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
@@ -54,13 +54,13 @@ class ComponentCompiler
         $this->sourcePath = $sourcePath;
         $this->sourceDir = dirname($sourcePath);
         $this->componentsPath = $componentsPath ?? dirname($sourcePath, 2) . '/components';
-        $this->engine = new VexoEngine();
+        $this->engine = new KestrelEngine();
     }
 
     /**
      * Compile the .vx file into a CompiledComponent.
      * 
-     * Uses the Vexo Engine IR pipeline:
+     * Uses the Kestrel Engine IR pipeline:
      *   1. Compile .vx → ComponentDocument (IR tree)
      *   2. Render IR → Web output (HTML + PHP expressions)
      *   3. Wrap in compiled PHP class
@@ -76,19 +76,19 @@ class ComponentCompiler
         $componentName = $this->getComponentName($phpCode);
         $namespace = $this->getNamespace($phpCode);
         $className = $componentName ?: $this->generateClassName();
-        $fullNamespace = $namespace ?: 'Vexo\\Components';
+        $fullNamespace = $namespace ?: 'Kestrel\\Components';
 
         // Support class-free syntax: variables and functions become component class
         // "Write PHP, not framework code."
-        $parsed = \Vexo\Language\ProceduralParser::parse($phpCode);
+        $parsed = \Kestrel\Language\ProceduralParser::parse($phpCode);
         if (!$parsed['hasClass']) {
             // Generate the Component class from procedural code
-            $generatedClass = \Vexo\Language\ProceduralParser::generateClass($className, $parsed, $phpCode);
+            $generatedClass = \Kestrel\Language\ProceduralParser::generateClass($className, $parsed, $phpCode);
             // Prepend use statements and namespace
             $phpCode = "\n\n" . $generatedClass;
         }
 
-        // Step 1: Compile via the Vexo Engine (IR pipeline)
+        // Step 1: Compile via the Kestrel Engine (IR pipeline)
         $doc = $this->engine->compile($this->sourcePath);
 
         // Step 2: Render via the Web Renderer (produces HTML with PHP echo tags)
@@ -224,16 +224,16 @@ class ComponentCompiler
 
         $code = "<?php\n\n";
         $code .= "namespace {$namespace};\n\n";
-        $code .= "use Vexo\\Component;\n\n";
+        $code .= "use Kestrel\\Component;\n\n";
         // RFC-013: namespaces without ceremony — the VSL is always available.
         $code .= self::vslImports();
 
         if ($hasClass) {
             // Class-based component: take the user's class, drop their own
-            // `use Vexo\Component` (we add it above), and strip the trailing
+            // `use Kestrel\Component` (we add it above), and strip the trailing
             // "}" so we can inject render()/_styles() inside the class.
             $classBody = preg_replace(
-                '/^use\s+Vexo\\\\Component\s*;.*$/m',
+                '/^use\s+Kestrel\\\\Component\s*;.*$/m',
                 '',
                 $phpCode
             );
@@ -292,7 +292,7 @@ class ComponentCompiler
 
         $imports = '';
         foreach ($classes as $class) {
-            $imports .= "use Vexo\\Support\\{$class};\n";
+            $imports .= "use Kestrel\\Support\\{$class};\n";
         }
         return $imports . "\n";
     }
@@ -328,7 +328,7 @@ class ComponentCompiler
         $phpCode = $this->extractPhp($content);
 
         $deps = [];
-        preg_match_all('/use\s+Vexo\\\\Components\\\\([^;]+);/', $phpCode, $matches);
+        preg_match_all('/use\s+Kestrel\\\\Components\\\\([^;]+);/', $phpCode, $matches);
         foreach ($matches[1] as $component) {
             $deps[] = trim($component);
         }

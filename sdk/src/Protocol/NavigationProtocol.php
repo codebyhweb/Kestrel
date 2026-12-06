@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Protocol;
+namespace Kestrel\Protocol;
 
 /**
  * Navigation Protocol — the Kernel only knows abstract navigation.

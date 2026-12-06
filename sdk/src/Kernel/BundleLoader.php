@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Kernel;
+namespace Kestrel\Kernel;
 
 /**
- * Vexo Kernel — BundleLoader.
+ * Kestrel Kernel — BundleLoader.
  * 
  * Reads a .vxb bundle and builds the in-memory representation:
  *   - Component tree (compiled IR)

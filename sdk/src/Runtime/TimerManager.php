@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Runtime;
+namespace Kestrel\Runtime;
 
 /**
- * Timer Manager — built-in timers for Vexo components.
+ * Timer Manager — built-in timers for Kestrel components.
  * 
  *   every(1000, function() { ... });   // Repeat every 1 second
  *   after(5000, function() { ... });   // Run once after 5 seconds

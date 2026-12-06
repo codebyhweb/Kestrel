@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
-use Vexo\App\Theme as AppTheme;
+use Kestrel\App\Theme as AppTheme;
 
 /**
  * VSL: Theme — theme token facade.
@@ -49,7 +49,7 @@ class Theme
     public static function isDark(): bool
     {
         try {
-            return \Vexo\App\App::currentTheme()->mode() === 'dark';
+            return \Kestrel\App\App::currentTheme()->mode() === 'dark';
         } catch (\Throwable $e) {
             return false;
         }

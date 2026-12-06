@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Compiler\Bundle;
+namespace Kestrel\Compiler\Bundle;
 
 /**
- * Vexo Bundle (.vxb) — the portable compilation target.
+ * Kestrel Bundle (.vxb) — the portable compilation target.
  * 
  * Every .vx component is compiled into a .vxb bundle.
  * Platform renderers consume .vxb files to produce native UI.
@@ -16,11 +16,11 @@ namespace Vexo\Compiler\Bundle;
  *   - Styles
  *   - Metadata
  *   - Dependency map
- *   - Vexo IR (Intermediate Representation)
+ *   - Kestrel IR (Intermediate Representation)
  * 
  * Build once, deploy to any platform.
  */
-class VexoBundle
+class KestrelBundle
 {
     const MAGIC = 'VXBB';
     const VERSION = 1;
@@ -40,7 +40,7 @@ class VexoBundle
     /** Dependency graph: [componentName => [dependencyName, ...]] */
     public array $dependencyGraph = [];
 
-    /** Vexo IR tree */
+    /** Kestrel IR tree */
     public array $irTree = [];
 
     /** Bundle creation time */

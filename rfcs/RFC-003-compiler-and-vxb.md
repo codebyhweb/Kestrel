@@ -1,20 +1,20 @@
 # RFC-003: Compiler & `.vxb` Bundle
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-30
 
 ---
 
 ## Summary
 
-Define the Vexo Compiler pipeline and the `.vxb` (Vexo Bundle) portable compilation target.
+Define the Kestrel Compiler pipeline and the `.vxb` (Kestrel Bundle) portable compilation target.
 
 ---
 
 ## Motivation
 
-Instead of compiling directly to platform-specific code, Vexo compiles to `.vxb` — a portable intermediate representation. Platform renderers consume `.vxb` files to produce native UI. This separation allows building once and deploying to any platform.
+Instead of compiling directly to platform-specific code, Kestrel compiles to `.vxb` — a portable intermediate representation. Platform renderers consume `.vxb` files to produce native UI. This separation allows building once and deploying to any platform.
 
 ---
 
@@ -40,13 +40,13 @@ A `.vxb` file contains:
 
 | Mode | Command | Features |
 |------|---------|----------|
-| Development | `vexo run` | Fast, debug, hot reload |
-| Profile | `vexo profile` | Performance measurements |
-| Production | `vexo build` | Optimization, tree shaking, minification |
+| Development | `kestrel run` | Fast, debug, hot reload |
+| Profile | `kestrel profile` | Performance measurements |
+| Production | `kestrel build` | Optimization, tree shaking, minification |
 
 ### 4. Incremental Compilation
 
-- Compile cache stored in `.vexo/cache/`
+- Compile cache stored in `.kestrel/cache/`
 - Only changed files are recompiled
 - Source hashes determine what changed
 

@@ -1,18 +1,18 @@
 <?php
 
-namespace Vexo\Engine;
+namespace Kestrel\Engine;
 
-use Vexo\Engine\Parser\HtmlParser;
-use Vexo\Engine\IR\ComponentDocument;
-use Vexo\Engine\IR\StyleSheet;
-use Vexo\Engine\Renderer\WebRenderer;
-use Vexo\Engine\Renderer\AndroidRenderer;
-use Vexo\Engine\Renderer\IosRenderer;
-use Vexo\Engine\Renderer\WindowsRenderer;
-use Vexo\Engine\Renderer\LinuxRenderer;
+use Kestrel\Engine\Parser\HtmlParser;
+use Kestrel\Engine\IR\ComponentDocument;
+use Kestrel\Engine\IR\StyleSheet;
+use Kestrel\Engine\Renderer\WebRenderer;
+use Kestrel\Engine\Renderer\AndroidRenderer;
+use Kestrel\Engine\Renderer\IosRenderer;
+use Kestrel\Engine\Renderer\WindowsRenderer;
+use Kestrel\Engine\Renderer\LinuxRenderer;
 
 /**
- * Vexo Engine — the heart of Vexo.
+ * Kestrel Engine — the heart of Kestrel.
  * 
  * Pipeline:
  *   1. Read .vx file → extract PHP + Template + Style
@@ -21,9 +21,9 @@ use Vexo\Engine\Renderer\LinuxRenderer;
  *   4. Determine target platform
  *   5. Render IR → platform-native output
  * 
- * This is what makes Vexo a platform, not just a framework.
+ * This is what makes Kestrel a platform, not just a framework.
  */
-class VexoEngine
+class KestrelEngine
 {
     const TARGET_WEB     = 'web';
     const TARGET_ANDROID = 'android';

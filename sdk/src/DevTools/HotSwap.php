@@ -1,15 +1,15 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
-use Vexo\CompiledComponent;
+use Kestrel\CompiledComponent;
 
 /**
- * Vexo Hot Swap — component-level live patching (RFC-014).
+ * Kestrel Hot Swap — component-level live patching (RFC-014).
  * 
  * Better than hot reload: instead of the device re-downloading the whole
  * bundle, the compiler recompiles ONLY the changed .vx file and sends a
- * patch containing just that component. The Vexo Live runtime swaps the
+ * patch containing just that component. The Kestrel Live runtime swaps the
  * single live component instance — nothing else changes. No reload.
  * 
  *   $patch = HotSwap::patch($component, $revision);

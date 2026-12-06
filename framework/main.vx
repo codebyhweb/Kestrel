@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Vexo — Entry Point.
+ * Kestrel — Entry Point.
  * 
  * Everything starts here.
  * 
@@ -17,7 +17,7 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
     require __DIR__ . '/vendor/autoload.php';
 } else {
     spl_autoload_register(function (string $class) use ($sdkSrc): void {
-        $prefix = 'Vexo\\';
+        $prefix = 'Kestrel\\';
         if (str_starts_with($class, $prefix)) {
             $file = $sdkSrc . '/' . str_replace('\\', '/', substr($class, strlen($prefix))) . '.php';
             if (file_exists($file)) {
@@ -28,14 +28,14 @@ if (file_exists(__DIR__ . '/vendor/autoload.php')) {
     require_once $sdkSrc . '/helpers.php';
 }
 
-use Vexo\Manifest;
-use Vexo\App\Router;
-use Vexo\App\Theme;
-use Vexo\App\Environment;
-use Vexo\App\ErrorHandler;
-use Vexo\Design\DesignTokens;
-use Vexo\Design\AdaptiveTheme;
-use Vexo\Design\MotionSystem;
+use Kestrel\Manifest;
+use Kestrel\App\Router;
+use Kestrel\App\Theme;
+use Kestrel\App\Environment;
+use Kestrel\App\ErrorHandler;
+use Kestrel\Design\DesignTokens;
+use Kestrel\Design\AdaptiveTheme;
+use Kestrel\Design\MotionSystem;
 
 // ──────────────────────────────────────────────
 // 1. Load Manifest
@@ -99,23 +99,23 @@ function render_vx(string $name): string
         return '<h1>404 — Component ' . htmlspecialchars($name) . ' not found</h1>';
     }
 
-    \Vexo\Compiler\CodeLoader::useCacheDir($base . '/.vexo/compiled');
+    \Kestrel\Compiler\CodeLoader::useCacheDir($base . '/.kestrel/compiled');
 
-    $compiler = new \Vexo\Compiler\ComponentCompiler($source, $base . '/components');
+    $compiler = new \Kestrel\Compiler\ComponentCompiler($source, $base . '/components');
     $compiled = $compiler->compile();
 
     // Compile + load any child components the template references
-    if (preg_match_all('/new\s+\\\\Vexo\\\\Components\\\\(\w+)\s*\(/', $compiled->getCode(), $m)) {
+    if (preg_match_all('/new\s+\\\\Kestrel\\\\Components\\\\(\w+)\s*\(/', $compiled->getCode(), $m)) {
         foreach (array_unique($m[1]) as $child) {
             $childSource = find_vx($child);
             if ($childSource !== null) {
-                $cc = (new \Vexo\Compiler\ComponentCompiler($childSource, $base . '/components'))->compile();
-                \Vexo\Compiler\CodeLoader::load($cc->getCode(), $cc->getFullyQualifiedClassName());
+                $cc = (new \Kestrel\Compiler\ComponentCompiler($childSource, $base . '/components'))->compile();
+                \Kestrel\Compiler\CodeLoader::load($cc->getCode(), $cc->getFullyQualifiedClassName());
             }
         }
     }
 
-    \Vexo\Compiler\CodeLoader::load($compiled->getCode(), $compiled->getFullyQualifiedClassName());
+    \Kestrel\Compiler\CodeLoader::load($compiled->getCode(), $compiled->getFullyQualifiedClassName());
 
     $className = $compiled->getFullyQualifiedClassName();
     $component = new $className();
@@ -124,7 +124,7 @@ function render_vx(string $name): string
     return $component->render();
 }
 
-$componentName = \Vexo\App\Router::match($path);
+$componentName = \Kestrel\App\Router::match($path);
 $output = $componentName !== null
     ? render_vx($componentName)
     : '<h1>404 — Not Found</h1>';
@@ -151,10 +151,10 @@ echo <<<HTML
 {$tokenCss}
 {$adaptiveCss}
 {$motionCss}</style>
-    <script src="/assets/vexo.js" defer></script>
+    <script src="/assets/kestrel.js" defer></script>
 </head>
 <body>
-    <div id="vexo-app">{$output}</div>
+    <div id="kestrel-app">{$output}</div>
 </body>
 </html>
 HTML;

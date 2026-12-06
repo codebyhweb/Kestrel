@@ -1,4 +1,4 @@
-# Vexo Documentation
+# Kestrel Documentation
 
 Official website. Includes API Docs, Guides, Examples, Videos, RFCs, Playground.
 

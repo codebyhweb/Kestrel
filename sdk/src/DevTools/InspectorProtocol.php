@@ -1,14 +1,14 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
- * Vexo Inspector Protocol — the standard interface for all DevTools.
+ * Kestrel Inspector Protocol — the standard interface for all DevTools.
  * 
  * Instead of DevTools being tightly coupled to the runtime,
  * the runtime exposes a standard inspection interface.
  * 
- * Every part of Vexo communicates through it:
+ * Every part of Kestrel communicates through it:
  *   - Components
  *   - State
  *   - Navigation
@@ -136,7 +136,7 @@ class InspectorProtocol
     public static function info(): array
     {
         return [
-            'protocol' => 'Vexo Inspector Protocol',
+            'protocol' => 'Kestrel Inspector Protocol',
             'version' => self::VERSION,
             'domains' => self::domains(),
         ];

@@ -1,20 +1,20 @@
 # RFC-005: Rendering Engine
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-30
 
 ---
 
 ## Summary
 
-Define the Vexo Rendering Engine — the system that converts the Vexo IR (Intermediate Representation) into native UI on every platform.
+Define the Kestrel Rendering Engine — the system that converts the Kestrel IR (Intermediate Representation) into native UI on every platform.
 
 ---
 
 ## Motivation
 
-The rendering engine is what distinguishes Vexo from Flutter. Flutter paints its own widgets. Vexo uses the operating system's native widgets. This means Vexo apps automatically feel native on every platform.
+The rendering engine is what distinguishes Kestrel from Flutter. Flutter paints its own widgets. Kestrel uses the operating system's native widgets. This means Kestrel apps automatically feel native on every platform.
 
 ---
 
@@ -36,11 +36,11 @@ The rendering engine is what distinguishes Vexo from Flutter. Flutter paints its
 | WindowsRenderer | WinUI XAML | Button, TextBox, Image, StackPanel |
 | LinuxRenderer | GTK 4 XML | GtkButton, GtkEntry, GtkImage, GtkBox |
 
-### 3. Key: Vexo uses the OS button
+### 3. Key: Kestrel uses the OS button
 
 ```
 Flutter: paints its own button → looks Flutter-y everywhere
-Vexo:   uses the OS native button → feels native on every platform
+Kestrel:   uses the OS native button → feels native on every platform
 ```
 
 ### 4. HTML → Native Widget Mapping

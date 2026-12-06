@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Runtime;
+namespace Kestrel\Runtime;
 
 /**
  * Computed Property Registry — manages computed/derived values.

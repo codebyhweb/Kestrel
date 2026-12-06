@@ -1,10 +1,10 @@
 <?php
 
-namespace Vexo\Language;
+namespace Kestrel\Language;
 
-use Vexo\App\Router;
-use Vexo\App\Theme;
-use Vexo\Native\Bridge\PlatformDetector;
+use Kestrel\App\Router;
+use Kestrel\App\Theme;
+use Kestrel\Native\Bridge\PlatformDetector;
 
 /**
  * Built-in Variables — available in every .vx template automatically.

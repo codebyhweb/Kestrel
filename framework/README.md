@@ -1,8 +1,8 @@
-# Vexo Framework ⭐
+# Kestrel Framework ⭐
 
-**The starter application — a working Vexo app built on the SDK.**
+**The starter application — a working Kestrel app built on the SDK.**
 
-This is what a Vexo app looks like. It is the runnable project developers clone
+This is what a Kestrel app looks like. It is the runnable project developers clone
 or generate via `vexo new`. The runtime + toolchain it embeds live in the
 [`sdk/`](../sdk/) folder.
 

@@ -1,15 +1,15 @@
-# ⚡ Vexo
+# ⚡ Kestrel
 
 > **Everything is Executable PHP.**  
 > The Native Runtime for PHP — a cross-platform application platform where Everything is a Component.
 >
 > *Not a PHP framework. A new category: write plain PHP, get native apps on every platform.*
 
-**Vexo is an organization, not a monolith.** See [`ORG.md`](ORG.md) for the full
+**Kestrel is an organization, not a monolith.** See [`ORG.md`](ORG.md) for the full
 ecosystem — SDK, Framework, Runtime, Compiler, Kernel, Engine, CLI, Studio, Live,
 Connect, Hub, DevTools, Language Server, extensions, tooling, and cloud. Every
-project communicates through the Vexo Protocols and follows VXS
-([`spec/`](spec/)). Formal proposal: [RFC-015](rfcs/RFC-015-vexo-organization.md).
+project communicates through the Kestrel Protocols and follows VXS
+([`spec/`](spec/)). Formal proposal: [RFC-015](rfcs/RFC-015-kestrel-organization.md).
 
 ---
 
@@ -21,40 +21,40 @@ project communicates through the Vexo Protocols and follows VXS
 - No manual refresh() calls — the runtime watches changes
 - No polling — the dependency graph knows exactly what to update
 - No platform-specific code — one PHP API runs everywhere
-- No build configuration — `vexo run` just works
+- No build configuration — `kestrel run` just works
 
 ---
 
 ## Project Structure
 
-The repository is the **Vexo Organization** — one folder per ecosystem project
-(see [`ORG.md`](ORG.md) and [RFC-015](rfcs/RFC-015-vexo-organization.md)).
+The repository is the **Kestrel Organization** — one folder per ecosystem project
+(see [`ORG.md`](ORG.md) and [RFC-015](rfcs/RFC-015-kestrel-organization.md)).
 
 ```
-vexo/  (organization workspace)
-├── sdk/                 ← Vexo SDK — the whole toolkit
-│   ├── bin/vexo.php     ← CLI entry
+kestrel/  (organization workspace)
+├── sdk/                 ← Kestrel SDK — the whole toolkit
+│   ├── bin/kestrel.php     ← CLI entry
 │   └── src/             ← Runtime, Compiler, Kernel, Engine, CLI, DevTools, Hub,
 │                          Native (modules), Design, Support (VSL), Protocol
-├── framework/           ← Vexo Framework — the starter app built on the SDK
+├── framework/           ← Kestrel Framework — the starter app built on the SDK
 │                          (main.vx, pages/, components/, services/, assets/, web/)
-├── specs/               ← Vexo Specification (VXS 0.1)
+├── specs/               ← Kestrel Specification (VXS 0.1)
 ├── rfcs/                ← RFCs (001–015)
-├── test/                ← Vexo Test (kernel test suite)
+├── test/                ← Kestrel Test (kernel test suite)
 ├── examples/            ← Future reference apps
 ├── studio/  cloud/  language-server/  vscode-extension/  jetbrains-plugin/
 ├── formatter/  linter/  playground/  templates/  components/  docs/
 └── (scaffold projects — see ORG.md for the full map)
 ```
 
-A **Vexo app** is a small project like `framework/`:
+A **Kestrel app** is a small project like `framework/`:
 
 ```
 my-app/
 ├── main.vx              ← Entry point
 ├── route.vx             ← Declarative routes
 ├── module.yaml          ← Module manifest (every project is a module)
-├── vexo.yaml            ← Application Manifest (RFC-009)
+├── kestrel.yaml            ← Application Manifest (RFC-009)
 ├── composer.json
 ├── pages/               ← Route-dispatched page components
 ├── components/          ← Reusable UI components
@@ -65,11 +65,11 @@ my-app/
 
 ---
 
-## Vexo Standard Library (VSL) — RFC-013
+## Kestrel Standard Library (VSL) — RFC-013
 
 > **If every app needs something, it belongs in the standard library — not as a module.**
 
-The VSL is **always available** — no installation. `Vexo\Support\*`, auto-exposed in every `.vx` file (no `use` needed):
+The VSL is **always available** — no installation. `Kestrel\Support\*`, auto-exposed in every `.vx` file (no `use` needed):
 
 ```php
 Http::get('https://api.example.com');          // HTTP
@@ -192,7 +192,7 @@ PropertyTracker → DependencyGraph → ["h1_count"]
     ↓
 DomPatcher → [{el:"h1_count", h:"<h1>6</h1>"}]
     ↓
-vexo.js → Only the H1 element updates
+kestrel.js → Only the H1 element updates
 ```
 
 **No polling. No full refreshes. No manual calls.**
@@ -322,17 +322,17 @@ The `NativeBridge` automatically routes to the correct platform implementation �
 
 ---
 
-## Vexo Hub — Module System
+## Kestrel Hub — Module System
 
 ```bash
-vexo add camera        # "core module — already available"
-vexo add maps          # Installs from Vexo Hub
-vexo add stripe        # Payment processing
-vexo remove maps       # Remove a module
-vexo search chart      # Search the Hub
-vexo info firebase     # Module details
-vexo publish           # Publish your module
-vexo graph             # Show dependency tree
+kestrel add camera        # "core module — already available"
+kestrel add maps          # Installs from Kestrel Hub
+kestrel add stripe        # Payment processing
+kestrel remove maps       # Remove a module
+kestrel search chart      # Search the Hub
+kestrel info firebase     # Module details
+kestrel publish           # Publish your module
+kestrel graph             # Show dependency tree
 ```
 
 Every module has a standard structure:
@@ -354,8 +354,8 @@ camera/
 
 | Badge | Level | Maintained by |
 |-------|-------|--------------|
-| ✓ Official | Core | Vexo Team |
-| ✓ Verified | Partner | Companies + Vexo |
+| ✓ Official | Core | Kestrel Team |
+| ✓ Verified | Partner | Companies + Kestrel |
 | ○ Community | Community | Anyone |
 
 ---
@@ -391,14 +391,14 @@ app.vxb → Web Renderer      → Web App
 ### Build Modes
 
 ```bash
-vexo run         # Development — fast, debug, hot reload
-vexo profile     # Profile — performance measurements
-vexo build       # Production — optimization, tree shaking, minification
+kestrel run         # Development — fast, debug, hot reload
+kestrel profile     # Profile — performance measurements
+kestrel build       # Production — optimization, tree shaking, minification
 ```
 
 ### Incremental Compilation
 
-Only changed files are recompiled. `.vexo/cache/` stores compiled versions with source hashes. If `Button.vx` hasn't changed, it loads from cache in microseconds.
+Only changed files are recompiled. `.kestrel/cache/` stores compiled versions with source hashes. If `Button.vx` hasn't changed, it loads from cache in microseconds.
 
 ### Error Recovery
 
@@ -414,7 +414,7 @@ Remaining components compiled successfully.
 
 ## DevTools
 
-Auto-started with `vexo run` on port 2728:
+Auto-started with `kestrel run` on port 2728:
 
 ```
   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -430,9 +430,9 @@ Auto-started with `vexo run` on port 2728:
 Everything communicates through the Inspector Protocol:
 
 ```bash
-POST /__vexo/command  {"command": "components.tree"}
-POST /__vexo/command  {"command": "state.set", "params": {"property": "count", "value": 100}}
-POST /__vexo/command  {"command": "theme.set", "params": {"key": "primary", "value": "#FF0000"}}
+POST /__kestrel/command  {"command": "components.tree"}
+POST /__kestrel/command  {"command": "state.set", "params": {"property": "count", "value": 100}}
+POST /__kestrel/command  {"command": "theme.set", "params": {"key": "primary", "value": "#FF0000"}}
 ```
 
 ---
@@ -441,31 +441,31 @@ POST /__vexo/command  {"command": "theme.set", "params": {"key": "primary", "val
 
 ```bash
 ── Project ──────────────────────────
-  vexo new <name>              Create a new project
-  vexo run                     Start development server
-  vexo build                   Production build → .vxb
-  vexo profile                 Performance measurements
-  vexo doctor                  Diagnose project setup
+  kestrel new <name>              Create a new project
+  kestrel run                     Start development server
+  kestrel build                   Production build → .vxb
+  kestrel profile                 Performance measurements
+  kestrel doctor                  Diagnose project setup
 
-── Vexo Hub ────────────────────────
-  vexo add <module>            Install a module
-  vexo remove <module>         Remove a module
-  vexo search <query>          Search Vexo Hub
-  vexo info <module>           Module details
-  vexo publish                 Publish as a module
-  vexo graph                   Show dependency graph
+── Kestrel Hub ────────────────────────
+  kestrel add <module>            Install a module
+  kestrel remove <module>         Remove a module
+  kestrel search <query>          Search Kestrel Hub
+  kestrel info <module>           Module details
+  kestrel publish                 Publish as a module
+  kestrel graph                   Show dependency graph
 
 ── Platform ────────────────────────
-  vexo platform add <name>     Add a platform target
-  vexo platform list           List platforms
+  kestrel platform add <name>     Add a platform target
+  kestrel platform list           List platforms
 
 ── Components ──────────────────────
-  vexo make:component <name>   Scaffold a .vx component
-  vexo list                    List all components
+  kestrel make:component <name>   Scaffold a .vx component
+  kestrel list                    List all components
 
 ── System ──────────────────────────
-  vexo update                  Update dependencies
-  vexo clean                   Clean build artifacts
+  kestrel update                  Update dependencies
+  kestrel clean                   Clean build artifacts
 ```
 
 ---
@@ -542,25 +542,25 @@ function login()
 
 ```bash
 # Create a project
-composer create-project vexo/app todo
+composer create-project kestrel/app todo
 cd todo
 
 # Start developing
-vexo run
+kestrel run
 # → App:       http://localhost:2727
-# → DevTools:  http://localhost:2728/__vexo
+# → DevTools:  http://localhost:2728/__kestrel
 
 # Add features
-vexo add camera
-vexo add maps
+kestrel add camera
+kestrel add maps
 
 # Build for production
-vexo build
-# → Output: .vexo/app.vxb
+kestrel build
+# → Output: .kestrel/app.vxb
 
 # Add a platform
-vexo platform add android
-vexo platform add ios
+kestrel platform add android
+kestrel platform add ios
 ```
 
 ---
@@ -602,7 +602,7 @@ vexo platform add ios
 
 ---
 
-## Vexo Specification (VXS)
+## Kestrel Specification (VXS)
 
 The authoritative, versioned specification lives in [`specs/`](specs/):
 
@@ -622,7 +622,7 @@ The runtime contract (RFC-012) is machine-readable in
 
 ## RFCs
 
-The full Vexo Language Specification is at [`LANGUAGE.md`](LANGUAGE.md).
+The full Kestrel Language Specification is at [`LANGUAGE.md`](LANGUAGE.md).
 
 Formal RFC documents are in [`rfcs/`](rfcs/):
 
@@ -637,38 +637,38 @@ Formal RFC documents are in [`rfcs/`](rfcs/):
 | 007 | CLI Specification |
 | 008 | Design System |
 | 009 | Application Manifest |
-| 010 | Vexo Kernel |
-| 011 | The Vexo Protocol |
-| 012 | The Vexo Runtime Contract |
-| 013 | The Vexo Standard Library |
-| 014 | Vexo Live — How Apps Are Launched |
+| 010 | Kestrel Kernel |
+| 011 | The Kestrel Protocol |
+| 012 | The Kestrel Runtime Contract |
+| 013 | The Kestrel Standard Library |
+| 014 | Kestrel Live — How Apps Are Launched |
 
 ---
 
-## Vexo Live & Hot Swap (RFC-014)
+## Kestrel Live & Hot Swap (RFC-014)
 
-> Stop asking how Flutter runs apps. **If Vexo was invented today, how should apps be launched?**
+> Stop asking how Flutter runs apps. **If Kestrel was invented today, how should apps be launched?**
 
 Two dev modes, no APK/IPA during development:
 
 ```bash
-vexo run                # Live Mode — stream app.vxb to Vexo Live, no build
-vexo run --native       # Native Mode — build + install the real package
-vexo run android        # target a platform (or auto-detect)
-vexo devices            # list connected devices
-vexo emulator start     # Android Emulator
-vexo simulator start    # iOS Simulator
+kestrel run                # Live Mode — stream app.vxb to Kestrel Live, no build
+kestrel run --native       # Native Mode — build + install the real package
+kestrel run android        # target a platform (or auto-detect)
+kestrel devices            # list connected devices
+kestrel emulator start     # Android Emulator
+kestrel simulator start    # iOS Simulator
 ```
 
 **Hot Swap** — the innovation beyond Expo: change `Login.vx`, the compiler
 recompiles only `Login`, and the device receives a component patch that swaps
-that single live component. No reload. See [`vexo/src/DevTools/HotSwap.php`](vexo/src/DevTools/HotSwap.php).
+that single live component. No reload. See [`kestrel/src/DevTools/HotSwap.php`](kestrel/src/DevTools/HotSwap.php).
 
-Three products: **Vexo Live** (dev runtime, install once), **Vexo Studio**
-(desktop companion), **Vexo Connect** (background device service).
+Three products: **Kestrel Live** (dev runtime, install once), **Kestrel Studio**
+(desktop companion), **Kestrel Connect** (background device service).
 
-Live Server endpoints (port 3000): `/__vexo/live/manifest`, `/__vexo/live/bundle`,
-`/__vexo/live/connect`, `/__vexo/live/events` (SSE), `/__vexo/live/qr`.
+Live Server endpoints (port 3000): `/__kestrel/live/manifest`, `/__kestrel/live/bundle`,
+`/__kestrel/live/connect`, `/__kestrel/live/events` (SSE), `/__kestrel/live/qr`.
 
 ---
 

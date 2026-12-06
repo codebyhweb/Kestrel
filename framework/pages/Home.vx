@@ -1,6 +1,6 @@
 <?php
 $count = 0;
-$name = "Vexo";
+$name = "Kestrel";
 $items = ["Reactivity", "Single-File Components", "Native APIs", "Hot Reload"];
 $loggedIn = true;
 
@@ -16,7 +16,7 @@ function resetCount()
 
 function greet()
 {
-    notification()->toast("Hello from Vexo!", "success");
+    notification()->toast("Hello from Kestrel!", "success");
 }
 ?>
 
@@ -24,7 +24,7 @@ function greet()
     <div class="container">
         
         <div class="hero">
-            <h1>⚡ Vexo</h1>
+            <h1>⚡ Kestrel</h1>
             <p class="tagline">Everything is a <strong>Component</strong>.</p>
         </div>
         

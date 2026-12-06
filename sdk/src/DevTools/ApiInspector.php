@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
  * API Inspector — intercept and inspect all HTTP requests.

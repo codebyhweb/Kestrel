@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Runtime;
+namespace Kestrel\Runtime;
 
-use Vexo\Component;
+use Kestrel\Component;
 
 /**
  * Change Detector — processes property changes and produces DOM patches.
@@ -102,7 +102,7 @@ class ChangeDetector
         $full = $component->render();
 
         // Extract just the element's HTML
-        if (preg_match('/<[^>]*data-vexo-el="' . preg_quote($elementId, '/') . '"[^>]*>.*?<\/[^>]+>/s', $full, $m)) {
+        if (preg_match('/<[^>]*data-kestrel-el="' . preg_quote($elementId, '/') . '"[^>]*>.*?<\/[^>]+>/s', $full, $m)) {
             return $m[0];
         }
 

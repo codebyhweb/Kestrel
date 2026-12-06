@@ -1,13 +1,13 @@
 /**
- * Vexo Frontend Runtime
+ * Kestrel Frontend Runtime
  * 
- * Client-side reactivity engine for Vexo components.
+ * Client-side reactivity engine for Kestrel components.
  * Handles event binding, two-way model sync, DOM patching,
  * timers, and background tasks.
  * 
  * Only the changed element is updated — not the whole page.
  */
-window.vexo = (() => {
+window.kestrel = (() => {
     'use strict';
 
     const store = new Map();
@@ -51,9 +51,9 @@ window.vexo = (() => {
 
         for (const patch of patches) {
             const { el, h } = patch;
-            const target = document.querySelector(`[data-vexo-el="${el}"]`);
+            const target = document.querySelector(`[data-kestrel-el="${el}"]`);
             if (!target) {
-                console.warn(`[Vexo] Element not found: ${el}`);
+                console.warn(`[Kestrel] Element not found: ${el}`);
                 continue;
             }
 
@@ -68,7 +68,7 @@ window.vexo = (() => {
 
             target.replaceWith(newElement);
 
-            newElement.dispatchEvent(new CustomEvent('vexo:patched', {
+            newElement.dispatchEvent(new CustomEvent('kestrel:patched', {
                 detail: patch, bubbles: true,
             }));
         }
@@ -79,20 +79,20 @@ window.vexo = (() => {
     // ──────────────────────────────────────────
 
     function handleEvent(eventType, method, element) {
-        const componentId = element?.closest('[data-vexo-id]')?.dataset?.vexoId;
+        const componentId = element?.closest('[data-kestrel-id]')?.dataset?.kestrelId;
         if (!componentId) {
-            console.warn(`[Vexo] No component found for @${eventType}="${method}"`);
+            console.warn(`[Kestrel] No component found for @${eventType}="${method}"`);
             return;
         }
         const detail = { componentId, event: eventType, method };
-        document.dispatchEvent(new CustomEvent('vexo:event', { detail }));
+        document.dispatchEvent(new CustomEvent('kestrel:event', { detail }));
     }
 
     function handleModel(prop, value) {
         const element = event?.target;
-        const componentId = element?.closest('[data-vexo-id]')?.dataset?.vexoId;
+        const componentId = element?.closest('[data-kestrel-id]')?.dataset?.kestrelId;
         const detail = { componentId, prop, value };
-        document.dispatchEvent(new CustomEvent('vexo:model', { detail }));
+        document.dispatchEvent(new CustomEvent('kestrel:model', { detail }));
     }
 
     // ──────────────────────────────────────────
@@ -101,10 +101,10 @@ window.vexo = (() => {
 
     function init(componentId, props = {}) {
         store.set(componentId, { props, onUpdate: null });
-        const el = document.querySelector(`[data-vexo-id="${componentId}"]`);
+        const el = document.querySelector(`[data-kestrel-id="${componentId}"]`);
         if (el) {
-            el.dataset.vexoReady = 'true';
-            el.dispatchEvent(new CustomEvent('vexo:mounted', { detail: { componentId } }));
+            el.dataset.kestrelReady = 'true';
+            el.dispatchEvent(new CustomEvent('kestrel:mounted', { detail: { componentId } }));
         }
     }
 

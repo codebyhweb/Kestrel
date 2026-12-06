@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Native;
+namespace Kestrel\Native;
 
 /**
- * Vexo Native — Notification API.
+ * Kestrel Native — Notification API.
  * 
  * Show local notifications, toast messages, and alerts.
  */
@@ -65,6 +65,6 @@ class Notification
 
     private static function bridge(string $action, array $params = []): mixed
     {
-        return "vexo://notification/{$action}?" . http_build_query($params);
+        return "kestrel://notification/{$action}?" . http_build_query($params);
     }
 }

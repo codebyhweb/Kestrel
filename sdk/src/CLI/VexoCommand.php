@@ -1,25 +1,25 @@
 <?php
 
-namespace Vexo\CLI;
+namespace Kestrel\CLI;
 
-use Vexo\Application;
-use Vexo\Compiler\ComponentCompiler;
+use Kestrel\Application;
+use Kestrel\Compiler\ComponentCompiler;
 
 /**
- * Vexo CLI — the `vexo` command.
+ * Kestrel CLI — the `kestrel` command.
  * 
  * Principle #10: The CLI should be tiny.
- *   vexo new       — Create a new Vexo project
- *   vexo run       — Start the dev server with hot reload
- *   vexo build     — Compile all components for production
- *   vexo doctor    — Diagnose the project setup
- *   vexo add       — Install a Vexo package
- *   vexo update    — Update Vexo and dependencies
- *   vexo clean     — Clean build artifacts
- *   vexo make:component <name>  — Scaffold a new .vx component
- *   vexo list      — List all components
+ *   kestrel new       — Create a new Kestrel project
+ *   kestrel run       — Start the dev server with hot reload
+ *   kestrel build     — Compile all components for production
+ *   kestrel doctor    — Diagnose the project setup
+ *   kestrel add       — Install a Kestrel package
+ *   kestrel update    — Update Kestrel and dependencies
+ *   kestrel clean     — Clean build artifacts
+ *   kestrel make:component <name>  — Scaffold a new .vx component
+ *   kestrel list      — List all components
  */
-class VexoCommand
+class KestrelCommand
 {
     private string $basePath;
     private string $componentsPath;
@@ -43,7 +43,7 @@ class VexoCommand
                 $this->newProject($name);
                 break;
             case 'run':
-                // vexo run [android|ios|windows|linux|macos|web] [--native]
+                // kestrel run [android|ios|windows|linux|macos|web] [--native]
                 $platform = null;
                 $native = false;
                 foreach (array_slice($argv, 2) as $arg) {
@@ -61,7 +61,7 @@ class VexoCommand
                 break;
 
             case 'format':
-                // vexo format [path] [--check]
+                // kestrel format [path] [--check]
                 $path = null;
                 $check = false;
                 foreach (array_slice($argv, 2) as $arg) {
@@ -75,22 +75,22 @@ class VexoCommand
                 break;
 
             case 'emulator':
-                // vexo emulator start
+                // kestrel emulator start
                 $sub = $argv[2] ?? 'start';
                 if ($sub === 'start') {
                     $this->emulator('android');
                 } else {
-                    echo "Usage: vexo emulator start\n";
+                    echo "Usage: kestrel emulator start\n";
                 }
                 break;
 
             case 'simulator':
-                // vexo simulator start
+                // kestrel simulator start
                 $sub = $argv[2] ?? 'start';
                 if ($sub === 'start') {
                     $this->emulator('ios');
                 } else {
-                    echo "Usage: vexo simulator start\n";
+                    echo "Usage: kestrel simulator start\n";
                 }
                 break;
 
@@ -104,14 +104,14 @@ class VexoCommand
                 $this->doctor();
                 break;
 
-            // ── Vexo Hub Commands ──
+            // ── Kestrel Hub Commands ──
             case 'add':
                 $package = $argv[2] ?? null;
                 if (!$package) {
-                    echo "Usage: vexo add <module>\n";
-                    echo "       vexo add camera\n";
-                    echo "       vexo add maps\n";
-                    echo "       vexo add sqlite\n";
+                    echo "Usage: kestrel add <module>\n";
+                    echo "       kestrel add camera\n";
+                    echo "       kestrel add maps\n";
+                    echo "       kestrel add sqlite\n";
                     exit(1);
                 }
                 $this->hubAdd($package);
@@ -120,7 +120,7 @@ class VexoCommand
             case 'remove':
                 $package = $argv[2] ?? null;
                 if (!$package) {
-                    echo "Usage: vexo remove <module>\n";
+                    echo "Usage: kestrel remove <module>\n";
                     exit(1);
                 }
                 $this->hubRemove($package);
@@ -129,9 +129,9 @@ class VexoCommand
             case 'search':
                 $query = $argv[2] ?? '';
                 if (!$query) {
-                    echo "Usage: vexo search <query>\n";
-                    echo "       vexo search chart\n";
-                    echo "       vexo search camera\n";
+                    echo "Usage: kestrel search <query>\n";
+                    echo "       kestrel search chart\n";
+                    echo "       kestrel search camera\n";
                     exit(1);
                 }
                 $this->hubSearch($query);
@@ -140,7 +140,7 @@ class VexoCommand
             case 'info':
                 $module = $argv[2] ?? null;
                 if (!$module) {
-                    echo "Usage: vexo info <module>\n";
+                    echo "Usage: kestrel info <module>\n";
                     exit(1);
                 }
                 $this->hubInfo($module);
@@ -168,13 +168,13 @@ class VexoCommand
                 } elseif ($sub === 'list') {
                     $this->platformList();
                 } else {
-                    echo "Usage: vexo platform add <android|ios|windows|linux|macos|web>\n";
+                    echo "Usage: kestrel platform add <android|ios|windows|linux|macos|web>\n";
                 }
                 break;
             case 'make:component':
                 $name = $argv[2] ?? null;
                 if (!$name) {
-                    echo "Usage: vexo make:component <ComponentName>\n";
+                    echo "Usage: kestrel make:component <ComponentName>\n";
                     exit(1);
                 }
                 $this->makeComponent($name);
@@ -190,9 +190,9 @@ class VexoCommand
     }
 
     /**
-     * Create a new Vexo project.
+     * Create a new Kestrel project.
      * 
-     *   vexo new todo
+     *   kestrel new todo
      * 
      * Principle #3: Zero Configuration.
      */
@@ -205,14 +205,14 @@ class VexoCommand
             exit(1);
         }
 
-        echo "⚡ Creating new Vexo project: {$name}\n\n";
+        echo "⚡ Creating new Kestrel project: {$name}\n\n";
 
         $dirs = [
             "{$path}/pages",
             "{$path}/components/ui",
             "{$path}/services",
             "{$path}/assets",
-            "{$path}/.vexo/cache",
+            "{$path}/.kestrel/cache",
         ];
 
         foreach ($dirs as $dir) {
@@ -221,24 +221,24 @@ class VexoCommand
         }
 
         file_put_contents("{$path}/composer.json", json_encode([
-            'name' => "vexo/{$name}",
-            'description' => "A Vexo application",
+            'name' => "kestrel/{$name}",
+            'description' => "A Kestrel application",
             'type' => 'project',
             'require' => [
                 'php' => '>=8.1',
-                'vexo/runtime' => '*',
+                'kestrel/runtime' => '*',
             ],
             'autoload' => [
-                'psr-4' => ['Vexo\\' => 'vexo/src/'],
-                'files' => ['vexo/src/helpers.php'],
+                'psr-4' => ['Kestrel\\' => 'kestrel/src/'],
+                'files' => ['kestrel/src/helpers.php'],
             ],
         ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
 
-        $yamlContent = "# Vexo Application Manifest\n";
+        $yamlContent = "# Kestrel Application Manifest\n";
         $yamlContent .= "# One project. One manifest. Every platform.\n\n";
         $yamlContent .= "app:\n";
         $yamlContent .= "  name: {$name}\n";
-        $yamlContent .= "  id: com.vexo.{$name}\n";
+        $yamlContent .= "  id: com.kestrel.{$name}\n";
         $yamlContent .= "  version: 0.1.0\n";
         $yamlContent .= "  build: 1\n\n";
         $yamlContent .= "entry:\n";
@@ -261,22 +261,22 @@ class VexoCommand
         $yamlContent .= "  camera: false\n";
         $yamlContent .= "  location: false\n";
         $yamlContent .= "  notifications: false\n";
-        file_put_contents("{$path}/vexo.yaml", $yamlContent);
+        file_put_contents("{$path}/kestrel.yaml", $yamlContent);
 
         // Every project is a module
-        $moduleYaml = "name: {$name}\nversion: 0.1.0\nauthor: ''\nlevel: community\ndescription: 'A Vexo application'\n\nrequires:\n  vexo: ^1.0\n\npermissions: []\n\nplatforms:\n  - web\n\nentry: main.vx\nroutes: route.vx\n";
+        $moduleYaml = "name: {$name}\nversion: 0.1.0\nauthor: ''\nlevel: community\ndescription: 'A Kestrel application'\n\nrequires:\n  kestrel: ^1.0\n\npermissions: []\n\nplatforms:\n  - web\n\nentry: main.vx\nroutes: route.vx\n";
         file_put_contents("{$path}/module.yaml", $moduleYaml);
         echo "   ✓ Created module.yaml\n";
 
         file_put_contents("{$path}/pages/Home.vx", <<<'VEXO'
 <?php
 
-use Vexo\Component;
+use Kestrel\Component;
 
 class Home extends Component
 {
     public $count = 0;
-    public $name = "Vexo";
+    public $name = "Kestrel";
 
     public function increment()
     {
@@ -307,7 +307,7 @@ VEXO
         file_put_contents("{$path}/route.vx", <<<'PHP'
 <?php
 
-use Vexo\App\Router;
+use Kestrel\App\Router;
 
 Router::add('/', 'Home');
 PHP
@@ -319,10 +319,10 @@ PHP
 
 require __DIR__ . '/vendor/autoload.php';
 
-use Vexo\App\Router;
-use Vexo\App\Theme;
-use Vexo\App\Environment;
-use Vexo\App\ErrorHandler;
+use Kestrel\App\Router;
+use Kestrel\App\Theme;
+use Kestrel\App\Environment;
+use Kestrel\App\ErrorHandler;
 
 ErrorHandler::init(true);
 Environment::load(__DIR__);
@@ -339,61 +339,61 @@ $output = Router::dispatch(
 );
 
 $themeCss = Theme::toCss();
-echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Vexo</title><style>' . $themeCss . '</style><script src="/assets/vexo.js" defer></script></head><body><div id="vexo-app">' . $output . '</div></body></html>';
+echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Kestrel</title><style>' . $themeCss . '</style><script src="/assets/kestrel.js" defer></script></head><body><div id="kestrel-app">' . $output . '</div></body></html>';
 PHP
         );
         echo "   ✓ Created main.vx\n";
 
-        file_put_contents("{$path}/.gitignore", "vendor/\n.vexo/\n.DS_Store\n");
+        file_put_contents("{$path}/.gitignore", "vendor/\n.kestrel/\n.DS_Store\n");
 
         echo "\n🎉 Done! Created {$name}\n\n";
         echo "Next steps:\n";
         echo "  cd {$name}\n";
         echo "  composer install\n";
-        echo "  vexo run\n";
+        echo "  kestrel run\n";
     }
 
     /**
      * Start the development server with hot reload.
      * 
-     * vexo run
+     * kestrel run
      */
     private function runDevServer(?string $platform = null, bool $native = false): void
     {
         $port = 2727;
         $devtoolsPort = 2728;
         $livePort = 3000;
-        $platform = $platform ?? \Vexo\Native\Bridge\PlatformDetector::current();
+        $platform = $platform ?? \Kestrel\Native\Bridge\PlatformDetector::current();
 
         // Initialize Inspector Protocol with all inspectors
-        \Vexo\DevTools\InspectorProtocol::register('components', new \Vexo\DevTools\ComponentInspector());
-        \Vexo\DevTools\InspectorProtocol::register('state', new \Vexo\DevTools\StateInspector());
-        \Vexo\DevTools\InspectorProtocol::register('navigation', new \Vexo\DevTools\NavigationInspector());
-        \Vexo\DevTools\InspectorProtocol::register('network', new \Vexo\DevTools\ApiInspector());
-        \Vexo\DevTools\InspectorProtocol::register('performance', new \Vexo\DevTools\PerformanceMonitor());
-        \Vexo\DevTools\InspectorProtocol::register('logs', new \Vexo\DevTools\Logger());
-        \Vexo\DevTools\InspectorProtocol::register('storage', new \Vexo\DevTools\StorageInspector());
-        \Vexo\DevTools\InspectorProtocol::register('theme', new \Vexo\DevTools\ThemeEditor());
-        \Vexo\DevTools\InspectorProtocol::register('device', new \Vexo\DevTools\DeviceSimulator());
-        \Vexo\DevTools\InspectorProtocol::register('timetravel', new \Vexo\DevTools\TimeTravelDebugger());
+        \Kestrel\DevTools\InspectorProtocol::register('components', new \Kestrel\DevTools\ComponentInspector());
+        \Kestrel\DevTools\InspectorProtocol::register('state', new \Kestrel\DevTools\StateInspector());
+        \Kestrel\DevTools\InspectorProtocol::register('navigation', new \Kestrel\DevTools\NavigationInspector());
+        \Kestrel\DevTools\InspectorProtocol::register('network', new \Kestrel\DevTools\ApiInspector());
+        \Kestrel\DevTools\InspectorProtocol::register('performance', new \Kestrel\DevTools\PerformanceMonitor());
+        \Kestrel\DevTools\InspectorProtocol::register('logs', new \Kestrel\DevTools\Logger());
+        \Kestrel\DevTools\InspectorProtocol::register('storage', new \Kestrel\DevTools\StorageInspector());
+        \Kestrel\DevTools\InspectorProtocol::register('theme', new \Kestrel\DevTools\ThemeEditor());
+        \Kestrel\DevTools\InspectorProtocol::register('device', new \Kestrel\DevTools\DeviceSimulator());
+        \Kestrel\DevTools\InspectorProtocol::register('timetravel', new \Kestrel\DevTools\TimeTravelDebugger());
 
         // Show DevTools CLI panel
-        \Vexo\DevTools\DevToolsCli::header();
+        \Kestrel\DevTools\DevToolsCli::header();
 
         $mode = $native ? 'Native Mode' : 'Live Mode';
-        echo "⚡ Vexo dev server starting...\n";
+        echo "⚡ Kestrel dev server starting...\n";
         echo "   Mode:      {$mode}  (target: {$platform})\n";
         echo "   App:       http://localhost:{$port}\n";
-        echo "   DevTools:  http://localhost:{$devtoolsPort}/__vexo\n";
-        echo "   Vexo Live: http://localhost:{$livePort}/__vexo/live  (RFC-014)\n";
+        echo "   DevTools:  http://localhost:{$devtoolsPort}/__kestrel\n";
+        echo "   Kestrel Live: http://localhost:{$livePort}/__kestrel/live  (RFC-014)\n";
         echo "   Watching:  {$this->basePath}/pages, {$this->basePath}/components\n\n";
 
-        // Build a bundle if none exists, so Vexo Live has something to serve
-        $bundlePath = $this->basePath . '/.vexo/app.vxb';
+        // Build a bundle if none exists, so Kestrel Live has something to serve
+        $bundlePath = $this->basePath . '/.kestrel/app.vxb';
         if (!file_exists($bundlePath)) {
             echo "   🔨 Building initial bundle...\n";
             try {
-                $creator = new \Vexo\Compiler\Bundle\BundleCreator($this->basePath, 'development');
+                $creator = new \Kestrel\Compiler\Bundle\BundleCreator($this->basePath, 'development');
                 $report = $creator->build();
                 $bundlePath = $creator->writeBundle($bundlePath);
             } catch (\Throwable $e) {
@@ -401,10 +401,10 @@ PHP
                 $bundlePath = '';
             }
         }
-        \Vexo\DevTools\LiveServer::$bundlePath = $bundlePath;
+        \Kestrel\DevTools\LiveServer::$bundlePath = $bundlePath;
 
-        // Start Vexo Live Server (bundle streaming + hot swap)
-        $liveServer = new \Vexo\DevTools\LiveServer($livePort);
+        // Start Kestrel Live Server (bundle streaming + hot swap)
+        $liveServer = new \Kestrel\DevTools\LiveServer($livePort);
         $liveCmd = sprintf(
             'php -S %s:%d "%s"',
             $liveServer::$host,
@@ -423,7 +423,7 @@ PHP
         );
         $manifest = $app->buildManifest();
 
-        \Vexo\DevTools\DevToolsCli::routeSummary(count($manifest));
+        \Kestrel\DevTools\DevToolsCli::routeSummary(count($manifest));
 
         $entryPoint = $this->basePath . '/main.vx';
 
@@ -464,23 +464,23 @@ PHP
     /**
      * Compile all components for production.
      * 
-     * vexo build
+     * kestrel build
      */
     /**
      * List connected/discovered devices.
      * 
-     * vexo devices
+     * kestrel devices
      */
     private function devices(): void
     {
-        echo "📱 Vexo Devices\n\n";
+        echo "📱 Kestrel Devices\n\n";
 
-        $connect = new \Vexo\DevTools\VexoConnect();
+        $connect = new \Kestrel\DevTools\KestrelConnect();
         $devices = $connect->discover();
 
         if (empty($devices)) {
             echo "   No devices found.\n";
-            echo "   Start a dev server (vexo run) and connect a device.\n";
+            echo "   Start a dev server (kestrel run) and connect a device.\n";
             return;
         }
 
@@ -495,8 +495,8 @@ PHP
     /**
      * Start a platform emulator/simulator.
      * 
-     * vexo emulator start      → Android Emulator
-     * vexo simulator start     → iOS Simulator
+     * kestrel emulator start      → Android Emulator
+     * kestrel simulator start     → iOS Simulator
      */
     private function emulator(string $platform): void
     {
@@ -524,7 +524,7 @@ PHP
             $status = proc_get_status($process);
             if ($status['running']) {
                 echo "   ✓ {$platform} emulator started.\n";
-                echo "   Next: vexo run {$platform}\n";
+                echo "   Next: kestrel run {$platform}\n";
             }
             proc_close($process);
         }
@@ -557,13 +557,13 @@ PHP
     /**
      * Format .vx files.
      * 
-     *   vexo format            → format the current app (pages/, components/)
-     *   vexo format <path>     → format a file or directory
-     *   vexo format --check    → report files that need formatting (exit 1)
+     *   kestrel format            → format the current app (pages/, components/)
+     *   kestrel format <path>     → format a file or directory
+     *   kestrel format --check    → report files that need formatting (exit 1)
      */
     private function format(?string $path, bool $check = false): void
     {
-        $formatter = new \Vexo\Formatter\VxFormatter();
+        $formatter = new \Kestrel\Formatter\VxFormatter();
 
         if ($path !== null) {
             if (is_file($path)) {
@@ -593,7 +593,7 @@ PHP
         }
     }
 
-    private function formatOne(\Vexo\Formatter\VxFormatter $f, string $file, bool $check): int
+    private function formatOne(\Kestrel\Formatter\VxFormatter $f, string $file, bool $check): int
     {
         $name = basename($file);
         $changed = $f->formatFile($file, !$check);
@@ -606,7 +606,7 @@ PHP
         return 0;
     }
 
-    private function formatDir(\Vexo\Formatter\VxFormatter $f, string $dir, bool $check): int
+    private function formatDir(\Kestrel\Formatter\VxFormatter $f, string $dir, bool $check): int
     {
         $result = $f->formatDirectory($dir, 'vx', !$check);
         $changed = $result['formatted'];
@@ -625,12 +625,12 @@ PHP
 
     private function build(): void
     {
-        echo "🔨 Vexo Build\n\n";
+        echo "🔨 Kestrel Build\n\n";
 
-        // 1. Generate platform manifests from vexo.yaml
+        // 1. Generate platform manifests from kestrel.yaml
         echo "   📋 Generating platform manifests...\n";
-        $manifest = \Vexo\Manifest::load($this->basePath);
-        $generator = new \Vexo\Compiler\ManifestGenerator($manifest, $this->basePath);
+        $manifest = \Kestrel\Manifest::load($this->basePath);
+        $generator = new \Kestrel\Compiler\ManifestGenerator($manifest, $this->basePath);
         $platformFiles = $generator->generateAll();
 
         foreach ($platformFiles as $platform => $files) {
@@ -640,7 +640,7 @@ PHP
 
         // 2. Compile components
         echo "\n   🔨 Compiling components...\n";
-        $creator = new \Vexo\Compiler\Bundle\BundleCreator($this->basePath, 'production');
+        $creator = new \Kestrel\Compiler\Bundle\BundleCreator($this->basePath, 'production');
         $report = $creator->build();
         $path = $creator->writeBundle();
 
@@ -648,7 +648,7 @@ PHP
         echo "   Output: {$path}\n\n";
 
         if ($report->success) {
-            echo "   Run: vexo run\n";
+            echo "   Run: kestrel run\n";
         }
     }
 
@@ -674,20 +674,20 @@ PHP
     /**
      * Profile mode — build with performance measurements.
      * 
-     *   vexo profile
+     *   kestrel profile
      */
     private function profile(): void
     {
-        echo "📊 Vexo Profile\n\n";
+        echo "📊 Kestrel Profile\n\n";
 
-        $creator = new \Vexo\Compiler\Bundle\BundleCreator($this->basePath, 'profile');
+        $creator = new \Kestrel\Compiler\Bundle\BundleCreator($this->basePath, 'profile');
         $report = $creator->build();
-        $creator->writeBundle($this->basePath . '/.vexo/profile.vxb');
+        $creator->writeBundle($this->basePath . '/.kestrel/profile.vxb');
 
         echo $report->render();
 
         if ($report->success) {
-            echo "   📊 Profile saved to .vexo/profile.vxb\n";
+            echo "   📊 Profile saved to .kestrel/profile.vxb\n";
             echo "   Open DevTools for detailed performance analysis.\n";
         }
     }
@@ -695,11 +695,11 @@ PHP
     /**
      * Diagnose the project setup.
      * 
-     * vexo doctor
+     * kestrel doctor
      */
     private function doctor(): void
     {
-        echo "🩺 Vexo Doctor\n\n";
+        echo "🩺 Kestrel Doctor\n\n";
 
         $checks = [
             'PHP version >= 8.1' => PHP_VERSION_ID >= 80100,
@@ -707,7 +707,7 @@ PHP
             'Components directory exists' => is_dir($this->componentsPath),
             'Entry point (main.vx) exists' => file_exists($this->basePath . '/main.vx'),
             'composer.json exists' => file_exists($this->basePath . '/composer.json'),
-            'vexo.yaml exists' => file_exists($this->basePath . '/vexo.yaml'),
+            'kestrel.yaml exists' => file_exists($this->basePath . '/kestrel.yaml'),
             '.vx components found' => count(glob($this->componentsPath . '/**/*.vx') ?: []) > 0,
         ];
 
@@ -720,47 +720,47 @@ PHP
         }
 
         if ($allOk) {
-            echo "\n   ✅ All checks passed. Your Vexo project looks great!\n";
+            echo "\n   ✅ All checks passed. Your Kestrel project looks great!\n";
         } else {
-            echo "\n   ⚠  Some checks failed. Run `vexo new` to create a fresh project.\n";
+            echo "\n   ⚠  Some checks failed. Run `kestrel new` to create a fresh project.\n";
         }
     }
 
     /**
-     * Install a module from Vexo Hub.
+     * Install a module from Kestrel Hub.
      * 
-     *   vexo add camera    → "camera is core — already available"
-     *   vexo add maps      → composer require vexo/maps
-     *   vexo add sqlite    → "sqlite is core — already available"
+     *   kestrel add camera    → "camera is core — already available"
+     *   kestrel add maps      → composer require kestrel/maps
+     *   kestrel add sqlite    → "sqlite is core — already available"
      */
     private function hubAdd(string $module): void
     {
-        echo "📦 Vexo Hub\n\n";
-        $result = \Vexo\Hub\HubRegistry::install($module);
+        echo "📦 Kestrel Hub\n\n";
+        $result = \Kestrel\Hub\HubRegistry::install($module);
         echo "   {$result['message']}\n";
     }
 
     /**
      * Remove a module.
      * 
-     *   vexo remove maps
+     *   kestrel remove maps
      */
     private function hubRemove(string $module): void
     {
-        echo "🗑  Vexo Hub\n\n";
-        $result = \Vexo\Hub\HubRegistry::uninstall($module);
+        echo "🗑  Kestrel Hub\n\n";
+        $result = \Kestrel\Hub\HubRegistry::uninstall($module);
         echo "   {$result['message']}\n";
     }
 
     /**
-     * Search for modules on Vexo Hub.
+     * Search for modules on Kestrel Hub.
      * 
-     *   vexo search chart
+     *   kestrel search chart
      */
     private function hubSearch(string $query): void
     {
-        echo "🔍 Vexo Hub — Searching '{$query}'\n\n";
-        $results = \Vexo\Hub\HubRegistry::search($query);
+        echo "🔍 Kestrel Hub — Searching '{$query}'\n\n";
+        $results = \Kestrel\Hub\HubRegistry::search($query);
 
         if (empty($results)) {
             echo "   No results found for '{$query}'.\n";
@@ -779,16 +779,16 @@ PHP
     /**
      * Get detailed info about a module.
      * 
-     *   vexo info firebase
+     *   kestrel info firebase
      */
     private function hubInfo(string $module): void
     {
-        echo "📖 Vexo Hub — {$module}\n\n";
-        $info = \Vexo\Hub\HubRegistry::info($module);
+        echo "📖 Kestrel Hub — {$module}\n\n";
+        $info = \Kestrel\Hub\HubRegistry::info($module);
 
         if ($info === null) {
             echo "   Module '{$module}' not found.\n";
-            echo "   Search: vexo search {$module}\n";
+            echo "   Search: kestrel search {$module}\n";
             return;
         }
 
@@ -798,7 +798,7 @@ PHP
         echo "   Status:      {$info['badge']}\n";
         echo "   Description: {$info['description']}\n";
         echo "   Platforms:   " . implode(', ', $info['platforms']) . "\n";
-        echo "   Vexo:        {$info['vexo']}\n";
+        echo "   Kestrel:        {$info['kestrel']}\n";
 
         if (!empty($info['permissions'])) {
             echo "\n   Permissions:\n";
@@ -816,18 +816,18 @@ PHP
             }
         }
 
-        echo "\n   " . ($info['installed'] ? '📦 Installed' : '○ Not installed — vexo add ' . $module) . "\n";
+        echo "\n   " . ($info['installed'] ? '📦 Installed' : '○ Not installed — kestrel add ' . $module) . "\n";
     }
 
     /**
-     * Publish module to Vexo Hub.
+     * Publish module to Kestrel Hub.
      * 
-     *   vexo publish
+     *   kestrel publish
      */
     private function hubPublish(): void
     {
-        echo "🚀 Vexo Hub — Publish\n\n";
-        $result = \Vexo\Hub\HubRegistry::publish($this->basePath);
+        echo "🚀 Kestrel Hub — Publish\n\n";
+        $result = \Kestrel\Hub\HubRegistry::publish($this->basePath);
 
         if ($result['success']) {
             echo "   {$result['message']}\n";
@@ -844,12 +844,12 @@ PHP
     /**
      * Show module dependency graph.
      * 
-     *   vexo graph
+     *   kestrel graph
      */
     private function hubGraph(): void
     {
-        echo "🕸  Vexo Hub — Dependency Graph\n\n";
-        $graph = \Vexo\Hub\HubRegistry::dumpGraph();
+        echo "🕸  Kestrel Hub — Dependency Graph\n\n";
+        $graph = \Kestrel\Hub\HubRegistry::dumpGraph();
 
         if (empty($graph['modules'])) {
             echo "   No module dependencies found.\n";
@@ -869,13 +869,13 @@ PHP
     }
 
     /**
-     * Update Vexo and all dependencies.
+     * Update Kestrel and all dependencies.
      */
     private function update(): void
     {
-        echo "🔄 Updating Vexo and dependencies...\n\n";
+        echo "🔄 Updating Kestrel and dependencies...\n\n";
         passthru("composer update");
-        echo "\n   Done! Vexo is up to date.\n";
+        echo "\n   Done! Kestrel is up to date.\n";
     }
 
     /**
@@ -883,12 +883,12 @@ PHP
      */
     private function clean(): void
     {
-        echo "🧹 Cleaning Vexo build artifacts...\n\n";
+        echo "🧹 Cleaning Kestrel build artifacts...\n\n";
 
-        $cacheDir = $this->basePath . '/.vexo';
+        $cacheDir = $this->basePath . '/.kestrel';
         if (is_dir($cacheDir)) {
             $this->rmdirRecursive($cacheDir);
-            echo "   ✓ Removed .vexo/\n";
+            echo "   ✓ Removed .kestrel/\n";
         }
 
         echo "\n   Clean complete.\n";
@@ -897,8 +897,8 @@ PHP
     /**
      * Scaffold a new component.
      * 
-     * vexo make:component Button
-     * vexo make:component auth/Login
+     * kestrel make:component Button
+     * kestrel make:component auth/Login
      */
     private function makeComponent(string $name): void
     {
@@ -921,7 +921,7 @@ PHP
         $stub = <<<VEXO
 <?php
 
-use Vexo\Component;
+use Kestrel\Component;
 
 class {$componentName} extends Component
 {
@@ -973,7 +973,7 @@ VEXO;
         );
         $manifest = $app->buildManifest();
 
-        echo "📦 Vexo Components\n\n";
+        echo "📦 Kestrel Components\n\n";
 
         if (empty($manifest)) {
             echo "   No components found in: {$this->componentsPath}\n";
@@ -1012,9 +1012,9 @@ VEXO;
     /**
      * Add a platform to the project.
      * 
-     *   vexo platform add android
-     *   vexo platform add ios
-     *   vexo platform add web
+     *   kestrel platform add android
+     *   kestrel platform add ios
+     *   kestrel platform add web
      */
     private function platformAdd(string $platform): void
     {
@@ -1066,7 +1066,7 @@ VEXO;
             }
         }
 
-        echo "📱 Vexo Platforms\n\n";
+        echo "📱 Kestrel Platforms\n\n";
 
         foreach ($all as $p) {
             $status = in_array($p, $installed, true) ? '✓' : '○';
@@ -1074,7 +1074,7 @@ VEXO;
         }
 
         echo "\n   Installed: " . count($installed) . "/" . count($all) . "\n";
-        echo "\n   Add a platform: vexo platform add <name>\n";
+        echo "\n   Add a platform: kestrel platform add <name>\n";
     }
 
     /**
@@ -1083,21 +1083,21 @@ VEXO;
     private function help(): void
     {
         echo <<<HELP
-⚡ Vexo CLI
+⚡ Kestrel CLI
 
-Usage: vexo <command> [options]
+Usage: kestrel <command> [options]
 
 ── Project ──────────────────────────
-  new <name>                   Create a new Vexo project
+  new <name>                   Create a new Kestrel project
   run                          Start the development server (dev mode)
   build                        Production build → app.vxb
   profile                      Build with performance measurements
   doctor                       Diagnose the project setup
 
-── Vexo Hub ────────────────────────
+── Kestrel Hub ────────────────────────
   add <module>                 Install a module (camera, maps, sqlite...)
   remove <module>              Remove a module
-  search <query>               Search Vexo Hub for modules
+  search <query>               Search Kestrel Hub for modules
   info <module>                Show module details
   publish                      Publish this project as a module
   graph                        Show module dependency graph
@@ -1111,21 +1111,21 @@ Usage: vexo <command> [options]
   list                         List all components
 
 ── System ──────────────────────────
-  update                       Update Vexo and dependencies
+  update                       Update Kestrel and dependencies
   clean                        Clean build artifacts
   help                         Show this help
 
 Examples:
-  vexo new todo
-  vexo run
-  vexo add camera
-  vexo add maps
-  vexo search chart
-  vexo info firebase
-  vexo graph
-  vexo platform add android
-  vexo make:component Button
-  vexo publish
+  kestrel new todo
+  kestrel run
+  kestrel add camera
+  kestrel add maps
+  kestrel search chart
+  kestrel info firebase
+  kestrel graph
+  kestrel platform add android
+  kestrel make:component Button
+  kestrel publish
 
 HELP;
     }

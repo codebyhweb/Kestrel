@@ -1,14 +1,14 @@
-# Vexo Application Manifest
+# Kestrel Application Manifest
 # One project. One manifest. Every platform.
 # The compiler generates everything platform-specific from this file.
-# All sections are optional — Vexo works with zero configuration.
+# All sections are optional — Kestrel works with zero configuration.
 
 app:
-  name: Vexo App
-  id: com.vexo.app
+  name: Kestrel App
+  id: com.kestrel.example
   version: 0.1.0
   build: 1
-  description: A Vexo application
+  description: A Kestrel application
 
 entry:
   main: main.vx
@@ -82,8 +82,8 @@ build:
     debug: false
 
 links:
-  - vexoapp://
-  - https://vexo.app
+  - kestrelapp://
+  - https://kestrel.example
 
 locales:
   - en

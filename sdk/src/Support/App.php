@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
-use Vexo\Manifest;
+use Kestrel\Manifest;
 
 /**
  * VSL: App — application metadata facade.

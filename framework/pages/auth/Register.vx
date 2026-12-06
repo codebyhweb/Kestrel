@@ -1,5 +1,5 @@
 <?php
-use Vexo\Component;
+use Kestrel\Component;
 
 class Register extends Component
 {
@@ -21,7 +21,7 @@ class Register extends Component
             return;
         }
 
-        Notification::toast("Account created! Welcome to Vexo.", "success");
+        Notification::toast("Account created! Welcome to Kestrel.", "success");
     }
 }
 ?>
@@ -32,7 +32,7 @@ class Register extends Component
         <div class="register-card">
             
             <h1>Create Account</h1>
-            <p class="subtitle">Join the Vexo ecosystem</p>
+            <p class="subtitle">Join the Kestrel ecosystem</p>
             
             <form @submit="register">
                 

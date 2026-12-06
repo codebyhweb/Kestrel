@@ -1,7 +1,7 @@
 {
-    "name": "Vexo App",
-    "short_name": "Vexo App",
-    "description": "A Vexo application",
+    "name": "Kestrel App",
+    "short_name": "Kestrel App",
+    "description": "A Kestrel application",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#ffffff",

@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Language;
+namespace Kestrel\Language;
 
 /**
  * Procedural Parser — parses class-free .vx PHP into component metadata.
@@ -139,7 +139,7 @@ class ProceduralParser
 
         $propNames = array_keys($parsed['variables']);
 
-        $code = "\nclass {$componentName} extends \\Vexo\\Component\n";
+        $code = "\nclass {$componentName} extends \\Kestrel\\Component\n";
         $code .= "{\n";
 
         // Generate properties from variables

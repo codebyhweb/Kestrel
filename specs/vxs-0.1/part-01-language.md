@@ -4,13 +4,13 @@
 
 ## 1. The `.vx` Format
 
-A Vexo component is a single `.vx` file with three optional sections:
+A Kestrel component is a single `.vx` file with three optional sections:
 
 ```
 <?php
 // ── Logic ─────────────────────────────
 $count = 0;
-$name = "Vexo";
+$name = "Kestrel";
 
 function increment() { $count++; }
 ?>

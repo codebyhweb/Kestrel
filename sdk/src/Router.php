@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo;
+namespace Kestrel;
 
 /**
- * Vexo Router.
+ * Kestrel Router.
  * 
  * Maps URIs to component names.
  * Supports simple string routes and parameterised routes.

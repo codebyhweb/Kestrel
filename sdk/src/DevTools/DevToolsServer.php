@@ -1,18 +1,18 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
  * DevTools Server — serves the Inspector Protocol over HTTP.
  * 
- * When vexo run starts, this server starts on port 2728.
+ * When kestrel run starts, this server starts on port 2728.
  * The DevTools web UI communicates with it via REST + SSE.
  * 
  * Endpoints:
- *   GET  /__vexo/info         → Protocol info
- *   GET  /__vexo/domains      → List all inspector domains
- *   POST /__vexo/command      → Execute a command
- *   GET  /__vexo/events       → SSE stream of events
+ *   GET  /__kestrel/info         → Protocol info
+ *   GET  /__kestrel/domains      → List all inspector domains
+ *   POST /__kestrel/command      → Execute a command
+ *   GET  /__kestrel/events       → SSE stream of events
  */
 class DevToolsServer
 {
@@ -28,7 +28,7 @@ class DevToolsServer
      */
     public function start(): void
     {
-        echo "   DevTools: http://localhost:{$this->port}/__vexo\n\n";
+        echo "   DevTools: http://localhost:{$this->port}/__kestrel\n\n";
 
         // Start a lightweight HTTP server for DevTools
         $cmd = sprintf(
@@ -68,15 +68,15 @@ class DevToolsServer
         header('Content-Type: application/json');
 
         switch ($uri) {
-            case '/__vexo/info':
+            case '/__kestrel/info':
                 echo json_encode(InspectorProtocol::info(), JSON_PRETTY_PRINT);
                 break;
 
-            case '/__vexo/domains':
+            case '/__kestrel/domains':
                 echo json_encode(InspectorProtocol::domains(), JSON_PRETTY_PRINT);
                 break;
 
-            case '/__vexo/command':
+            case '/__kestrel/command':
                 if ($method !== 'POST') {
                     http_response_code(405);
                     echo json_encode(['error' => 'POST required']);
@@ -89,7 +89,7 @@ class DevToolsServer
                 echo json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
                 break;
 
-            case '/__vexo/events':
+            case '/__kestrel/events':
                 self::streamEvents();
                 break;
 
@@ -129,12 +129,12 @@ class DevToolsServer
         } else {
             header('Content-Type: application/json');
             echo json_encode([
-                'message' => 'Vexo DevTools',
+                'message' => 'Kestrel DevTools',
                 'endpoints' => [
-                    'GET  /__vexo/info' => 'Protocol info',
-                    'GET  /__vexo/domains' => 'List domains',
-                    'POST /__vexo/command' => 'Execute command',
-                    'GET  /__vexo/events' => 'Event stream',
+                    'GET  /__kestrel/info' => 'Protocol info',
+                    'GET  /__kestrel/domains' => 'List domains',
+                    'POST /__kestrel/command' => 'Execute command',
+                    'GET  /__kestrel/events' => 'Event stream',
                 ],
             ], JSON_PRETTY_PRINT);
         }

@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Native\Bridge;
+namespace Kestrel\Native\Bridge;
 
 /**
- * Vexo Native Bridge — the single gateway to all platform features.
+ * Kestrel Native Bridge — the single gateway to all platform features.
  * 
  * Every native call flows through this bridge:
  * 
@@ -43,8 +43,8 @@ class NativeBridge
             }
 
             throw new \RuntimeException(
-                "[Vexo] Module '{$module}' has no implementation for platform '{$platform}'. " .
-                "Install it: vexo add {$module}"
+                "[Kestrel] Module '{$module}' has no implementation for platform '{$platform}'. " .
+                "Install it: kestrel add {$module}"
             );
         }
 
@@ -113,7 +113,7 @@ class NativeBridge
     private static function moduleClassName(string $module): string
     {
         $class = ucfirst($module);
-        $full = "Vexo\\Native\\{$class}";
-        return class_exists($full) ? $full : "Vexo\\Native\\Modules\\{$class}";
+        $full = "Kestrel\\Native\\{$class}";
+        return class_exists($full) ? $full : "Kestrel\\Native\\Modules\\{$class}";
     }
 }

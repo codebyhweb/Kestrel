@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Protocol;
+namespace Kestrel\Protocol;
 
-use Vexo\CompiledComponent;
+use Kestrel\CompiledComponent;
 
 /**
  * Compiler Protocol — transforms .vx → compiled component → .vxb bundle.

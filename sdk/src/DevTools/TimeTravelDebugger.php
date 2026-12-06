@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
  * Time Travel Debugger — rewind and replay state changes.

@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Formatter;
+namespace Kestrel\Formatter;
 
 /**
- * Vexo Formatter — `vexo format`.
+ * Kestrel Formatter — `kestrel format`.
  *
- * Makes every Vexo project look identical (like dart format / prettier).
+ * Makes every Kestrel project look identical (like dart format / prettier).
  *
  * Normalizes a .vx file:
  *   - line endings (CRLF → LF)

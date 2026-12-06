@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Protocol;
+namespace Kestrel\Protocol;
 
-use Vexo\Engine\IR\ComponentDocument;
+use Kestrel\Engine\IR\ComponentDocument;
 
 /**
- * Parser Protocol — turns .vx source into a ComponentDocument (Vexo IR).
+ * Parser Protocol — turns .vx source into a ComponentDocument (Kestrel IR).
  * 
  * VXS Part I & II: any conforming parser produces IR that any conforming
  * compiler/renderer can consume. The source may come from a file, a string,

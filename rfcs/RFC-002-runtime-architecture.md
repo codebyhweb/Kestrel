@@ -1,20 +1,20 @@
 # RFC-002: Runtime Architecture
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-30
 
 ---
 
 ## Summary
 
-Define the Vexo Runtime — the central system that manages component lifecycle, reactivity, dependency tracking, and targeted DOM updates.
+Define the Kestrel Runtime — the central system that manages component lifecycle, reactivity, dependency tracking, and targeted DOM updates.
 
 ---
 
 ## Motivation
 
-The runtime is what makes Vexo feel alive. It watches property changes, determines exactly which UI elements depend on each property, and updates only those elements — without polling, full-page refreshes, or manual `refresh()` calls.
+The runtime is what makes Kestrel feel alive. It watches property changes, determines exactly which UI elements depend on each property, and updates only those elements — without polling, full-page refreshes, or manual `refresh()` calls.
 
 ---
 
@@ -51,7 +51,7 @@ ChangeDetector → DependencyGraph("count") → ["h1_count"]
     ↓
 DomPatcher produces: [{el:"h1_count", h:"<h1>6</h1>"}]
     ↓
-vexo.js applyPatches() → Only the H1 element updates
+kestrel.js applyPatches() → Only the H1 element updates
 ```
 
 ### 4. Lifecycle

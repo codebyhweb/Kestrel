@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Reactivity;
+namespace Kestrel\Reactivity;
 
 /**
- * Vexo Reactive Store.
+ * Kestrel Reactive Store.
  * 
  * Tracks reactive properties and their dependencies
  * so that when a property changes, only the affected

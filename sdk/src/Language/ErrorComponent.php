@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Language;
+namespace Kestrel\Language;
 
-use Vexo\Component;
-use Vexo\Language\Validation;
+use Kestrel\Component;
+use Kestrel\Language\Validation;
 
 /**
  * Error Component — displays validation errors for a field.
@@ -21,17 +21,17 @@ class ErrorComponent extends Component
     public string $field = '';
 
     /** CSS class for the error message */
-    public string $class = 'vexo-error';
+    public string $class = 'kestrel-error';
 
     /** CSS class when visible */
-    public string $activeClass = 'vexo-error-visible';
+    public string $activeClass = 'kestrel-error-visible';
 
     public function mount(): void
     {
         $this->props([
             'field' => '',
-            'class' => 'vexo-error',
-            'activeClass' => 'vexo-error-visible',
+            'class' => 'kestrel-error',
+            'activeClass' => 'kestrel-error-visible',
         ]);
     }
 

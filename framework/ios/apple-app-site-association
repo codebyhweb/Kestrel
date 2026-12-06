@@ -3,7 +3,7 @@
         "apps": [],
         "details": [
             {
-                "appID": "com.vexo.app",
+                "appID": "com.kestrel.app",
                 "paths": [
                     "*"
                 ]

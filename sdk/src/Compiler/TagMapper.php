@@ -1,12 +1,12 @@
 <?php
 
-namespace Vexo\Compiler;
-use Vexo\Design\AdaptiveRenderer;
+namespace Kestrel\Compiler;
+use Kestrel\Design\AdaptiveRenderer;
 
 /**
- * Vexo Native Widget Tag Mapper — maps semantic HTML to native widgets.
+ * Kestrel Native Widget Tag Mapper — maps semantic HTML to native widgets.
  * 
- * <Button> is NOT an HTML button. It's a Vexo semantic component.
+ * <Button> is NOT an HTML button. It's a Kestrel semantic component.
  * The AdaptiveRenderer decides what native control it becomes:
  * 
  *   <button>  →  Web: <button>  |  Android: MaterialButton  |  iOS: UIButton
@@ -228,7 +228,7 @@ class TagMapper
                 $tag = $m[1];
                 $attrs = $m[2];
 
-                // Skip Vexo component tags (capitalized)
+                // Skip Kestrel component tags (capitalized)
                 if (ctype_upper($tag[0]) && !in_array(strtolower($tag), TagMapper::HTML_TAGS, true)) {
                     return $m[0];
                 }

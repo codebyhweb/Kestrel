@@ -21,18 +21,18 @@ require __DIR__ . '/bootstrap.php';
 // 1. The compiled Home component
 // ──────────────────────────────────────────────
 
-$homeClassName = 'Vexo\\Components\\Home';
+$homeClassName = 'Kestrel\\Components\\Home';
 $homeCode = <<<'PHP'
-namespace Vexo\Components;
+namespace Kestrel\Components;
 
 /**
- * Compiled Home component — as produced by the Vexo compiler.
+ * Compiled Home component — as produced by the Kestrel compiler.
  * The compiler wraps the class-free .vx source into this class.
  */
-class Home extends \Vexo\Component
+class Home extends \Kestrel\Component
 {
     public $count = 0;
-    public $name = 'Vexo';
+    public $name = 'Kestrel';
     public $items = ['PHP', 'Kernel', 'Bundle'];
 
     public function increment()
@@ -65,8 +65,8 @@ $bundle = [
         'version' => '0.1.0',
         'build' => 1,
         'name' => 'Kernel Test',
-        'id' => 'com.vexo.kerneltest',
-        'compiler' => 'Vexo 0.1.0',
+        'id' => 'com.kestrel.kerneltest',
+        'compiler' => 'Kestrel 0.1.0',
     ],
     'routes' => [
         '/' => 'Home',

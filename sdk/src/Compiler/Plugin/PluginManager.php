@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Compiler\Plugin;
+namespace Kestrel\Compiler\Plugin;
 
 /**
  * Plugin Manager — registers and executes compiler plugins.

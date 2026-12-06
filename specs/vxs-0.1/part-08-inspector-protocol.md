@@ -4,7 +4,7 @@
 
 ## 1. Purpose
 
-The Inspector Protocol is how DevTools talk to a running Vexo app. It is transport-agnostic (HTTP/SSE in the reference implementation; any transport is permitted).
+The Inspector Protocol is how DevTools talk to a running Kestrel app. It is transport-agnostic (HTTP/SSE in the reference implementation; any transport is permitted).
 
 ## 2. Domains
 

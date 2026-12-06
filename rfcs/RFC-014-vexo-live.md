@@ -1,18 +1,18 @@
-# RFC-014: Vexo Live — How Vexo Apps Are Launched
+# RFC-014: Kestrel Live — How Kestrel Apps Are Launched
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-31
 
 ---
 
 ## Summary
 
-Define **how Vexo apps are launched and developed** — the workflow that can outpace Flutter and Expo.
+Define **how Kestrel apps are launched and developed** — the workflow that can outpace Flutter and Expo.
 
-> Stop asking "How does Flutter run apps?" Ask **"If Vexo was invented today, how should apps be launched?"**
+> Stop asking "How does Flutter run apps?" Ask **"If Kestrel was invented today, how should apps be launched?"**
 
-The answer: a two-mode workflow with **Vexo Live** (a tiny dev runtime on the device) and **Hot Swap** (component-level live patching). No APK/IPA during development. Just a `.vxb` bundle streamed to the device, patched component-by-component.
+The answer: a two-mode workflow with **Kestrel Live** (a tiny dev runtime on the device) and **Hot Swap** (component-level live patching). No APK/IPA during development. Just a `.vxb` bundle streamed to the device, patched component-by-component.
 
 ---
 
@@ -24,13 +24,13 @@ The answer: a two-mode workflow with **Vexo Live** (a tiny dev runtime on the de
 | React Native | `run-android` | Metro → build → install → reload | Slow |
 | Expo | `expo start` | Metro → connect → download JS → run | Fast, but still RN |
 
-Vexo's own architecture:
+Kestrel's own architecture:
 
 ```
-vexo run
+kestrel run
 ```
 
-No build. No install. The device runs the **Vexo Live** runtime and streams the app.
+No build. No install. The device runs the **Kestrel Live** runtime and streams the app.
 
 ---
 
@@ -39,10 +39,10 @@ No build. No install. The device runs the **Vexo Live** runtime and streams the 
 ### 1. Live Mode (default)
 
 ```
-vexo run
+kestrel run
 ```
 
-- The device runs **Vexo Live** (a tiny runtime — Kernel + Renderer + Native APIs + Module Loader).
+- The device runs **Kestrel Live** (a tiny runtime — Kernel + Renderer + Native APIs + Module Loader).
 - The laptop runs a **Development Server** (Compiler + Hot Reload + DevTools + Live Server).
 - The device connects, downloads `app.vxb`, runs immediately.
 - **No APK. No IPA. No build.**
@@ -50,7 +50,7 @@ vexo run
 ### 2. Native Mode
 
 ```
-vexo run --native
+kestrel run --native
 ```
 
 - Builds and installs the actual application package.
@@ -81,7 +81,7 @@ Phone ──192.168.1.20:3000──▶ downloads app.vxb ──▶ runs immediat
 Exactly like Expo:
 
 ```
-vexo run
+kestrel run
 ██████████████
 Scan to Run
 ██████████████
@@ -94,7 +94,7 @@ The phone scans, connects, runs.
 ## Device Discovery
 
 ```
-vexo devices
+kestrel devices
 ✓ Pixel 10
 ✓ Redmi Note 14
 ✓ iPhone 17
@@ -105,17 +105,17 @@ vexo devices
 Target a platform or auto-detect:
 
 ```
-vexo run android
-vexo run ios
-vexo run windows
-vexo run web
-vexo run          # auto-detect available devices
+kestrel run android
+kestrel run ios
+kestrel run windows
+kestrel run web
+kestrel run          # auto-detect available devices
 ```
 
 Emulators:
 ```
-vexo emulator start     # Android Emulator
-vexo simulator start    # iOS Simulator
+kestrel emulator start     # Android Emulator
+kestrel simulator start    # iOS Simulator
 ```
 
 ---
@@ -131,7 +131,7 @@ Compiler recompiles only Home
     ↓
 Patch { component: "Home", compiled: {...} }
     ↓
-Vexo Live runtime
+Kestrel Live runtime
     ↓
 Replace only the Home component instance
 ```
@@ -158,17 +158,17 @@ Patch format:
 
 ## Three Products
 
-### 1. Vexo Live
-A completely separate app maintained by the Vexo team (App Store / Google Play). Not part of your app.
+### 1. Kestrel Live
+A completely separate app maintained by the Kestrel team (App Store / Google Play). Not part of your app.
 
 ```
 Install once. Connect. Run.
 ```
 
-### 2. Vexo Studio
+### 2. Kestrel Studio
 A desktop application: Device Manager, Emulator Manager, DevTools, Logs, Performance, Module Browser, Build Manager. Android Studio's useful parts without being an IDE.
 
-### 3. Vexo Connect
+### 3. Kestrel Connect
 A tiny background service:
 - Detect USB devices
 - Discover devices over Wi-Fi
@@ -176,18 +176,18 @@ A tiny background service:
 - Forward logs
 - Manage hot swap patches
 
-The CLI stays simple because `vexo` talks to **Vexo Connect**, and Vexo Connect handles all device communication.
+The CLI stays simple because `kestrel` talks to **Kestrel Connect**, and Kestrel Connect handles all device communication.
 
 ---
 
 ## Production
 
 ```
-vexo build android   →  .apk
-vexo build ios       →  .ipa
+kestrel build android   →  .apk
+kestrel build ios       →  .ipa
 ```
 
-No Vexo Live needed. The `.vxb` bundle is **embedded** into the final application together with the Vexo Kernel.
+No Kestrel Live needed. The `.vxb` bundle is **embedded** into the final application together with the Kestrel Kernel.
 
 ---
 
@@ -196,7 +196,7 @@ No Vexo Live needed. The `.vxb` bundle is **embedded** into the final applicatio
 ```
                      Development                        Production
 ────────────────────────────────────────────────────────────────
-Developer  ──vexo run──▶  Dev Server ◀──connect──  Vexo Live
+Developer  ──kestrel run──▶  Dev Server ◀──connect──  Kestrel Live
                               │                        │
                               ▼                        ▼
                            Compiler                  .vxb bundle
@@ -205,7 +205,7 @@ Developer  ──vexo run──▶  Dev Server ◀──connect──  Vexo Live
                           Hot Swap                  App (.apk/.ipa)
                               │
                               ▼
-                    Vexo Connect ──▶ devices
+                    Kestrel Connect ──▶ devices
 ```
 
 ---
@@ -214,8 +214,8 @@ Developer  ──vexo run──▶  Dev Server ◀──connect──  Vexo Live
 
 1. **Dev-time speed over build-time completeness** — iterate without packaging.
 2. **Hot Swap over Hot Reload** — swap components, never reload the app.
-3. **Separate runtime from app** — Vexo Live is a product, not a dependency.
-4. **CLI stays thin** — delegate device work to Vexo Connect.
+3. **Separate runtime from app** — Kestrel Live is a product, not a dependency.
+4. **CLI stays thin** — delegate device work to Kestrel Connect.
 
 ---
 

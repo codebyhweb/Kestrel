@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Engine\IR;
+namespace Kestrel\Engine\IR;
 
 /**
- * IR Node representing a Vexo component used as a custom tag.
+ * IR Node representing a Kestrel component used as a custom tag.
  * 
  *   <Button text="Save" variant="primary" />
  *   <Card title="Users">Slot content here</Card>

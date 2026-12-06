@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Native\Bridge;
+namespace Kestrel\Native\Bridge;
 
 /**
  * Platform Detector — detects the current runtime platform.
  * 
- * Vexo automatically determines which platform it's running on
+ * Kestrel automatically determines which platform it's running on
  * and routes native calls to the correct implementation.
  * 
  *   PlatformDetector::current() → 'android'

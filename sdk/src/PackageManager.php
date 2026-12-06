@@ -1,13 +1,13 @@
 <?php
 
-namespace Vexo;
+namespace Kestrel;
 
 /**
- * Vexo Package Manager — Principle #9.
+ * Kestrel Package Manager — Principle #9.
  * 
  * "Packages should also be Components."
  * 
- *   composer require vexo/charts
+ *   composer require kestrel/charts
  * 
  * Then in any .vx file:
  * 
@@ -25,7 +25,7 @@ class PackageManager
 
     /**
      * Registered component namespace aliases.
-     * ['Chart' => 'Vexo\\Packages\\Charts\\Chart']
+     * ['Chart' => 'Kestrel\\Packages\\Charts\\Chart']
      */
     private static array $aliases = [];
 
@@ -33,7 +33,7 @@ class PackageManager
      * Register a package's components.
      * Called by the package's composer.json autoload or installer.
      * 
-     * @param string $vendor   Vendor name (e.g., 'vexo/charts')
+     * @param string $vendor   Vendor name (e.g., 'kestrel/charts')
      * @param string $namespace PHP namespace for components
      * @param string $path     Path to the package's components directory
      */
@@ -51,7 +51,7 @@ class PackageManager
             );
 
             foreach ($iterator as $file) {
-                if ($file->getExtension() === 'vx' || $file->getExtension() === 'vexo') {
+                if ($file->getExtension() === 'vx' || $file->getExtension() === 'kestrel') {
                     $name = pathinfo($file->getFilename(), PATHINFO_FILENAME);
                     $subPath = $iterator->getSubPathname();
                     $subPath = pathinfo($subPath, PATHINFO_FILENAME);
@@ -71,10 +71,10 @@ class PackageManager
      * Checks registered packages first, then falls back to app components.
      * 
      * @param string $name          Component name (e.g., 'Chart')
-     * @param string $appNamespace  App component namespace (e.g., 'Vexo\\Components')
+     * @param string $appNamespace  App component namespace (e.g., 'Kestrel\\Components')
      * @return string|null          Fully qualified class name or null
      */
-    public static function resolve(string $name, string $appNamespace = 'Vexo\\Components'): ?string
+    public static function resolve(string $name, string $appNamespace = 'Kestrel\\Components'): ?string
     {
         // Check package aliases first
         if (isset(self::$aliases[$name])) {
@@ -112,7 +112,7 @@ class PackageManager
             );
 
             foreach ($iterator as $file) {
-                if ($file->getExtension() === 'vx' || $file->getExtension() === 'vexo') {
+                if ($file->getExtension() === 'vx' || $file->getExtension() === 'kestrel') {
                     $name = pathinfo($file->getFilename(), PATHINFO_FILENAME);
                     $manifest[$vendor]['components'][] = $name;
                 }

@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\App;
+namespace Kestrel\App;
 
 /**
- * Vexo Theme System.
+ * Kestrel Theme System.
  * 
  * Define colors and styles in one place.
  * Dark mode? One line.
@@ -138,7 +138,7 @@ class Theme
 {$lightCss}
 }
 
-[data-vexo-theme="dark"] {
+[data-kestrel-theme="dark"] {
 {$darkCss}
 }
 CSS;
@@ -154,7 +154,7 @@ CSS;
 
         foreach (['light', 'dark'] as $mode) {
             $palette = $mode === 'light' ? $instance->light : $instance->dark;
-            $prefix = $mode === 'dark' ? '[data-vexo-theme="dark"] ' : '';
+            $prefix = $mode === 'dark' ? '[data-kestrel-theme="dark"] ' : '';
 
             foreach ($palette as $key => $value) {
                 $css .= "{$prefix}.bg-{$key} { background: {$value}; }\n";

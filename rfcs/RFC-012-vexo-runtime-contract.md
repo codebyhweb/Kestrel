@@ -1,14 +1,14 @@
-# RFC-012: The Vexo Runtime Contract
+# RFC-012: The Kestrel Runtime Contract
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-31
 
 ---
 
 ## Summary
 
-Define the philosophical answer to *"What makes Vexo impossible to replace?"* and the **one-sentence contract** that separates Vexo from every framework:
+Define the philosophical answer to *"What makes Kestrel impossible to replace?"* and the **one-sentence contract** that separates Kestrel from every framework:
 
 > **Everything is Executable PHP.**
 
@@ -31,7 +31,7 @@ Every framework has a contract:
 | Vue | Everything is Reactive |
 | Laravel | MVC |
 
-Vexo's contract:
+Kestrel's contract:
 
 > **Everything is Executable PHP.**
 
@@ -42,17 +42,17 @@ Vexo's contract:
 - **Flutter** — you write Flutter code.
 - **React** — you write JSX.
 - **Vue** — you write Vue syntax.
-- **Vexo** — you write **PHP**. Not Vexo PHP. Not special PHP. Just PHP. The compiler adapts it.
+- **Kestrel** — you write **PHP**. Not Kestrel PHP. Not special PHP. Just PHP. The compiler adapts it.
 
 The developer's question changes from:
 
-> "How do I write this in Vexo?"
+> "How do I write this in Kestrel?"
 
 to:
 
 > "How do I write this in PHP?"
 
-PHP is the largest web language ecosystem in existence. Every PHP developer already knows how to write Vexo. There is no new syntax tax.
+PHP is the largest web language ecosystem in existence. Every PHP developer already knows how to write Kestrel. There is no new syntax tax.
 
 ---
 
@@ -97,9 +97,9 @@ Just PHP.
 
 ---
 
-## The Three Rules of Vexo
+## The Three Rules of Kestrel
 
-Every decision must pass three tests. This is the **constitution of Vexo**.
+Every decision must pass three tests. This is the **constitution of Kestrel**.
 
 ### Rule 1 — Don't invent syntax
 > **Can this be written as normal PHP?**
@@ -117,29 +117,29 @@ Any feature that fails these rules is either redesigned or rejected.
 
 ---
 
-## The Vexo Pyramid
+## The Kestrel Pyramid
 
-Everything ultimately sits on PHP, not on Vexo:
+Everything ultimately sits on PHP, not on Kestrel:
 
 ```
                     Apps
                       ▲
-                 Vexo Modules
+                 Kestrel Modules
                       ▲
-                 Vexo Runtime
+                 Kestrel Runtime
                       ▲
-                  Vexo Kernel
+                  Kestrel Kernel
                       ▲
-                Vexo Bundle (.vxb)
+                Kestrel Bundle (.vxb)
                       ▲
-                Vexo Compiler
+                Kestrel Compiler
                       ▲
                   .vx Components
                       ▲
                      PHP
 ```
 
-This was the vision from the beginning: PHP is the foundation. Vexo is the layer that makes PHP native.
+This was the vision from the beginning: PHP is the foundation. Kestrel is the layer that makes PHP native.
 
 ---
 
@@ -171,7 +171,7 @@ Developer
 
 ## Positioning
 
-Vexo should never advertise itself as "A PHP framework." That is too small.
+Kestrel should never advertise itself as "A PHP framework." That is too small.
 
 It is:
 
@@ -181,7 +181,7 @@ Or, shorter:
 
 > **The Native Runtime for PHP.**
 
-Flutter competes with React Native. Laravel competes with Symfony. Vexo competes with nothing — because it defines a new category.
+Flutter competes with React Native. Laravel competes with Symfony. Kestrel competes with nothing — because it defines a new category.
 
 ---
 
@@ -195,18 +195,18 @@ Flutter competes with React Native. Laravel competes with Symfony. Vexo competes
 Repository layout (organizational):
 
 ```
-vexo/ (organization)
+kestrel/ (organization)
 ├── vxs/          # Language & platform specification
 ├── compiler/     # .vx → .vxb
 ├── kernel/       # Runtime execution
 ├── renderer/     # Shared rendering abstractions
 ├── adapters/     # Android, iOS, Windows, Linux, macOS, Web
-├── cli/          # vexo commands
+├── cli/          # kestrel commands
 ├── modules/      # Official modules
 └── devtools/     # Inspector and debugger
 ```
 
-The current workspace maps to this as a monorepo: `spec/` → `vxs`, `vexo/src/Compiler/` → `compiler`, `vexo/src/Kernel/` → `kernel`, etc.
+The current workspace maps to this as a monorepo: `spec/` → `vxs`, `kestrel/src/Compiler/` → `compiler`, `kestrel/src/Kernel/` → `kernel`, etc.
 
 ---
 

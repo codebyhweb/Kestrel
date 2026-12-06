@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Engine\Style;
+namespace Kestrel\Engine\Style;
 
 /**
- * Vexo Flexbox Layout Engine.
+ * Kestrel Flexbox Layout Engine.
  * 
- * Rather than inventing a new layout system, Vexo uses Flexbox —
+ * Rather than inventing a new layout system, Kestrel uses Flexbox —
  * something every web developer already understands.
  * 
  *   display: flex;

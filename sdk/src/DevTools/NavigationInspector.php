@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
-use Vexo\App\Router;
+use Kestrel\App\Router;
 
 /**
  * Navigation Inspector — view navigation stack and route history.

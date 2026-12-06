@@ -1,8 +1,8 @@
 <?php
 /**
- * Vexo Formatter test suite.
+ * Kestrel Formatter test suite.
  *
- * Verifies the Vexo\Formatter\VxFormatter:
+ * Verifies the Kestrel\Formatter\VxFormatter:
  *   - interpolation spacing  {{$count}}  →  {{ $count }}
  *   - trailing whitespace removed
  *   - CRLF → LF line endings
@@ -14,7 +14,7 @@
 
 require __DIR__ . '/bootstrap.php';
 
-use Vexo\Formatter\VxFormatter;
+use Kestrel\Formatter\VxFormatter;
 
 $f = new VxFormatter();
 $pass = 0;
@@ -44,7 +44,7 @@ function fmtStyle(VxFormatter $f, string $css): string
     return $f->format("<?php\n\$x = 1;\n?>\n<style>\n{$css}\n</style>\n");
 }
 
-echo "== Vexo Formatter ==\n";
+echo "== Kestrel Formatter ==\n";
 
 // ── 1. Interpolation spacing ──────────────────────────────────────────────
 echo "\n-- interpolation spacing --\n";
@@ -108,7 +108,7 @@ check('format() is idempotent', $once === $twice);
 
 // ── 7. formatFile / formatDirectory ───────────────────────────────────────
 echo "\n-- formatFile / formatDirectory --\n";
-$tmp = sys_get_temp_dir() . '/vexo_fmt_' . uniqid();
+$tmp = sys_get_temp_dir() . '/kestrel_fmt_' . uniqid();
 mkdir($tmp, 0777, true);
 
 $canonicalVx = "<?php\n\$x = 1;\n?>\n\n<template>\n    <p>{{ \$x }}</p>\n</template>\n";

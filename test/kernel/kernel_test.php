@@ -3,7 +3,7 @@
 /**
  * Kernel end-to-end test.
  * 
- * Runs the full Vexo Kernel pipeline:
+ * Runs the full Kestrel Kernel pipeline:
  *   BundleLoader → ComponentManager → _boot → PlatformAdapter → HTML output
  * 
  * Usage:
@@ -13,13 +13,13 @@
 
 require __DIR__ . '/bootstrap.php';
 
-use Vexo\Kernel\Kernel;
-use Vexo\Protocol\Protocol;
-use Vexo\Protocol\KernelProtocol;
-use Vexo\Protocol\ComponentProtocol;
-use Vexo\Protocol\ModuleProtocol;
-use Vexo\Protocol\RuntimeContract;
-use Vexo\Native\Bridge\ModuleAdapter;
+use Kestrel\Kernel\Kernel;
+use Kestrel\Protocol\Protocol;
+use Kestrel\Protocol\KernelProtocol;
+use Kestrel\Protocol\ComponentProtocol;
+use Kestrel\Protocol\ModuleProtocol;
+use Kestrel\Protocol\RuntimeContract;
+use Kestrel\Native\Bridge\ModuleAdapter;
 
 $pass = 0;
 $fail = 0;
@@ -36,7 +36,7 @@ function check(string $label, bool $condition): void
     }
 }
 
-echo "🧪 Vexo Kernel End-to-End Test\n\n";
+echo "🧪 Kestrel Kernel End-to-End Test\n\n";
 
 // ──────────────────────────────────────────────
 // 1. Boot the Kernel
@@ -77,7 +77,7 @@ check('Bundle modules loaded', $kernel->bundleLoader()->modules() === ['http', '
 echo "\n3. Dispatching '/'\n";
 $output = $kernel->dispatch('/');
 
-check('Output contains "Hello, Vexo"', str_contains($output, 'Hello, Vexo'));
+check('Output contains "Hello, Kestrel"', str_contains($output, 'Hello, Kestrel'));
 check('Output contains "Count: 0"', str_contains($output, 'Count: 0'));
 check('Output contains list items', substr_count($output, '<li>') === 3);
 check('Render count incremented', $kernel->metrics()['renderCount'] === 1);
@@ -145,9 +145,9 @@ check('Child a width = 100', ($result['a']['width'] ?? 0) == 100);
 echo "\n7. App facade\n";
 $app = app();
 
-check('app()->manifest() returns Manifest', $app->manifest() instanceof \Vexo\Manifest);
-check('app()->router() returns Router', $app->router() instanceof \Vexo\App\Router);
-check('app()->events() returns EventSystem', $app->events() instanceof \Vexo\Kernel\EventSystem);
+check('app()->manifest() returns Manifest', $app->manifest() instanceof \Kestrel\Manifest);
+check('app()->router() returns Router', $app->router() instanceof \Kestrel\App\Router);
+check('app()->events() returns EventSystem', $app->events() instanceof \Kestrel\Kernel\EventSystem);
 check('app()->has("manifest")', $app->has('manifest'));
 check('app()->kernel() returns Kernel', $app->kernel() instanceof Kernel);
 
@@ -158,10 +158,10 @@ echo "\n8. Protocol conformance\n";
 
 check('VXS version is 0.1 (frozen)', Protocol::VXS === '0.1');
 check('Kernel implements KernelProtocol', $kernel instanceof KernelProtocol);
-check('Component implements ComponentProtocol', new \Vexo\Components\Home() instanceof ComponentProtocol);
+check('Component implements ComponentProtocol', new \Kestrel\Components\Home() instanceof ComponentProtocol);
 
 // ModuleAdapter bridges legacy modules to ModuleProtocol
-$adapter = new ModuleAdapter(\Vexo\Native\Camera::class);
+$adapter = new ModuleAdapter(\Kestrel\Native\Camera::class);
 check('ModuleAdapter implements ModuleProtocol', $adapter instanceof ModuleProtocol);
 check('Adapter resolves module name', $adapter->name() === 'camera');
 check('Adapter reports permissions as array', is_array($adapter->permissions()));

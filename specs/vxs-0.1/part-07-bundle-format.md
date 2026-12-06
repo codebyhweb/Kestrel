@@ -4,7 +4,7 @@
 
 ## 1. Purpose
 
-`.vxb` is the **portable execution target** of Vexo. It is what the Kernel executes. The runtime never knows where the bundle came from — compiler, AI, hand-authored — it only reads the bundle.
+`.vxb` is the **portable execution target** of Kestrel. It is what the Kernel executes. The runtime never knows where the bundle came from — compiler, AI, hand-authored — it only reads the bundle.
 
 ## 2. Layout
 

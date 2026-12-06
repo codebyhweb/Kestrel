@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Protocol;
+namespace Kestrel\Protocol;
 
 /**
- * The Vexo Runtime Contract — RFC-012.
+ * The Kestrel Runtime Contract — RFC-012.
  * 
  * The one-sentence contract:
  *   Everything is Executable PHP.

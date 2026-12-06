@@ -1,12 +1,12 @@
 <?php
 
-namespace Vexo\App;
+namespace Kestrel\App;
 
-use Vexo\Kernel\Kernel;
-use Vexo\Manifest;
+use Kestrel\Kernel\Kernel;
+use Kestrel\Manifest;
 
 /**
- * AppFacade — a stable facade that delegates to the Vexo Kernel.
+ * AppFacade — a stable facade that delegates to the Kestrel Kernel.
  *
  * Developers call `app()->router()`, `app()->theme()` etc. The facade
  * forwards these calls to the Kernel services so the Kernel can evolve

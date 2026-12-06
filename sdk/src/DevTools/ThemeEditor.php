@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
-use Vexo\App\Theme;
+use Kestrel\App\Theme;
 
 /**
  * Theme Editor — change theme colors live from DevTools.

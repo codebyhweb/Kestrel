@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Protocol;
+namespace Kestrel\Protocol;
 
-use Vexo\Engine\IR\IRNode;
+use Kestrel\Engine\IR\IRNode;
 
 /**
  * Renderer Protocol — component tree → native widgets.

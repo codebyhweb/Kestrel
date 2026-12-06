@@ -1,46 +1,46 @@
 <?php
 
-namespace Vexo\Components;
+namespace Kestrel\Components;
 
-use Vexo\Component;
+use Kestrel\Component;
 
-use Vexo\Support\App;
-use Vexo\Support\Http;
-use Vexo\Support\Storage;
-use Vexo\Support\Cache;
-use Vexo\Support\Config;
-use Vexo\Support\Router;
-use Vexo\Support\Event;
-use Vexo\Support\Logger;
-use Vexo\Support\File;
-use Vexo\Support\Path;
-use Vexo\Support\Image;
-use Vexo\Support\Json;
-use Vexo\Support\Date;
-use Vexo\Support\Time;
-use Vexo\Support\Timer;
-use Vexo\Support\Process;
-use Vexo\Support\Queue;
-use Vexo\Support\Collection;
-use Vexo\Support\Validator;
-use Vexo\Support\Crypto;
-use Vexo\Support\Device;
-use Vexo\Support\Platform;
-use Vexo\Support\Permission;
-use Vexo\Support\Clipboard;
-use Vexo\Support\Notification;
-use Vexo\Support\Animation;
-use Vexo\Support\Color;
-use Vexo\Support\Theme;
-use Vexo\Support\Network;
-
-
+use Kestrel\Support\App;
+use Kestrel\Support\Http;
+use Kestrel\Support\Storage;
+use Kestrel\Support\Cache;
+use Kestrel\Support\Config;
+use Kestrel\Support\Router;
+use Kestrel\Support\Event;
+use Kestrel\Support\Logger;
+use Kestrel\Support\File;
+use Kestrel\Support\Path;
+use Kestrel\Support\Image;
+use Kestrel\Support\Json;
+use Kestrel\Support\Date;
+use Kestrel\Support\Time;
+use Kestrel\Support\Timer;
+use Kestrel\Support\Process;
+use Kestrel\Support\Queue;
+use Kestrel\Support\Collection;
+use Kestrel\Support\Validator;
+use Kestrel\Support\Crypto;
+use Kestrel\Support\Device;
+use Kestrel\Support\Platform;
+use Kestrel\Support\Permission;
+use Kestrel\Support\Clipboard;
+use Kestrel\Support\Notification;
+use Kestrel\Support\Animation;
+use Kestrel\Support\Color;
+use Kestrel\Support\Theme;
+use Kestrel\Support\Network;
 
 
-class Home extends \Vexo\Component
+
+
+class Home extends \Kestrel\Component
 {
     public $count = 0;
-    public $name = "Vexo";
+    public $name = "Kestrel";
     public $items = ["Reactivity", "Single-File Components", "Native APIs", "Hot Reload"];
     public $loggedIn = true;
 
@@ -53,20 +53,20 @@ class Home extends \Vexo\Component
 }
 
     public function greet() {
-    notification()->toast("Hello from Vexo!", "success");
+    notification()->toast("Hello from Kestrel!", "success");
 }
 
 
     /**
      * Compiled render method.
-     * Source: D:\Antigravity\Vexo/pages\Home.vx
+     * Source: D:\Antigravity\Kestrel/pages\Home.vx
      */
     public function render(): string
     {
         ob_start(); ?><div class="container">
     <div class="hero">
         <h1>
-⚡ Vexo
+⚡ Kestrel
         </h1>        <p class="tagline">
 Everything is a             <strong>
 Component
@@ -76,7 +76,7 @@ Component
         <h2>
 Counter: <?= $this->_e($this->count) ?>
         </h2>        <div class="flex">
-<?php $__button_6a6c797f63ce0 = new \Vexo\Components\Button(); $__button_6a6c797f63ce0->_applyProps(['text' => '+ Increment', 'variant' => 'primary']); echo $__button_6a6c797f63ce0->render(); ?><?php $__button_6a6c797f63ced = new \Vexo\Components\Button(); $__button_6a6c797f63ced->_applyProps(['text' => 'Reset', 'variant' => 'secondary']); echo $__button_6a6c797f63ced->render(); ?>
+<?php $__button_6a6c797f63ce0 = new \Kestrel\Components\Button(); $__button_6a6c797f63ce0->_applyProps(['text' => '+ Increment', 'variant' => 'primary']); echo $__button_6a6c797f63ce0->render(); ?><?php $__button_6a6c797f63ced = new \Kestrel\Components\Button(); $__button_6a6c797f63ced->_applyProps(['text' => 'Reset', 'variant' => 'secondary']); echo $__button_6a6c797f63ced->render(); ?>
         </div>        <?php if($this->count >= 10): ?>
         <div>
             <p class="badge">
@@ -98,7 +98,7 @@ Features
     <div class="card">
         <p>
 Welcome, <?= $this->_e($this->name) ?>!
-        </p><?php $__button_6a6c797f63d63 = new \Vexo\Components\Button(); $__button_6a6c797f63d63->_applyProps(['text' => 'Say Hello', 'variant' => 'primary']); echo $__button_6a6c797f63d63->render(); ?>
+        </p><?php $__button_6a6c797f63d63 = new \Kestrel\Components\Button(); $__button_6a6c797f63d63->_applyProps(['text' => 'Say Hello', 'variant' => 'primary']); echo $__button_6a6c797f63d63->render(); ?>
     </div>
     <?php endif; ?>
 </div><?php return ob_get_clean();

@@ -1,9 +1,9 @@
-# Vexo Formatter
+# Kestrel Formatter
 
-`vexo format` — like `dart format`, `prettier`, `rustfmt`. Every Vexo project looks identical.
+`vexo format` — like `dart format`, `prettier`, `rustfmt`. Every Kestrel project looks identical.
 
 ## Status
-**Built.** Ships inside the SDK toolkit as `Vexo\Formatter\VxFormatter`
+**Built.** Ships inside the SDK toolkit as `Kestrel\Formatter\VxFormatter`
 ([`../sdk/src/Formatter/VxFormatter.php`](../sdk/src/Formatter/VxFormatter.php)) and is wired
 into the CLI as `vexo format`.
 
@@ -42,4 +42,4 @@ The PHP logic section is normalized for whitespace only — semantics are never 
 
 - `vexo format --fix` alias (default behavior already fixes; `--check` is CI-friendly)
 - Editor integration (format-on-save via the Language Server / VS Code extension)
-- Style guide enforcement driven by the Vexo design system (`Design/DesignTokens`)
+- Style guide enforcement driven by the Kestrel design system (`Design/DesignTokens`)

@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\App;
+namespace Kestrel\App;
 
-use Vexo\Component;
+use Kestrel\Component;
 
 /**
  * Router Component — renders the matched route's component.
@@ -121,7 +121,7 @@ class Router extends Component
      */
     private static function renderComponent(string $name): string
     {
-        $namespace = 'Vexo\\Components\\';
+        $namespace = 'Kestrel\\Components\\';
         $className = $namespace . str_replace('/', '\\', $name);
 
         if (!class_exists($className)) {

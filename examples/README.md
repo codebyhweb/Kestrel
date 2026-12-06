@@ -1,4 +1,4 @@
-# Vexo Examples
+# Kestrel Examples
 
 Reference apps demonstrating the platform.
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Compiler\Pipeline;
+namespace Kestrel\Compiler\Pipeline;
 
 /**
  * Pipeline Stage 5: Compile — generate output code.

@@ -1,22 +1,22 @@
 <?php
 
-namespace Vexo\Engine\Parser;
+namespace Kestrel\Engine\Parser;
 
-use Vexo\Engine\IR\ElementNode;
-use Vexo\Engine\IR\TextNode;
-use Vexo\Engine\IR\ComponentNode;
-use Vexo\Engine\IR\SlotNode;
-use Vexo\Engine\IR\IRNode;
+use Kestrel\Engine\IR\ElementNode;
+use Kestrel\Engine\IR\TextNode;
+use Kestrel\Engine\IR\ComponentNode;
+use Kestrel\Engine\IR\SlotNode;
+use Kestrel\Engine\IR\IRNode;
 
 /**
- * Vexo HTML → IR Parser.
+ * Kestrel HTML → IR Parser.
  * 
  * Converts template HTML into a tree of IR nodes.
  * This is NOT regex-based — it's a proper tokenizer + recursive descent parser.
  * 
  * Handles:
  *   - Standard HTML elements: <div>, <h1>, <button>
- *   - Vexo components: <Button />, <Card>...</Card>
+ *   - Kestrel components: <Button />, <Card>...</Card>
  *   - Directives: @click, @model, @if, @foreach
  *   - Dynamic bindings: :prop="expr"
  *   - Interpolations: {{ $var }}
@@ -28,7 +28,7 @@ class HtmlParser
     /** Standard void/self-closing HTML tags */
     const VOID_TAGS = ['br', 'hr', 'img', 'input', 'meta', 'link', 'area', 'base', 'col', 'embed', 'source', 'track', 'wbr'];
 
-    /** Standard HTML tags (lowercase = not Vexo components) */
+    /** Standard HTML tags (lowercase = not Kestrel components) */
     const HTML_TAGS = [
         'div', 'span', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
         'a', 'button', 'input', 'textarea', 'select', 'option',
@@ -150,7 +150,7 @@ class HtmlParser
 
         $this->expect('>');
 
-        // Determine if this is a Vexo component or standard HTML
+        // Determine if this is a Kestrel component or standard HTML
         $isComponent = $this->isComponentTag($tagName);
 
         if ($isComponent) {
@@ -553,8 +553,8 @@ class HtmlParser
     }
 
     /**
-     * Check if a tag name refers to a Vexo component.
-     * Vexo convention: an UPPERCASE first letter is always a component,
+     * Check if a tag name refers to a Kestrel component.
+     * Kestrel convention: an UPPERCASE first letter is always a component,
      * a lowercase first letter is standard HTML. So <Button> is a component
      * while <button> is HTML — even though "button" is an HTML tag.
      */

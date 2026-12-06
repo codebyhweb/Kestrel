@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Runtime;
+namespace Kestrel\Runtime;
 
-use Vexo\Component;
+use Kestrel\Component;
 
 /**
  * Property Tracker — intercepts property reads and writes.

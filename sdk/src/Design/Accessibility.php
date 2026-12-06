@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Design;
+namespace Kestrel\Design;
 
-use Vexo\Native\Bridge\PlatformDetector;
+use Kestrel\Native\Bridge\PlatformDetector;
 
 /**
- * Vexo Accessibility — every component supports accessibility by default.
+ * Kestrel Accessibility — every component supports accessibility by default.
  * 
  * In templates:
  *   <Button accessibility-label="Save changes">Save</Button>
@@ -36,7 +36,7 @@ class Accessibility
     ];
 
     /**
-     * Map a Vexo accessibility attribute to the platform-specific attribute.
+     * Map a Kestrel accessibility attribute to the platform-specific attribute.
      * 
      *   Accessibility::map('accessibility-label', 'android')
      *   → 'android:contentDescription'

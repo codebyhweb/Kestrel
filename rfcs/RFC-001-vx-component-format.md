@@ -1,20 +1,20 @@
 # RFC-001: `.vx` Component Format
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-30
 
 ---
 
 ## Summary
 
-Define the standard format for `.vx` single-file components, the foundational building block of all Vexo applications.
+Define the standard format for `.vx` single-file components, the foundational building block of all Kestrel applications.
 
 ---
 
 ## Motivation
 
-Every framework needs a standard file format that developers instantly recognize. `.vx` files are to Vexo what `.java` files are to Java or `.rs` files are to Rust — the primary unit of code organization.
+Every framework needs a standard file format that developers instantly recognize. `.vx` files are to Kestrel what `.java` files are to Java or `.rs` files are to Rust — the primary unit of code organization.
 
 ---
 

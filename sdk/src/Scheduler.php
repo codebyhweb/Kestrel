@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo;
+namespace Kestrel;
 
 /**
- * Vexo Scheduler — application-level task scheduling.
+ * Kestrel Scheduler — application-level task scheduling.
  * 
  * Not cron. An application scheduler that adapts to the platform.
  * 

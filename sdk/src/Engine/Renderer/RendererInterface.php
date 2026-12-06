@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Engine\Renderer;
+namespace Kestrel\Engine\Renderer;
 
-use Vexo\Engine\IR\ComponentDocument;
+use Kestrel\Engine\IR\ComponentDocument;
 
 /**
  * Every platform renderer implements this interface.

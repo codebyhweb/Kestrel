@@ -6,7 +6,7 @@
 
 > **Everything is Executable PHP.**
 
-Vexo is **The Native Runtime for PHP** — a native application platform, not a web framework. Developers write plain PHP; the compiler adapts it and the runtime makes it native.
+Kestrel is **The Native Runtime for PHP** — a native application platform, not a web framework. Developers write plain PHP; the compiler adapts it and the runtime makes it native.
 
 ## 2. The Five Promises
 
@@ -40,7 +40,7 @@ No controllers, widgets, ViewModels, Bloc, Redux, Signals, Providers, XML, Activ
 
 ## 5. Machine-Readable Form
 
-The canonical form is `Vexo\Protocol\RuntimeContract`:
+The canonical form is `Kestrel\Protocol\RuntimeContract`:
 
 - `RuntimeContract::CONTRACT` — the one-sentence contract
 - `RuntimeContract::PROMISES` — the five promises

@@ -1,17 +1,17 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
- * Vexo Live Server — the development server that streams the app (RFC-014).
+ * Kestrel Live Server — the development server that streams the app (RFC-014).
  * 
  * Serves:
- *   GET  /__vexo/live/manifest   → app metadata + device pairing info
- *   GET  /__vexo/live/bundle     → the current app.vxb bundle
- *   POST /__vexo/live/connect    → a device connects (registers itself)
- *   GET  /__vexo/live/events     → SSE stream (hot-swap patches, logs)
- *   GET  /__vexo/live/patches    → queued patches since a revision
- *   GET  /__vexo/live/qr         → QR payload (dev-server address)
+ *   GET  /__kestrel/live/manifest   → app metadata + device pairing info
+ *   GET  /__kestrel/live/bundle     → the current app.vxb bundle
+ *   POST /__kestrel/live/connect    → a device connects (registers itself)
+ *   GET  /__kestrel/live/events     → SSE stream (hot-swap patches, logs)
+ *   GET  /__kestrel/live/patches    → queued patches since a revision
+ *   GET  /__kestrel/live/qr         → QR payload (dev-server address)
  * 
  * Default port: 3000 (per RFC-014).
  */
@@ -48,7 +48,7 @@ class LiveServer
             // Persist device state to a file so it survives the stateless
             // PHP built-in dev server (each request is a fresh process).
             // Resolve the app root from the working directory.
-            DeviceRegistry::useFile(getcwd() . '/.vexo/devices.json');
+            DeviceRegistry::useFile(getcwd() . '/.kestrel/devices.json');
             self::$devices = new DeviceRegistry();
         }
     }
@@ -58,7 +58,7 @@ class LiveServer
      */
     public function start(): void
     {
-        echo "   ⚡ Vexo Live: http://localhost:{$this->port}/__vexo/live\n\n";
+        echo "   ⚡ Kestrel Live: http://localhost:{$this->port}/__kestrel/live\n\n";
 
         $cmd = sprintf(
             'php -S %s:%d "%s"',
@@ -113,7 +113,7 @@ class LiveServer
 
         header('Access-Control-Allow-Origin: *');
         header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-        header('Access-Control-Allow-Headers: Content-Type, X-Vexo-Device, X-Vexo-Revision');
+        header('Access-Control-Allow-Headers: Content-Type, X-Kestrel-Device, X-Kestrel-Revision');
 
         if ($method === 'OPTIONS') {
             http_response_code(204);
@@ -121,15 +121,15 @@ class LiveServer
         }
 
         switch ($uri) {
-            case '/__vexo/live/manifest':
+            case '/__kestrel/live/manifest':
                 self::serveManifest();
                 break;
 
-            case '/__vexo/live/bundle':
+            case '/__kestrel/live/bundle':
                 self::serveBundle();
                 break;
 
-            case '/__vexo/live/connect':
+            case '/__kestrel/live/connect':
                 if ($method !== 'POST') {
                     http_response_code(405);
                     echo json_encode(['error' => 'POST required']);
@@ -138,15 +138,15 @@ class LiveServer
                 self::handleConnect();
                 break;
 
-            case '/__vexo/live/events':
+            case '/__kestrel/live/events':
                 self::serveEvents();
                 break;
 
-            case '/__vexo/live/patches':
+            case '/__kestrel/live/patches':
                 self::servePatches();
                 break;
 
-            case '/__vexo/live/qr':
+            case '/__kestrel/live/qr':
                 self::serveQr();
                 break;
 
@@ -161,8 +161,8 @@ class LiveServer
     {
         header('Content-Type: application/json');
         echo json_encode([
-            'name' => 'Vexo Live',
-            'protocol' => 'vexo-live/1',
+            'name' => 'Kestrel Live',
+            'protocol' => 'kestrel-live/1',
             'devices' => self::$devices?->count() ?? 0,
             'bundle' => self::$bundlePath !== '' && file_exists(self::$bundlePath)
                 ? ['size' => filesize(self::$bundlePath), 'modified' => filemtime(self::$bundlePath)]
@@ -177,13 +177,13 @@ class LiveServer
         if (self::$bundlePath === '' || !file_exists(self::$bundlePath)) {
             http_response_code(404);
             header('Content-Type: application/json');
-            echo json_encode(['error' => 'No bundle built yet. Run vexo build first.']);
+            echo json_encode(['error' => 'No bundle built yet. Run kestrel build first.']);
             return;
         }
 
         header('Content-Type: application/octet-stream');
-        header('X-Vexo-Bundle-Version: 1');
-        header('X-Vexo-Revision: ' . HotSwap::revision());
+        header('X-Kestrel-Bundle-Version: 1');
+        header('X-Kestrel-Revision: ' . HotSwap::revision());
         readfile(self::$bundlePath);
     }
 
@@ -267,9 +267,9 @@ class LiveServer
         header('Content-Type: application/json');
         $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
         echo json_encode([
-            'type' => 'vexo-live',
-            'url' => "http://{$host}/__vexo/live/manifest",
-            'protocol' => 'vexo-live/1',
+            'type' => 'kestrel-live',
+            'url' => "http://{$host}/__kestrel/live/manifest",
+            'protocol' => 'kestrel-live/1',
         ]);
     }
 }

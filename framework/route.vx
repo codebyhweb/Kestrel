@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Vexo Routes — declarative routing.
+ * Kestrel Routes — declarative routing.
  * 
  * Every route maps a path to a component from pages/.
  * Components are first-class citizens — the compiler verifies them.
@@ -10,7 +10,7 @@
  *   "/login" => Login  → pages/auth/Login.vx
  */
 
-use Vexo\App\Router;
+use Kestrel\App\Router;
 
 Router::add('/', 'Home');
 Router::add('/login', 'auth/Login');

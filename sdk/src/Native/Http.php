@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Native;
+namespace Kestrel\Native;
 
 /**
- * Vexo Native — HTTP API.
+ * Kestrel Native — HTTP API.
  * 
  * Make HTTP requests from components.
  * Maps to fetch/XMLHttpRequest in the browser,

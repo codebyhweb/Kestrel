@@ -44,4 +44,4 @@ Thumbs.db
 .vscode/
 
 *.vxb
-.vexo/cache/
+.kestrel/cache/

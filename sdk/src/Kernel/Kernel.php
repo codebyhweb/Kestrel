@@ -1,21 +1,21 @@
 <?php
 
-namespace Vexo\Kernel;
+namespace Kestrel\Kernel;
 
-use Vexo\Manifest;
-use Vexo\App\Router;
-use Vexo\App\Theme;
-use Vexo\App\Environment;
-use Vexo\Runtime\EventBus;
-use Vexo\Native\Bridge\PlatformDetector;
-use Vexo\Hub\HubRegistry;
-use Vexo\Scheduler;
-use Vexo\Native\Modules\Permission;
-use Vexo\Protocol\KernelProtocol;
-use Vexo\Protocol\Protocol;
+use Kestrel\Manifest;
+use Kestrel\App\Router;
+use Kestrel\App\Theme;
+use Kestrel\App\Environment;
+use Kestrel\Runtime\EventBus;
+use Kestrel\Native\Bridge\PlatformDetector;
+use Kestrel\Hub\HubRegistry;
+use Kestrel\Scheduler;
+use Kestrel\Native\Modules\Permission;
+use Kestrel\Protocol\KernelProtocol;
+use Kestrel\Protocol\Protocol;
 
 /**
- * Vexo Kernel — the portable core of every Vexo application.
+ * Kestrel Kernel — the portable core of every Kestrel application.
  * 
  * The Kernel does ONE thing: execute a .vxb bundle.
  * It does NOT compile. It does NOT edit code. It only runs.

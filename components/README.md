@@ -1,4 +1,4 @@
-# Vexo Components
+# Kestrel Components
 
 **Official adaptive UI library** (planned). Every component renders natively on every platform.
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Engine\IR;
+namespace Kestrel\Engine\IR;
 
 /**
  * IR Node representing an HTML element.

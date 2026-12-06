@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Native;
+namespace Kestrel\Native;
 
 /**
- * Vexo Native — Clipboard API.
+ * Kestrel Native — Clipboard API.
  * 
  *   clipboard()->copy('Hello');
  *   $text = clipboard()->paste();
@@ -36,6 +36,6 @@ class Clipboard
 
     private static function bridge(string $action, array $params = []): mixed
     {
-        return "vexo://clipboard/{$action}?" . http_build_query($params);
+        return "kestrel://clipboard/{$action}?" . http_build_query($params);
     }
 }

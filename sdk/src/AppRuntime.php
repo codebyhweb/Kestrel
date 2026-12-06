@@ -1,16 +1,16 @@
 <?php
 
-namespace Vexo;
+namespace Kestrel;
 
-use Vexo\App\Router;
-use Vexo\App\Theme;
-use Vexo\App\Environment;
-use Vexo\Hub\HubRegistry;
-use Vexo\Native\Bridge\PlatformDetector;
-use Vexo\Runtime\EventBus;
+use Kestrel\App\Router;
+use Kestrel\App\Theme;
+use Kestrel\App\Environment;
+use Kestrel\Hub\HubRegistry;
+use Kestrel\Native\Bridge\PlatformDetector;
+use Kestrel\Runtime\EventBus;
 
 /**
- * Vexo AppRuntime — the central service container.
+ * Kestrel AppRuntime — the central service container.
  * 
  * Everything comes from a single object:
  * 
@@ -189,15 +189,15 @@ class AppRuntime
     private function knownServices(): array
     {
         return [
-            'router' => \Vexo\App\Router::class,
-            'theme' => \Vexo\App\Theme::class,
-            'platform' => \Vexo\Native\Bridge\PlatformDetector::class,
-            'events' => \Vexo\Runtime\EventBus::class,
-            'environment' => \Vexo\App\Environment::class,
-            'modules' => \Vexo\Hub\HubRegistry::class,
-            'cache' => \Vexo\AppRuntime::class, // self-reference for cache methods
-            'scheduler' => \Vexo\Scheduler::class,
-            'permissions' => \Vexo\Native\Modules\Permission::class,
+            'router' => \Kestrel\App\Router::class,
+            'theme' => \Kestrel\App\Theme::class,
+            'platform' => \Kestrel\Native\Bridge\PlatformDetector::class,
+            'events' => \Kestrel\Runtime\EventBus::class,
+            'environment' => \Kestrel\App\Environment::class,
+            'modules' => \Kestrel\Hub\HubRegistry::class,
+            'cache' => \Kestrel\AppRuntime::class, // self-reference for cache methods
+            'scheduler' => \Kestrel\Scheduler::class,
+            'permissions' => \Kestrel\Native\Modules\Permission::class,
         ];
     }
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Native\Bridge;
+namespace Kestrel\Native\Bridge;
 
-use Vexo\Protocol\ModuleProtocol;
+use Kestrel\Protocol\ModuleProtocol;
 
 /**
  * ModuleAdapter — bridges the legacy static Module API to the Module Protocol.

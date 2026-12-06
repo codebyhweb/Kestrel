@@ -1,12 +1,12 @@
 <?php
 
-namespace Vexo\Engine\Renderer;
+namespace Kestrel\Engine\Renderer;
 
-use Vexo\Engine\IR\ComponentDocument;
-use Vexo\Engine\IR\IRNode;
-use Vexo\Engine\IR\ElementNode;
-use Vexo\Engine\IR\TextNode;
-use Vexo\Engine\IR\ComponentNode;
+use Kestrel\Engine\IR\ComponentDocument;
+use Kestrel\Engine\IR\IRNode;
+use Kestrel\Engine\IR\ElementNode;
+use Kestrel\Engine\IR\TextNode;
+use Kestrel\Engine\IR\ComponentNode;
 
 /**
  * Linux Platform Renderer.
@@ -62,7 +62,7 @@ class LinuxRenderer implements RendererInterface
         $body = $this->renderNode($doc->templateTree, $doc, 2);
 
         return <<<XML
-<!-- Vexo → GTK 4 UI: {$doc->componentName} -->
+<!-- Kestrel → GTK 4 UI: {$doc->componentName} -->
 <interface>
   <template class="{$doc->componentName}">
 {$body}

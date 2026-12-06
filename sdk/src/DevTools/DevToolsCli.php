@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
  * DevTools CLI — the terminal-based DevTools panel.
  * 
- * Shown when vexo run starts:
+ * Shown when kestrel run starts:
  * 
  *   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  *    VEXO DEVTOOLS                       🔥

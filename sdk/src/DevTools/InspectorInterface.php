@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
  * Every inspector domain implements this interface.

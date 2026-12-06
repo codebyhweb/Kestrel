@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Compiler;
+namespace Kestrel\Compiler;
 
 /**
  * CodeLoader — loads compiled component code so its classes become available.
@@ -19,7 +19,7 @@ class CodeLoader
     private static ?string $cacheDir = null;
 
     /**
-     * Set the compiled-code cache directory (defaults to .vexo/compiled).
+     * Set the compiled-code cache directory (defaults to .kestrel/compiled).
      */
     public static function useCacheDir(string $dir): void
     {
@@ -40,7 +40,7 @@ class CodeLoader
             return;
         }
 
-        $dir = self::$cacheDir ?? sys_get_temp_dir() . '/vexo-compiled';
+        $dir = self::$cacheDir ?? sys_get_temp_dir() . '/kestrel-compiled';
         if (!is_dir($dir)) mkdir($dir, 0777, true);
 
         $file = $dir . '/' . str_replace('\\', '_', $className) . '.php';

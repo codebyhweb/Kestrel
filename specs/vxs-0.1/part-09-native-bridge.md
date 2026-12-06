@@ -4,7 +4,7 @@
 
 ## 1. Purpose
 
-The Native Bridge is the single gateway from Vexo code to platform capabilities. It converts unified API calls into platform-specific implementations.
+The Native Bridge is the single gateway from Kestrel code to platform capabilities. It converts unified API calls into platform-specific implementations.
 
 ```
 camera()->capture()
@@ -67,5 +67,5 @@ app()->permissions()->request('camera')  → bool
 A conforming bridge must:
 - Route every call through `call(module, method, params)`.
 - Resolve the current platform's implementation.
-- Never leak platform objects into Vexo code.
+- Never leak platform objects into Kestrel code.
 - Degrade gracefully when a capability is unavailable.

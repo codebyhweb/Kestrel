@@ -1,12 +1,12 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
- * Vexo Device Registry — tracks devices connected to the development server.
+ * Kestrel Device Registry — tracks devices connected to the development server.
  * 
- * Devices register themselves (Vexo Live, emulator, browser) by connecting.
- * The registry is the single source of truth for `vexo devices`.
+ * Devices register themselves (Kestrel Live, emulator, browser) by connecting.
+ * The registry is the single source of truth for `kestrel devices`.
  * 
  *   $registry = new DeviceRegistry();
  *   $registry->register('android', 'Pixel 10', '192.168.1.20:3000');
@@ -159,7 +159,7 @@ class DeviceRegistry
     }
 
     /**
-     * A formatted list for the `vexo devices` CLI output.
+     * A formatted list for the `kestrel devices` CLI output.
      */
     public function list(): array
     {

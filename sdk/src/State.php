@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo;
+namespace Kestrel;
 
 /**
- * Vexo Global State — Principle #6.
+ * Kestrel Global State — Principle #6.
  * 
  * Instead of Redux, Provider, or Bloc:
  * 

@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Engine\IR;
+namespace Kestrel\Engine\IR;
 
 /**
- * Vexo Intermediate Representation — Base Node.
+ * Kestrel Intermediate Representation — Base Node.
  * 
  * Every parsed .vx template becomes a tree of these nodes.
  * Platform renderers consume this tree and emit native UI.

@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Protocol;
+namespace Kestrel\Protocol;
 
 /**
- * Vexo Protocol — version registry.
+ * Kestrel Protocol — version registry.
  * 
- * Every protocol in Vexo is versioned. This class declares the versions
+ * Every protocol in Kestrel is versioned. This class declares the versions
  * this implementation conforms to, per the VXS specification.
  * 
  * A version bump is breaking; a minor is additive.

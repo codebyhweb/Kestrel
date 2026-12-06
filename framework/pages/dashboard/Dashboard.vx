@@ -1,5 +1,5 @@
 <?php
-use Vexo\Component;
+use Kestrel\Component;
 
 class Dashboard extends Component
 {

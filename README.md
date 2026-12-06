@@ -1,4 +1,4 @@
-# Vexo
+# Kestrel
 
 > The native runtime for PHP — write plain PHP, ship native apps.
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-Vexo is an application platform, not a framework. It treats everything as a component and runs the same
+Kestrel is an application platform, not a framework. It treats everything as a component and runs the same
 PHP source on desktop, mobile and the web through a managed runtime, compiler and dependency graph.
 The runtime handles reactivity, platform abstraction and hot reload so application code stays plain PHP.
 
@@ -32,10 +32,10 @@ The runtime handles reactivity, platform abstraction and hot reload so applicati
 ## Project Structure
 
 ```
-Vexo/
+Kestrel/
 ├── `sdk/` — the toolkit: runtime, compiler, kernel, engine, CLI, devtools
 ├── `framework/` — starter application built on the SDK
-├── `specs/` — Vexo specification (VXS 0.1)
+├── `specs/` — Kestrel specification (VXS 0.1)
 ├── `language-server/`, `vscode-extension/`, `jetbrains-plugin/` — editor tooling
 ├── `test/` — kernel test suite
 ```
@@ -43,15 +43,15 @@ Vexo/
 ## Getting Started
 
 ```bash
-git clone https://github.com/codebyhweb/Vexo
+git clone https://github.com/codebyhweb/Kestrel
 ```
 
 ```
-cd Vexo
+cd Kestrel
 ```
 
 ```
-php sdk/bin/vexo.php run
+php sdk/bin/kestrel.php run
 ```
 
 ## Configuration

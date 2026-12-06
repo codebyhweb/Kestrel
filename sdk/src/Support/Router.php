@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
 /**
  * VSL: Router — routing facade.
@@ -10,33 +10,33 @@ namespace Vexo\Support;
  *   Router::navigate(Profile::class)
  *   Router::params()              // route parameters
  * 
- * Delegates to Vexo\App\Router.
+ * Delegates to Kestrel\App\Router.
  */
 class Router
 {
     public static function add(string $path, string $component): void
     {
-        \Vexo\App\Router::add($path, $component);
+        \Kestrel\App\Router::add($path, $component);
     }
 
     public static function addMany(array $routes): void
     {
-        \Vexo\App\Router::addMany($routes);
+        \Kestrel\App\Router::addMany($routes);
     }
 
     public static function match(string $uri): ?string
     {
-        return \Vexo\App\Router::match($uri);
+        return \Kestrel\App\Router::match($uri);
     }
 
     public static function navigate(string $componentClass): void
     {
-        \Vexo\App\Router::navigate($componentClass);
+        \Kestrel\App\Router::navigate($componentClass);
     }
 
     public static function params(): array
     {
-        return \Vexo\App\Router::params();
+        return \Kestrel\App\Router::params();
     }
 
     public static function current(): string

@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo;
+namespace Kestrel;
 
 /**
  * Represents the result of compiling a .vx file.

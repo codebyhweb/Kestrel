@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Native;
+namespace Kestrel\Native;
 
-use Vexo\Native\Bridge\Module;
-use Vexo\Native\Bridge\NativeBridge;
+use Kestrel\Native\Bridge\Module;
+use Kestrel\Native\Bridge\NativeBridge;
 
 /**
  * Location Module — access device GPS/location data.

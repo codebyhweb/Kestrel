@@ -1,6 +1,6 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
 /**
  * VSL: Path — cross-platform path helpers.
@@ -69,7 +69,7 @@ class Path
     }
 
     /**
-     * The Vexo project root (containing vexo.yaml).
+     * The Kestrel project root (containing kestrel.yaml).
      */
     public static function project(?string $path = null): string
     {

@@ -1,12 +1,12 @@
 <?php
 
-namespace Vexo\Engine\Renderer;
+namespace Kestrel\Engine\Renderer;
 
-use Vexo\Engine\IR\ComponentDocument;
-use Vexo\Engine\IR\IRNode;
-use Vexo\Engine\IR\ElementNode;
-use Vexo\Engine\IR\TextNode;
-use Vexo\Engine\IR\ComponentNode;
+use Kestrel\Engine\IR\ComponentDocument;
+use Kestrel\Engine\IR\IRNode;
+use Kestrel\Engine\IR\ElementNode;
+use Kestrel\Engine\IR\TextNode;
+use Kestrel\Engine\IR\ComponentNode;
 
 /**
  * iOS Platform Renderer.

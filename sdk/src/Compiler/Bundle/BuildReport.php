@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\Compiler\Bundle;
+namespace Kestrel\Compiler\Bundle;
 
 /**
  * Build Report — produced after every compilation.
  * 
- * Shows a beautiful summary after vexo build:
+ * Shows a beautiful summary after kestrel build:
  * 
  *   Build Successful
  *   ─────────────────────
@@ -19,7 +19,7 @@ namespace Vexo\Compiler\Bundle;
 class BuildReport
 {
     public bool $success;
-    public VexoBundle $bundle;
+    public KestrelBundle $bundle;
     public array $errors;
     public array $warnings;
     public array $timings;
@@ -27,7 +27,7 @@ class BuildReport
 
     public function __construct(
         bool $success,
-        VexoBundle $bundle,
+        KestrelBundle $bundle,
         array $errors,
         array $warnings,
         array $timings,

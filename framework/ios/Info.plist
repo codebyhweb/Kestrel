@@ -5,15 +5,15 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleDisplayName</key>
-    <string>Vexo App</string>
+    <string>Kestrel App</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
-    <string>com.vexo.app</string>
+    <string>com.kestrel.example</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Vexo App</string>
+    <string>Kestrel App</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -38,10 +38,10 @@
     <array>
         <dict>
             <key>CFBundleURLName</key>
-            <string>com.vexo.app</string>
+            <string>com.kestrel.example</string>
             <key>CFBundleURLSchemes</key>
             <array>
-                <string>vexoapp</string>
+                <string>kestrelapp</string>
             </array>
         </dict>
     </array>

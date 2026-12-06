@@ -1,14 +1,14 @@
 # RFC-006: Runtime APIs
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-30
 
 ---
 
 ## Summary
 
-Define the central `app()` object and the service architecture — how all Vexo services are accessed through a single runtime entry point.
+Define the central `app()` object and the service architecture — how all Kestrel services are accessed through a single runtime entry point.
 
 ---
 

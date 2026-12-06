@@ -1,14 +1,14 @@
-# RFC-011: The Vexo Protocol
+# RFC-011: The Kestrel Protocol
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-31
 
 ---
 
 ## Summary
 
-Define **Vexo as a protocol-driven platform specification**, not a monolithic framework. Every arrow in the pipeline is a **versioned protocol**. Any component — compiler, renderer, kernel, module — can be replaced as long as it speaks the protocol. This makes Vexo a **specification with many implementations**, closer to the JVM or WebAssembly than to React or Flutter.
+Define **Kestrel as a protocol-driven platform specification**, not a monolithic framework. Every arrow in the pipeline is a **versioned protocol**. Any component — compiler, renderer, kernel, module — can be replaced as long as it speaks the protocol. This makes Kestrel a **specification with many implementations**, closer to the JVM or WebAssembly than to React or Flutter.
 
 ---
 
@@ -16,9 +16,9 @@ Define **Vexo as a protocol-driven platform specification**, not a monolithic fr
 
 Components, compilers, runtimes — all can be copied. What cannot easily be copied is the **architecture philosophy**:
 
-> Everything inside Vexo communicates through protocols.
+> Everything inside Kestrel communicates through protocols.
 
-If Vexo 2.0 rewrites the compiler, nothing else changes — the compiler still speaks `Compiler Protocol v1`. If someone writes their own compiler, it works as long as it produces Vexo IR. If someone builds an AI compiler that turns a prompt into `.vxb`, the runtime doesn't care where the bundle came from — it only understands the protocol.
+If Kestrel 2.0 rewrites the compiler, nothing else changes — the compiler still speaks `Compiler Protocol v1`. If someone writes their own compiler, it works as long as it produces Kestrel IR. If someone builds an AI compiler that turns a prompt into `.vxb`, the runtime doesn't care where the bundle came from — it only understands the protocol.
 
 ---
 
@@ -50,7 +50,7 @@ Each arrow is a protocol. Not a direct call.
 ## The Protocols
 
 ### 1. Parser Protocol
-Turns `.vx` source into a `ComponentDocument` (Vexo IR).
+Turns `.vx` source into a `ComponentDocument` (Kestrel IR).
 
 ```
 parse(source: string) → ComponentDocument
@@ -170,7 +170,7 @@ Adapters translate to Android Activities, iOS ViewControllers, Windows Windows.
 
 ---
 
-## Vexo as LEGO
+## Kestrel as LEGO
 
 ```
 Compiler
@@ -185,18 +185,18 @@ Replace one part. Everything else still works.
 
 ---
 
-## Why this makes Vexo impossible to copy
+## Why this makes Kestrel impossible to copy
 
 - **React** is a library.
 - **Flutter** is a framework.
 - **The JVM** is a specification with many implementations.
 - **WebAssembly** is a portable execution target.
 
-Vexo aspires to the last two. The protocol IS the product. The implementations are interchangeable.
+Kestrel aspires to the last two. The protocol IS the product. The implementations are interchangeable.
 
 ---
 
-## The Vexo Specification (VXS)
+## The Kestrel Specification (VXS)
 
 A versioned, authoritative specification:
 
@@ -223,10 +223,10 @@ This is how HTTP, WebAssembly, and the JVM stay stable for decades while allowin
 
 ## Repository Organization
 
-From day one, Vexo is an ecosystem of interoperable parts, not a monolith:
+From day one, Kestrel is an ecosystem of interoperable parts, not a monolith:
 
 ```
-vexo/ (organization)
+kestrel/ (organization)
 ├── spec/              # The VXS specification
 ├── compiler/          # .vx → .vxb
 ├── kernel/            # Executes .vxb
@@ -234,8 +234,8 @@ vexo/ (organization)
 ├── renderer-android/  # Android renderer
 ├── renderer-ios/      # iOS renderer
 ├── renderer-windows/  # Windows renderer
-├── cli/               # vexo command
-├── modules/           # Vexo Hub modules
+├── cli/               # kestrel command
+├── modules/           # Kestrel Hub modules
 └── devtools/          # Inspector Protocol tooling
 ```
 

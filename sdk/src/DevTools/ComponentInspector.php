@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
-use Vexo\Component;
+use Kestrel\Component;
 
 /**
  * Component Inspector — inspect the component tree and properties.

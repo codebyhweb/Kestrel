@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
-use Vexo\Kernel\Kernel;
-use Vexo\Native\Modules\Permission as PermissionModule;
+use Kestrel\Kernel\Kernel;
+use Kestrel\Native\Modules\Permission as PermissionModule;
 
 /**
  * VSL: Permission — runtime permission facade.

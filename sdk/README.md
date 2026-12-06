@@ -1,4 +1,4 @@
-# Vexo SDK ⭐
+# Kestrel SDK ⭐
 
 **The heart of everything — the toolkit.** Installed once, added to PATH — `vexo` works everywhere. Contains the CLI, compiler, runtime, and build tools.
 
@@ -16,7 +16,7 @@
 ```
 sdk/
 ├── bin/vexo.php       ← CLI entry (installed, on PATH)
-├── src/               ← the whole runtime + toolchain source (Vexo\ namespace)
+├── src/               ← the whole runtime + toolchain source (Kestrel\ namespace)
 │   ├── CLI/  Compiler/  Language/  Engine/
 │   ├── Runtime/  Kernel/  App/
 │   ├── DevTools/  Hub/  Native/  Support/  Protocol/  Design/

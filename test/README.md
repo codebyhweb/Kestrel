@@ -1,4 +1,4 @@
-# Vexo Test
+# Kestrel Test
 
 `vexo test` — supports:
 - Unit
@@ -14,7 +14,7 @@
   - `vsl_test.php` (93) — Standard Library
   - `live_test.php` (36) — Live Server / Hot Swap
   - `compiler_test.php` (21) — .vx → class compiler
-  - `formatter_test.php` (31) — `vexo format` (Vexo\Formatter\VxFormatter)
+  - `formatter_test.php` (31) — `vexo format` (Kestrel\Formatter\VxFormatter)
   - `make_bundle.php` — build a test `.vxb`
 
 ## Status

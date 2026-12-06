@@ -1,11 +1,11 @@
 <?php
 
-namespace Vexo\App;
+namespace Kestrel\App;
 
 /**
- * Vexo Environment — loads vexo.env or app.env files.
+ * Kestrel Environment — loads kestrel.env or app.env files.
  * 
- *   vexo.env:
+ *   kestrel.env:
  *     API_URL=https://api.example.com
  *     APP_DEBUG=true
  * 
@@ -25,7 +25,7 @@ class Environment
 
     /**
      * Load environment variables from file.
-     * Searches for vexo.env, app.env, then .env in the project root.
+     * Searches for kestrel.env, app.env, then .env in the project root.
      */
     public static function load(string $projectPath = null): void
     {
@@ -34,7 +34,7 @@ class Environment
         $projectPath = $projectPath ?? getcwd();
 
         $candidates = [
-            $projectPath . '/vexo.env',
+            $projectPath . '/kestrel.env',
             $projectPath . '/app.env',
             $projectPath . '/.env',
         ];

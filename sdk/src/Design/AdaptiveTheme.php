@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Design;
+namespace Kestrel\Design;
 
-use Vexo\Native\Bridge\PlatformDetector;
+use Kestrel\Native\Bridge\PlatformDetector;
 
 /**
  * Adaptive Theme — applies platform-appropriate design language.

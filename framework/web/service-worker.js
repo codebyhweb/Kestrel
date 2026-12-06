@@ -1,5 +1,5 @@
-// Vexo Service Worker — generated from manifest
-const CACHE_NAME = 'vexo-0.1.0';
+// Kestrel Service Worker — generated from manifest
+const CACHE_NAME = 'kestrel-0.1.0';
 
 self.addEventListener('install', (event) => {
     event.waitUntil(

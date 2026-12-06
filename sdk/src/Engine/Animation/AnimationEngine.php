@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Engine\Animation;
+namespace Kestrel\Engine\Animation;
 
 /**
- * Vexo Animation Engine.
+ * Kestrel Animation Engine.
  * 
  * Translates declarative animation attributes into
  * platform-native animation APIs.
@@ -19,14 +19,14 @@ class AnimationEngine
      */
     public static array $ANIMATIONS = [
         'fade' => [
-            'web' => 'opacity: 0; transition: opacity 0.3s ease; .vexo-enter { opacity: 1; }',
+            'web' => 'opacity: 0; transition: opacity 0.3s ease; .kestrel-enter { opacity: 1; }',
             'android' => 'AnimationUtils.loadAnimation(context, android.R.anim.fade_in)',
             'ios' => 'withAnimation(.easeInOut(duration: 0.3)) { self.opacity = 1 }',
             'windows' => 'FadeInThemeAnimation',
             'linux' => 'gtk_widget_set_opacity(widget, 0); gtk_widget_set_opacity(widget, 1);',
         ],
         'slide-up' => [
-            'web' => 'transform: translateY(20px); transition: transform 0.3s ease; .vexo-enter { transform: translateY(0); }',
+            'web' => 'transform: translateY(20px); transition: transform 0.3s ease; .kestrel-enter { transform: translateY(0); }',
             'android' => 'AnimationUtils.loadAnimation(context, android.R.anim.slide_in_top)',
             'ios' => 'withAnimation(.easeInOut(duration: 0.3)) { self.offset.y = 0 }',
             'windows' => 'SlideUpThemeAnimation',
@@ -40,7 +40,7 @@ class AnimationEngine
             'linux' => '',
         ],
         'scale' => [
-            'web' => 'transform: scale(0); transition: transform 0.3s ease; .vexo-enter { transform: scale(1); }',
+            'web' => 'transform: scale(0); transition: transform 0.3s ease; .kestrel-enter { transform: scale(1); }',
             'android' => 'AnimationUtils.loadAnimation(context, android.R.anim.scale_in)',
             'ios' => 'withAnimation(.spring(response: 0.4)) { self.scale = 1 }',
             'windows' => 'ScaleThemeAnimation',
@@ -54,14 +54,14 @@ class AnimationEngine
             'linux' => '',
         ],
         'bounce' => [
-            'web' => 'animation: vexo-bounce 0.5s ease; @keyframes vexo-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }',
+            'web' => 'animation: kestrel-bounce 0.5s ease; @keyframes kestrel-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }',
             'android' => 'AnimationUtils.loadAnimation(context, android.R.anim.bounce_interpolator)',
             'ios' => 'withAnimation(.interpolatingSpring(stiffness: 100, damping: 5)) { }',
             'windows' => '',
             'linux' => '',
         ],
         'spin' => [
-            'web' => 'animation: vexo-spin 1s linear infinite; @keyframes vexo-spin { to { transform: rotate(360deg); } }',
+            'web' => 'animation: kestrel-spin 1s linear infinite; @keyframes kestrel-spin { to { transform: rotate(360deg); } }',
             'android' => 'ObjectAnimator.ofFloat(view, "rotation", 0f, 360f)',
             'ios' => 'withAnimation(.linear(duration: 1).repeatForever()) { self.rotation = 360 }',
             'windows' => '',

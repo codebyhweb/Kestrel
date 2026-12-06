@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\Compiler\Pipeline;
+namespace Kestrel\Compiler\Pipeline;
 
 /**
- * Vexo Compiler API — a pluggable compilation pipeline.
+ * Kestrel Compiler API — a pluggable compilation pipeline.
  * 
  * Every .vx file goes through these stages:
  * 

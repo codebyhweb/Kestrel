@@ -1,13 +1,13 @@
 <?php
 
-namespace Vexo\Engine\Renderer;
+namespace Kestrel\Engine\Renderer;
 
-use Vexo\Engine\IR\ComponentDocument;
-use Vexo\Engine\IR\IRNode;
-use Vexo\Engine\IR\ElementNode;
-use Vexo\Engine\IR\TextNode;
-use Vexo\Engine\IR\ComponentNode;
-use Vexo\Engine\IR\SlotNode;
+use Kestrel\Engine\IR\ComponentDocument;
+use Kestrel\Engine\IR\IRNode;
+use Kestrel\Engine\IR\ElementNode;
+use Kestrel\Engine\IR\TextNode;
+use Kestrel\Engine\IR\ComponentNode;
+use Kestrel\Engine\IR\SlotNode;
 
 /**
  * Web Platform Renderer.
@@ -143,7 +143,7 @@ class WebRenderer implements RendererInterface
     private function renderComponent(ComponentNode $node, ComponentDocument $doc, int $depth): string
     {
         $varName = '$__' . lcfirst($node->componentName) . '_' . uniqid();
-        $namespace = 'Vexo\\Components';
+        $namespace = 'Kestrel\\Components';
 
         // Build props array
         $propsParts = [];
@@ -199,7 +199,7 @@ class WebRenderer implements RendererInterface
         $parts = [];
         foreach ($node->events as $event => $method) {
             $safeMethod = htmlspecialchars($method, ENT_QUOTES);
-            $parts[] = "on{$event}=\"vexo.event('{$event}', '{$safeMethod}', this)\"";
+            $parts[] = "on{$event}=\"kestrel.event('{$event}', '{$safeMethod}', this)\"";
         }
         return implode(' ', $parts);
     }
@@ -211,7 +211,7 @@ class WebRenderer implements RendererInterface
     {
         if ($node->model === null) return '';
         $prop = $node->model;
-        return "value=\"<?= \$this->_e(\$this->{$prop}) ?>\" oninput=\"vexo.model('{$prop}', this.value)\"";
+        return "value=\"<?= \$this->_e(\$this->{$prop}) ?>\" oninput=\"kestrel.model('{$prop}', this.value)\"";
     }
 
     /**

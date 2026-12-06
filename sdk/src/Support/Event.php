@@ -1,8 +1,8 @@
 <?php
 
-namespace Vexo\Support;
+namespace Kestrel\Support;
 
-use Vexo\Kernel\Kernel;
+use Kestrel\Kernel\Kernel;
 
 /**
  * VSL: Event — global event bus facade.

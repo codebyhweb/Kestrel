@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo;
+namespace Kestrel;
 
 /**
- * Vexo Hot Reload Engine — Principle #8.
+ * Kestrel Hot Reload Engine — Principle #8.
  * 
  * "The Framework Should Feel Alive."
  * Edit a .vx file → the running app updates instantly.
@@ -35,7 +35,7 @@ class HotReload
         );
 
         foreach ($iterator as $file) {
-            if ($file->getExtension() === 'vx' || $file->getExtension() === 'vexo') {
+            if ($file->getExtension() === 'vx' || $file->getExtension() === 'kestrel') {
                 $this->fileHashes[$file->getRealPath()] = md5_file($file->getRealPath());
             }
         }
@@ -54,7 +54,7 @@ class HotReload
         );
 
         foreach ($iterator as $file) {
-            if ($file->getExtension() !== 'vx' && $file->getExtension() !== 'vexo') {
+            if ($file->getExtension() !== 'vx' && $file->getExtension() !== 'kestrel') {
                 continue;
             }
 
@@ -109,19 +109,19 @@ class HotReload
 (function() {
     'use strict';
 
-    const evtSource = new EventSource('/__vexo_hot');
+    const evtSource = new EventSource('/__kestrel_hot');
 
     evtSource.addEventListener('change', function(e) {
         const data = JSON.parse(e.data);
-        console.log('[Vexo] 🔥 Hot reload:', data.files);
+        console.log('[Kestrel] 🔥 Hot reload:', data.files);
 
         // Toggle a tiny class on body to trigger CSS refresh
         document.body.style.opacity = '0.99';
         setTimeout(() => { document.body.style.opacity = ''; }, 50);
 
-        // If there's a Vexo app instance, trigger a full re-render
-        if (window.__vexo_app) {
-            window.__vexo_app.refresh();
+        // If there's a Kestrel app instance, trigger a full re-render
+        if (window.__kestrel_app) {
+            window.__kestrel_app.refresh();
         } else {
             // Fallback: soft reload
             const link = document.querySelector('link[rel="stylesheet"]');
@@ -132,7 +132,7 @@ class HotReload
     });
 
     evtSource.addEventListener('open', function() {
-        console.log('[Vexo] 🔥 Hot reload connected');
+        console.log('[Kestrel] 🔥 Hot reload connected');
     });
 
     evtSource.addEventListener('error', function() {
@@ -145,7 +145,7 @@ JS;
 
     /**
      * Handle the SSE endpoint request.
-     * The dev server routes /__vexo_hot to this.
+     * The dev server routes /__kestrel_hot to this.
      */
     public static function handleSSE(callable $getChanges): void
     {

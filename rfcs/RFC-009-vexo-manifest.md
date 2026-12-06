@@ -1,14 +1,14 @@
-# RFC-009: Vexo Manifest (`vexo.yaml`)
+# RFC-009: Kestrel Manifest (`kestrel.yaml`)
 
 **Status:** Draft  
-**Author:** Vexo Team  
+**Author:** Kestrel Team  
 **Date:** 2026-07-30
 
 ---
 
 ## Summary
 
-Define `vexo.yaml` as the **Application Manifest** — the single authoritative description of the entire Vexo application. Every platform-specific configuration file is generated from this one manifest.
+Define `kestrel.yaml` as the **Application Manifest** — the single authoritative description of the entire Kestrel application. Every platform-specific configuration file is generated from this one manifest.
 
 ---
 
@@ -20,7 +20,7 @@ Every mature platform has one authoritative description:
 - iOS → `Info.plist`
 - Electron → `package.json`
 
-Vexo has `vexo.yaml`. It is **not** just configuration. It is the **identity of the application**. The compiler generates everything platform-specific from it. Developers never edit Android manifests, Info.plist, or Windows package manifests directly.
+Kestrel has `kestrel.yaml`. It is **not** just configuration. It is the **identity of the application**. The compiler generates everything platform-specific from it. Developers never edit Android manifests, Info.plist, or Windows package manifests directly.
 
 ---
 
@@ -35,15 +35,15 @@ Vexo has `vexo.yaml`. It is **not** just configuration. It is the **identity of 
 ### 1. Manifest Structure
 
 ```yaml
-# Vexo Application Manifest
-# Every Vexo project has exactly one.
+# Kestrel Application Manifest
+# Every Kestrel project has exactly one.
 
 app:
   name: My App
   id: com.hweb.myapp
   version: 1.0.0
   build: 1
-  description: A Vexo application
+  description: A Kestrel application
 
 entry:
   main: main.vx
@@ -141,7 +141,7 @@ ai:
 
 ### 3. Compiler Manifest Generation
 
-From `vexo.yaml`, the compiler generates:
+From `kestrel.yaml`, the compiler generates:
 
 **Android:**
 - `AndroidManifest.xml` (permissions, deep links, app name)
@@ -182,7 +182,7 @@ $manifest->environment('api');   // "https://api.example.com"
 
 ## Compatibility
 
-- Existing `vexo.yaml` files can be migrated automatically
-- All sections are optional — Vexo works with zero config
+- Existing `kestrel.yaml` files can be migrated automatically
+- All sections are optional — Kestrel works with zero config
 - New sections can be added without breaking existing projects
 - The manifest is validated at compile time

@@ -1,9 +1,9 @@
 <?php
 
-namespace Vexo\DevTools;
+namespace Kestrel\DevTools;
 
 /**
- * Vexo Connect — the background service that handles device communication (RFC-014).
+ * Kestrel Connect — the background service that handles device communication (RFC-014).
  * 
  * Responsibilities:
  *   - Discover devices over Wi-Fi (and USB where the platform supports it)
@@ -11,10 +11,10 @@ namespace Vexo\DevTools;
  *   - Forward logs from devices
  *   - Manage hot-swap patch delivery
  * 
- * The CLI stays thin: `vexo` talks to Vexo Connect, which talks to devices.
+ * The CLI stays thin: `kestrel` talks to Kestrel Connect, which talks to devices.
  * This class is the pure-PHP controller behind that service.
  */
-class VexoConnect
+class KestrelConnect
 {
     private DeviceRegistry $devices;
     private LiveServer $liveServer;
@@ -29,7 +29,7 @@ class VexoConnect
     /**
      * Discover devices on the local network.
      * 
-     * Probes the local subnet for anything answering the Vexo Live
+     * Probes the local subnet for anything answering the Kestrel Live
      * manifest endpoint. Returns discovered device summaries.
      */
     public function discover(int $timeoutSeconds = 1): array
@@ -80,7 +80,7 @@ class VexoConnect
 
         // In a real deployment this would push over each device's socket/SSE.
         // The patches are queued on the Live Server; devices pull them via
-        // /__vexo/live/patches or receive them via the SSE stream.
+        // /__kestrel/live/patches or receive them via the SSE stream.
         return count($this->devices->all());
     }
 
